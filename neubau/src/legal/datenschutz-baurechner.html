@@ -18,9 +18,9 @@
   betreibt für die App keinen eigenen Server und erhält deine Projektinhalte nicht.
 </p>
 <p>
-  Die App selbst baut keine eigenen Internetverbindungen auf. Internetzugriff besteht nur über die
-  Google-Play-Dienste für den Pro-Kauf (Abschnitt 7) und, wenn du den Link zur Datenschutzerklärung
-  öffnest, über deinen Browser.
+  Der Programmcode von MP Digital Labs baut keine Internetverbindungen auf. Verbindungen entstehen
+  nur durch die eingebundene Google Play Billing Library für den Pro-Kauf (Abschnitt 7) und, wenn du
+  den Link zur Datenschutzerklärung öffnest, über deinen Browser.
 </p>
 
 <h2>3. Lokale Projektdaten</h2>
@@ -107,6 +107,12 @@
   erhält keine Kreditkarten- oder Bankdaten und speichert keinen eigenen Zahlungsdatensatz.
 </p>
 <p>
+  Die dafür eingebundene Google Play Billing Library protokolliert laut Google außerdem die Nutzung
+  der Kauf-Schnittstelle (etwa Erfolg oder Fehler von Abfragen) und Verbindungsprobleme; Google
+  nutzt diese Informationen, um die Bibliothek zu verbessern und Fehler zu beheben. Die Bibliothek
+  kann sie dazu direkt an Google übermitteln.
+</p>
+<p>
   Google Play wird im Europäischen Wirtschaftsraum von <strong>Google Ireland Limited</strong>
   (Gordon House, Barrow Street, Dublin 4, Irland) bereitgestellt; Inhalte bei Google Play bietet laut
   den Nutzungsbedingungen <strong>Google Commerce Limited</strong> (70 Sir John Rogerson's Quay,
@@ -124,8 +130,8 @@
 
 <h2>8. Keine Werbung, keine Analyse</h2>
 <p>
-  BauRechner DE enthält keine Werbung und keine Analyse-, Tracking- oder Absturzberichts-Dienste.
-  Öffnest du in der App den Link zu dieser Datenschutzerklärung, gilt für den Seitenaufruf die
+  BauRechner DE enthält keine Werbung und keine Analyse-, Tracking- oder Absturzberichts-Dienste;
+  zur Protokollierung der Google Play Billing Library siehe Abschnitt 7. Öffnest du in der App den Link zu dieser Datenschutzerklärung, gilt für den Seitenaufruf die
   <a href="/datenschutz.html">Datenschutzerklärung der Website</a>.
 </p>
 
@@ -157,7 +163,8 @@
     Anfragen, Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an ihrer Beantwortung).
   </li>
   <li>
-    <strong>Empfänger:</strong> Google beim Kauf über Google Play; ImprovMX und Google als
+    <strong>Empfänger:</strong> Google beim Kauf über Google Play und für die Protokollierung der
+    Google Play Billing Library; ImprovMX und Google als
     E-Mail-Dienste bei Support-Anfragen; Apps und Speicherdienste, die du selbst zum Teilen oder
     Sichern wählst.
   </li>
