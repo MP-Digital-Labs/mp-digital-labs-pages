@@ -143,9 +143,9 @@ Korrigiert gegenüber dem vorherigen Stand: „bis zu zwei Projekte“ (BauRechn
 
 | Bild | Quelle | Verwendung |
 |---|---|---|
-| App-Icons (2) | Google-Play-Einträge (`=s0`, Originalauflösung 512 px) | Header-Menü, Karten, Produktseiten, Support |
-| Screenshots (BauRechner 8, VerbrauchsMonitor 7) | Google-Play-Einträge; BauRechner Original 941 × 1672 px, VerbrauchsMonitor 1.0.4 Original 1080 × 1920 px (ausgeliefert in 941 px Breite) | Start (Hero, Showcase), Produktseiten (Hero, Galerie mit Lightbox) |
-| Vorstellungsgrafiken (2) | Google-Play-Einträge, 1024 × 500 px | App-Übersicht, OG-Bild der Produktseiten |
+| App-Icons (2) | Store-Symbole 512 px (BauRechner: App-Symbol P1) | Header-Menü, Karten, Produktseiten, Support |
+| Screenshots (BauRechner 8, VerbrauchsMonitor 7) | Store-Grafiken; BauRechner 1.0.0 und VerbrauchsMonitor 1.0.4, Original je 1080 × 1920 px (ausgeliefert in 941 px Breite) | Start (Hero, Showcase), Produktseiten (Hero, Galerie mit Lightbox) |
+| Vorstellungsgrafiken (2) | Store-Grafiken, 1024 × 500 px | App-Übersicht, OG-Bild der Produktseiten |
 | Firmenlogo | vom Auftraggeber bereitgestellt | siehe Abschnitt 4 |
 
 Die heruntergeladenen Store-Dateien stimmen byte-genau mit den lokalen Originalen überein, die bei MP Digital Labs liegen (Marketing- und Play-Store-Ordner). Ausgeliefert wird WebP in 480 px (Galerie) und 941 px (Originalbreite, Lightbox). Neu erzeugen mit `npm run images`.

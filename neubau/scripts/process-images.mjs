@@ -19,19 +19,22 @@ const out = path.join(root, 'src', 'static');
 const cache = path.join(root, '.cache', 'play');
 mkdirSync(cache, { recursive: true });
 
-// Bild-IDs aus play.google.com/store/apps/details?id=… (BauRechner: Stand 2. November 2026)
+// Bild-IDs aus play.google.com/store/apps/details?id=… (VerbrauchsMonitor: siehe unten)
 const LH = 'https://play-lh.googleusercontent.com/';
 const PLAY = {
-  'br-icon': 'cBTNMOjHGhUkUQqvLbUKiEKJadsrMYbF6ISs4hugtZZuJUnff3U1HmC_U9qC10zfznHGnxIhac03OI_4-tBXfQ',
-  'br-feature': 'J8zYKqGJP_9h-IDWXzSgKlvaS0gxPZ5Iy7vgWZmaVGizTmrqaf0IQqS8qAA8G1nBohWttuUzyEqoYYXS7P1yag',
-  'br-shot-1': 'QI60MDMfFT2_n2zoOI_MfFFPLeJA-oobQf3jDxZUE2H5uEakcz5n7z4bQbOvROzShikPtnbUf8DlEIoDY6HU',
-  'br-shot-2': 'bSSEkLyoPtDCM5X2HvAUvnCrOFt7TCRyFnrZZbRrkaPkD11NpYjC-GWB96e4xkjusFFVoA3pZxNCGNFBnagE',
-  'br-shot-3': 'nFW-zkuQZI37elYk3daVZxu8H_Z5eGNffjn17LoLFyh6Pi28zAHvDgB_hW30c5oJFeH5DQiRAikrRgivfd21PQ',
-  'br-shot-4': 'S7CXyXo-nAQwrSG582uFtnuU_nPEW4Qq_pIpor9LVGBYqFwK8RamCisUBu5fZtlDmEXt2lZIWXVG49zo-oCc3w',
-  'br-shot-5': 'RKhsbSkjepOtatk26Ahnu1s8uIRmtBEHenGq2I494Z7832o3CLT72CPYpq3ivXOqWC8n6G8mvZURgBfm8pSDdg',
-  'br-shot-6': 'XbKxdfa4PuTf-1MeoWyCwVYFmiDRnq7R_JIqW7_VxPBsYQDXChmW2p4vJANBK_c9ao1Hw_vSXFuu4cVBZU-yTg',
-  'br-shot-7': '3zooSNZpbD3fCHeEJBRdKMiNIEJHJh8c8QfOH5mtZ4W3yxOvGy_JYeIoSltccKwmKnZ72M864Ms1hpMdZKBJV5I',
-  'br-shot-8': 'Zi-6e4Wq6vQXP_wkhPov3IMn2IcL1w1LlIGuYVC55Znl_Dclc88_1WcjaPQ4ZvuYJMA8OKH3F36zfKTckihUSg',
+  // BauRechner DE 1.0.0 (Stand 30. November 2026): freigegebene Store-Endfassungen mit App-Symbol P1.
+  // Google Play lieferte zu diesem Zeitpunkt noch die bisherigen Bilder aus; deshalb ohne Play-ID.
+  // Die Originale werden vor dem Aufruf als .cache/play/br-*.png abgelegt (PNG, unverändert).
+  'br-icon': null,
+  'br-feature': null,
+  'br-shot-1': null,
+  'br-shot-2': null,
+  'br-shot-3': null,
+  'br-shot-4': null,
+  'br-shot-5': null,
+  'br-shot-6': null,
+  'br-shot-7': null,
+  'br-shot-8': null,
   // VerbrauchsMonitor DE: Store-Grafiken von Version 1.0.4 (Stand 21. November 2026)
   'vm-icon': 'CvQdnTUvviqcZkiEqSA1oSGED12DGgGYzAGjP8kinR-iQ9H-TTyJiY_1pZat_Ylq6YlGOxAreo5HrDkvVZzXLg',
   'vm-feature': 'B_cYqMga4RVQFXqP-xQtv1vqcKEoIVFhZEwG7b0qFz4JmsyElcQW7f0h-zksdP9rIlY0DytNIMwb-qsqxxqosA',
@@ -48,6 +51,7 @@ const sources = { logo: path.join(root, 'brand-src', 'mpdl-logo-original.webp') 
 for (const [name, id] of Object.entries(PLAY)) {
   const file = path.join(cache, `${name}.png`);
   if (!existsSync(file)) {
+    if (!id) throw new Error(`Lokales Original fehlt: ${file}`);
     const res = await fetch(`${LH}${id}=s0`);
     if (!res.ok) throw new Error(`Store-Bild nicht abrufbar: ${name} (${res.status})`);
     writeFileSync(file, Buffer.from(await res.arrayBuffer()));
