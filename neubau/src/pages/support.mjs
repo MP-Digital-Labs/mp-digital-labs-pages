@@ -12,7 +12,7 @@ const cards = [
     faqs: [
       ['Brauche ich ein Benutzerkonto?', 'Nein. Für die Nutzung der Kernfunktionen ist kein Benutzerkonto bei MP Digital Labs erforderlich.'],
       ['Funktioniert die App ohne Internet?', 'Projektarbeit, Berechnungen und lokale Datenspeicherung funktionieren offline. Für Google-Play-Käufe und deren Prüfung kann eine Verbindung erforderlich sein.'],
-      ['Wie viele Projekte kann ich kostenlos anlegen?', 'Kostenlos legen Sie einmalig ein Projekt und ein Aufmaß an; beides bleibt dauerhaft bearbeitbar. Weitere Projekte und Aufmaße sind mit BauRechner Pro möglich.'],
+      ['Wie viele Projekte kann ich kostenlos anlegen?', 'Kostenlos führen Sie ein aktives Projekt mit beliebig vielen Aufmaßen. Löschen Sie es, können Sie wieder ein neues anlegen. Mehrere Projekte gleichzeitig sind mit BauRechner Pro möglich; vorhandene Projekte bleiben immer bearbeitbar.'],
     ],
   },
   {

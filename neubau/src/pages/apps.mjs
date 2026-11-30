@@ -69,8 +69,8 @@ export default {
           <tr><th scope="row">Plattform</th><td>Android · Google Play</td><td>Android · Google Play</td></tr>
           <tr><th scope="row">Datenspeicherung</th><td>${ok('lokal auf dem Gerät')}</td><td>${ok('lokal auf dem Gerät')}</td></tr>
           <tr><th scope="row">Benutzerkonto</th><td>${ok('nicht erforderlich')}</td><td>${ok('nicht erforderlich')}</td></tr>
-          <tr><th scope="row">Kostenlos</th><td>ein Projekt und ein Aufmaß, alle 15 Rechner, Materialplanung, Kalkulation, Backup</td><td>bis zu 2 Zähler, Zählerstände, Erinnerungen, Backup</td></tr>
-          <tr><th scope="row">Pro</th><td>einmalig ${br.pricing.proPrice} · unbegrenzte Projekte, PDF, CSV, Varianten, Budget</td><td>einmalig ${vm.pricing.proPrice} · unbegrenzt Zähler, Auswertungen, Tarife &amp; Kosten</td></tr>
+          <tr><th scope="row">Kostenlos</th><td>ein aktives Projekt mit beliebig vielen Aufmaßen, alle 15 Rechner, Materialplanung, Kalkulation, Backup</td><td>bis zu 2 Zähler, Zählerstände, Erinnerungen, Backup</td></tr>
+          <tr><th scope="row">Pro</th><td>einmalig ${br.pricing.proPrice} · mehrere Projekte, PDF, CSV, Varianten, Budget</td><td>einmalig ${vm.pricing.proPrice} · unbegrenzt Zähler, Auswertungen, Tarife &amp; Kosten</td></tr>
           <tr><th scope="row">Abo</th><td>${ok('kein Abo')}</td><td>${ok('kein Abo')}</td></tr>
           <tr><th scope="row">Mehr</th><td><a class="tlink" href="${br.path}">Zur Produktseite${icon('arrow')}</a></td><td><a class="tlink" href="${vm.path}">Zur Produktseite${icon('arrow')}</a></td></tr>
         </tbody>

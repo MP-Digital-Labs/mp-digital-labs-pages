@@ -48,38 +48,38 @@ export const APPS = {
       'Auch offline nutzbar',
     ],
     status: 'live',
-    // Vorübergehend nicht bei Google Play erhältlich (Überarbeitung, Stand 17. November 2026).
-    // Nach erneuter Veröffentlichung auf true setzen: Alle Verfügbarkeitshinweise
-    // verschwinden, Google-Play-Buttons und -Links erscheinen wieder.
-    available: false,
+    // Version 1.0.0: wieder bei Google Play erhältlich. Diesen Zweig erst zusammenführen, wenn der
+    // Produktionsrelease 1.0.0 (versionCode 53) live ist – vorher stimmen Download-Links nicht.
+    available: true,
     category: 'Bau & Handwerk',
     tagline: 'Vom Aufmaß bis zur Projektdokumentation.',
     summary:
       'Aufmaß, Berechnungen, Material, Einkauf, Kosten und Projektdokumentation in einer kompakten Baustellen-App – für Handwerk, Renovierung und Bauprojekte.',
-    // Geprüft am 2. November 2026 gegen Google-Play-Eintrag (Version 1.0.0-rc14) und App-Code
-    // (BauRechner-DE-RC14-Clean, versionName 1.0.0-rc14: CalculatorCatalog, ProjectProTools, ProScreen)
+    // Geprüft am 30. November 2026 gegen Version 1.0.0 (versionCode 53): App-Code (ProjectProTools,
+    // ProAccessPolicy, ProScreen), Google-Play-Eintrag (Entwurf) und Preis in der Play Console.
+    // Preis 24,99 € seit 30. November 2026 (vorher 14,99 €); bisherige Käufe bleiben gültig.
     pricing: {
-      proPrice: '14,99 €',
+      proPrice: '24,99 €',
       free: [
-        'einmalig ein Projekt und ein Aufmaß – dauerhaft bearbeitbar',
-        'alle 15 Rechner und Werkzeuge',
-        'Materialplanung und Kalkulation',
-        'Fotos und Notizen zum Projekt',
-        'Backup und Wiederherstellung',
+        'ein aktives Projekt mit beliebig vielen Aufmaßen',
+        'alle 15 Rechner und „Ergebnis teilen“',
+        'Material, Einkaufsliste und Kalkulation',
+        'Fotos, Aufgaben und Notizen zum Projekt',
+        'Datensicherung und Wiederherstellung',
       ],
       pro: [
-        'unbegrenzte Projekte und Aufmaße',
-        'Projekt-PDF erzeugen und teilen',
+        'mehrere Projekte gleichzeitig',
+        'Projekt-PDF für Kunden erzeugen und teilen',
         'Einkaufslisten teilen und als CSV exportieren',
         'Berechnungsvarianten vergleichen',
         'Budget und Ist-Ausgaben verfolgen',
-        'Projekte kopieren und Ergebnisse teilen',
+        'Projekte kopieren',
       ],
     },
     facts: [
       ['Plattform', 'Android · Google Play'],
       ['Download', 'kostenlos'],
-      ['Pro', 'einmalig 14,99 € · kein Abo'],
+      ['Pro', 'einmalig 24,99 € · kein Abo'],
       ['Daten', 'lokal auf dem Gerät'],
       ['Konto', 'nicht erforderlich'],
     ],

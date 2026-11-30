@@ -29,8 +29,8 @@ const faqs = [
   ['Brauche ich ein Benutzerkonto?', 'Nein. Für die Nutzung der Kernfunktionen ist kein Benutzerkonto bei MP Digital Labs erforderlich.'],
   ['Funktioniert die App ohne Internet?', 'Die eigentliche Projektarbeit, Berechnungen und lokale Datenspeicherung funktionieren offline. Für Google-Play-Käufe und deren Prüfung kann eine Verbindung erforderlich sein.'],
   ['Was passiert mit meinen Baustellenfotos?', 'Ausgewählte Fotos werden lokal in den App-Bereich übernommen und nicht automatisch auf Server von MP Digital Labs hochgeladen.'],
-  ['Was ist in der kostenlosen Version enthalten?', 'Sie legen einmalig ein Projekt und ein Aufmaß an – beides bleibt dauerhaft bearbeitbar. Alle 15 Rechner, Materialplanung, Kalkulation, Fotos, Notizen sowie Backup und Wiederherstellung stehen ebenfalls zur Verfügung.'],
-  ['Ist BauRechner Pro ein Abo?', `Nein. Pro ist ein einmaliger Kauf über Google Play (derzeit ${app.pricing.proPrice}). Für die regelmäßige Bestätigung des Kaufs kann eine Verbindung zu Google Play erforderlich sein.`],
+  ['Was ist in der kostenlosen Version enthalten?', 'Ein aktives Projekt mit beliebig vielen Aufmaßen und darin Berechnungen, Material, Einkaufsliste und Kalkulation. Dazu alle 15 Rechner, „Ergebnis teilen“, Fotos, Aufgaben und Notizen sowie Datensicherung und Wiederherstellung. Vorhandene Projekte bleiben immer bearbeitbar.'],
+  ['Ist BauRechner Pro ein Abo?', `Nein. Pro ist ein einmaliger Kauf über Google Play (derzeit ${app.pricing.proPrice}). Einmal bestätigt, bleibt Pro auf dem Gerät aktiv – auch dauerhaft ohne Internet. Für ein neues Gerät stellen Sie den Kauf mit demselben Google-Konto wieder her.`],
   ['Wo finde ich die Datenschutzerklärung?', `Die vollständige <a class="inline-link" href="${app.privacy}">Datenschutzerklärung für BauRechner DE</a> ist jederzeit online abrufbar.`],
 ];
 
@@ -185,8 +185,8 @@ export default {
       id: 'preise',
       title: app.available ? 'Kostenlos starten. Pro bei Bedarf.' : 'Kostenlose Version und Pro im Überblick.',
       lead: app.available
-        ? 'Die kostenlose Version enthält alle 15 Rechner, Materialplanung und Kalkulation für ein Projekt. Pro ergänzt unbegrenzte Projekte, Exporte und Budgetfunktionen – als einmaliger Kauf ohne Abo.'
-        : `${unavailableText(app)} Zur Orientierung: Die kostenlose Version enthält alle 15 Rechner, Materialplanung und Kalkulation für ein Projekt. Pro ergänzt unbegrenzte Projekte, Exporte und Budgetfunktionen – als einmaliger Kauf ohne Abo.`,
+        ? 'Die kostenlose Version enthält alle 15 Rechner und ein aktives Projekt mit beliebig vielen Aufmaßen, Materialplanung und Kalkulation. Pro ergänzt mehrere Projekte gleichzeitig, das Projekt-PDF für Kunden, Exporte und Budgetfunktionen – als einmaliger Kauf ohne Abo.'
+        : `${unavailableText(app)} Zur Orientierung: Die kostenlose Version enthält alle 15 Rechner und ein aktives Projekt mit beliebig vielen Aufmaßen, Materialplanung und Kalkulation. Pro ergänzt mehrere Projekte gleichzeitig, das Projekt-PDF für Kunden, Exporte und Budgetfunktionen – als einmaliger Kauf ohne Abo.`,
     })}
     ${plans(app, PRICES_AS_OF)}
   </div>
