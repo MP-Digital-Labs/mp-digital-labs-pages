@@ -36,16 +36,17 @@ export const APPS = {
     icon: '/assets/img/apps/br-icon-192.webp',
     img: 'br',
     storeName: 'BauRechner DE – Projektplaner',
-    // Reihenfolge und Titel wie im Google-Play-Eintrag
+    // Store-Screenshots Version 1.0.0 (Stand 30. November 2026), Reihenfolge wie im Store-Eintrag;
+    // Bildunterschriften im Stil der Website, inhaltlich nach den Bildüberschriften
     screenshots: [
-      'Bauprojekte besser planen',
-      'Viele praktische Rechner',
-      'Aufmaß einfach erfassen',
-      'Projekte übersichtlich verwalten',
-      'Kosten & Kalkulation im Blick',
-      'Material & Einkauf clever verwalten',
-      'Fotos & Dokumentation direkt beim Projekt',
-      'Auch offline nutzbar',
+      'Die Baustelle im Griff',
+      '15 Fachrechner für die Praxis',
+      'Eine Akte pro Baustelle',
+      'Einkauf mit Gebinden und Preisen',
+      'Kundenprojekte kalkulieren',
+      'PDF und Export für Kunden',
+      'Fotos, Aufgaben und Notizen',
+      'Einmal kaufen, kein Abo',
     ],
     status: 'live',
     // Version 1.0.0: wieder bei Google Play erhältlich. Diesen Zweig erst zusammenführen, wenn der
