@@ -32,9 +32,13 @@
   <li><strong>Einwilligungsentscheidung</strong> zur Werbung (Abschnitt 5).</li>
 </ul>
 <p>
-  Hast du in Android die Gerätesicherung eingeschaltet, kann Android diese App-Daten in deine Google-Sicherung
-  aufnehmen und bei einem Gerätewechsel übertragen. Das steuerst du in den Android-Einstellungen; MP Digital Labs
-  erhält diese Sicherung nicht.
+  <strong>Sicherung nur verschlüsselt:</strong> Ab Android 9 kann Android den Spielstand mit seiner Sicherungskopie
+  (darin auch Einstellungen, Kauf- und Werbeprotokoll) in deine Google-Sicherung aufnehmen, aber nur
+  Ende-zu-Ende-verschlüsselt. Dafür muss auf deinem Gerät eine Displaysperre (PIN, Muster oder Passwort) eingerichtet
+  sein; ohne diese Verschlüsselung sichert das Spiel nichts in die Cloud. Bei einer direkten Übertragung auf ein neues
+  Gerät (Kabel oder WLAN) kann der Spielstand mitgenommen werden. Unter Android 7.1 bis 8.1 sichert das Spiel nichts.
+  Deine Einwilligungsentscheidung und Daten der Werbe- und Zahlungsdienste werden nie gesichert. Das steuerst du in
+  den Android-Einstellungen; MP Digital Labs erhält keine Sicherung.
 </p>
 
 <h2>4. Freiwillige Belohnungsvideos (Google Mobile Ads)</h2>
@@ -46,8 +50,8 @@
 <p>
   Damit ein Video ohne Wartezeit bereitsteht, startet das Spiel das Werbe-SDK nach dem Spielstart und lädt bei
   bestehender Internetverbindung im Hintergrund ein Belohnungsvideo vor, in der EU, im EWR, im Vereinigten Königreich
-  und in der Schweiz erst nach Abschluss der Datenschutzabfrage (Abschnitt 5), auch wenn du dort ablehnst. Die folgende
-  Datenverarbeitung findet daher auch statt, wenn du kein Video ansiehst.
+  und in der Schweiz nur, wenn du eingewilligt hast (Abschnitt 5). Die folgende Datenverarbeitung findet daher auch
+  statt, wenn du kein Video ansiehst.
   Hast du eingewilligt oder ist keine Einwilligung erforderlich, verarbeitet Google beim Initialisieren, Vorladen und
   Anzeigen insbesondere die Werbe-ID bzw. App-Set-ID deines Geräts,
   die IP-Adresse (daraus ein ungefährer Standort), Geräte- und App-Informationen sowie Interaktionen mit der Anzeige,
@@ -65,16 +69,18 @@
   einzeln wählen.
 </p>
 <p>
-  <strong>Lehnst du ab oder widerrufst du deine Einwilligung</strong>, lädt das Spiel weiterhin Belohnungsvideos vor.
-  Google liefert dann nach eigenen Angaben nur eingeschränkte Anzeigen („Limited Ads“) aus: ohne Personalisierung und
-  ohne Funktionen, die eine Kennung auf deinem Gerät benötigen. Auch dabei verarbeitet Google insbesondere die
-  IP-Adresse, um die Anzeige an dein Gerät zu übertragen. Speicher auf deinem Gerät kann Google dabei ausschließlich zur
-  Erkennung ungültiger Zugriffe (Betrugsschutz) nutzen. Eine geänderte Entscheidung gilt ab der nächsten Werbeanfrage;
-  ein bereits vorher geladenes Video kann noch einmal angezeigt werden, wenn du es startest.
+  <strong>Ohne Einwilligung keine Werbeanfrage:</strong> Das Spiel fragt in diesen Regionen nur dann Werbung an, wenn du
+  der Speicherung von und dem Zugriff auf Informationen auf deinem Gerät (Zweck 1) und Google als Werbepartner
+  zugestimmt hast. Lehnst du ab, stellt das Spiel keine Werbeanfrage, startet das Werbe-SDK nicht und lädt kein Video
+  vor; Belohnungsvideos sind dann nicht verfügbar. <strong>Änderst oder widerrufst du deine Entscheidung</strong>,
+  verwirft das Spiel ein bereits vorgeladenes Video sofort, ebenso eine laufende Ladeanfrage. Nach einem Widerruf
+  stellt es keine weitere Werbeanfrage.
 </p>
 <p>
   Für Nutzerinnen und Nutzer in US-Bundesstaaten mit eigenen Datenschutzgesetzen gibt es einen
-  entsprechenden Hinweis mit Widerspruchsmöglichkeit. Deine Entscheidung wird auf dem Gerät gespeichert. Du kannst
+  entsprechenden Hinweis mit Widerspruchsmöglichkeit. Unabhängig von deiner Wahl fordert das Spiel jede Anzeige mit
+  eingeschränkter Datenverarbeitung („Restricted Data Processing“) an; Google zeigt dann nur nicht personalisierte
+  Anzeigen und schränkt die Nutzung der Daten ein. Deine Entscheidung wird auf dem Gerät gespeichert. Du kannst
   sie jederzeit im Spiel unter <strong>Profil → Einstellungen (Zahnrad) → Datenschutzeinstellungen</strong> ändern oder widerrufen.
   Das Spiel bleibt ohne Werbung vollständig spielbar.
 </p>
@@ -85,7 +91,8 @@
   kaufen; es gibt <strong>kein Abonnement</strong>. Käufe wickelt Google Play ab (Google Ireland Limited). Zahlungsdaten
   erhält MP Digital Labs nicht. Das Spiel liest über die Google Play Billing Library die Produktdaten und deine
   Käufe dieses Spiels, schreibt die Inhalte gut und bestätigt den Kauf. Dauerhafte Käufe stellt das Spiel nach einer
-  Neuinstallation automatisch über dein Google-Konto wieder her.
+  Neuinstallation automatisch über dein Google-Konto wieder her. Die Google Play Billing Library überträgt außerdem
+  eigene technische Protokolldaten an Google; deren genauen Inhalt legt Google fest und veröffentlicht ihn nicht.
 </p>
 
 <h2>7. Spielstand zurücksetzen ist keine Datenlöschung</h2>
@@ -111,7 +118,9 @@
 <h2>9. Kinder und Jugendliche</h2>
 <p>
   Das Spiel richtet sich an Personen ab 13 Jahren und nicht an Kinder. Das Alter wird nicht abgefragt; deshalb
-  gelten die Werbeeinstellungen aus Abschnitt 4 für alle.
+  gelten die Werbeeinstellungen aus Abschnitt 4 für alle. Ab welchem Alter du selbst in Werbung einwilligen kannst,
+  ist je nach Land unterschiedlich (in der EU zwischen 13 und 16 Jahren). Bist du jünger, frage bitte deine Eltern,
+  bevor du einwilligst; ohne Einwilligung bleibt das Spiel vollständig spielbar.
 </p>
 
 <h2>10. Support per E-Mail</h2>
@@ -125,9 +134,8 @@
   <li>
     <strong>Rechtsgrundlagen:</strong> Speicherung des Spielstands auf dem Gerät: § 25 Abs. 2 Nr. 2 TDDDG (für das
     Spiel erforderlich). Werbung und Zugriff auf Geräteinformationen dafür: Einwilligung nach Art. 6 Abs. 1 lit. a
-    DSGVO und § 25 Abs. 1 TDDDG, soweit erforderlich. Eingeschränkte Anzeigen nach Ablehnung oder Widerruf
-    (Abschnitt 5): Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Finanzierung des kostenlosen Spiels über
-    freiwillig angesehene Videos und an der Betrugsabwehr). Käufe: Art. 6 Abs. 1 lit. b DSGVO (Vertrag). Support:
+    DSGVO und § 25 Abs. 1 TDDDG, soweit erforderlich; ohne Einwilligung findet in der EU, im EWR, im Vereinigten
+    Königreich und in der Schweiz keine Werbeanfrage statt. Käufe: Art. 6 Abs. 1 lit. b DSGVO (Vertrag). Support:
     Art. 6 Abs. 1 lit. b oder f DSGVO.
   </li>
   <li>
@@ -180,17 +188,20 @@
 <p>
   Save game with a backup copy; settings (language, sound and the <strong>player name</strong> you may choose); a
   purchase log containing only a shortened checksum per purchase (no purchase token) to prevent double crediting; an
-  ad log with counters for watched rewarded videos; your consent choice. If Android device backup is enabled, Android
-  may include this app data in your Google backup and transfer it to a new device; MP Digital Labs does not receive it.
+  ad log with counters for watched rewarded videos; your consent choice. <strong>Backups only encrypted:</strong> from
+  Android 9, Android may include the save game with its backup copy (including settings, purchase and ad logs) in your
+  Google backup, but only end-to-end encrypted, which requires a screen lock (PIN, pattern or password); without this
+  encryption nothing is backed up to the cloud. A direct transfer to a new device (cable or Wi-Fi) may include the
+  save game. On Android 7.1 to 8.1 nothing is backed up. Your consent choice and data of the ad and payment services
+  are never backed up. MP Digital Labs does not receive any backup.
 </p>
 
 <h3>4. Optional rewarded videos (Google Mobile Ads)</h3>
 <p>
   There are <strong>no forced ads</strong>: no banners and no interruptions. You only see an ad when you start a
   rewarded video yourself. So that a video is ready without waiting, the game starts the ads SDK after launch and, when
-  online, preloads a rewarded video in the background (in the EU/EEA, the United Kingdom and Switzerland only after the
-  consent prompt, see section 5, even if you decline there); the following processing therefore also takes place if you
-  never watch a video. If you have consented or no consent is required, Google (Google Ireland Limited, Gordon House,
+  online, preloads a rewarded video in the background (in the EU/EEA, the United Kingdom and Switzerland only if you
+  have consented, see section 5); the following processing therefore also takes place if you never watch a video. If you have consented or no consent is required, Google (Google Ireland Limited, Gordon House,
   Barrow Street, Dublin 4, Ireland) processes in particular, when initialising, preloading and showing ads, the advertising ID or app set ID, the IP address (approximate location), device and
   app information and ad interactions to serve and measure ads and to prevent fraud. <strong>We request
   non-personalised ads only, for all players</strong>, with Google's protections for teens and a maximum content rating of "Teen"; gambling, betting and
@@ -201,13 +212,14 @@
 <h3>5. Consent and privacy settings</h3>
 <p>
   In the EU/EEA, the United Kingdom and Switzerland, the game asks for your consent via the Google User Messaging
-  Platform before ads are loaded; you can accept, decline or manage options. <strong>If you decline or withdraw your
-  consent</strong>, the game still preloads rewarded videos. According to Google, it then serves limited ads only: no
-  personalisation and no features that require an identifier on your device. Google still processes in particular the
-  IP address to deliver the ad to your device and may use storage on your device solely to detect invalid traffic
-  (fraud prevention). A changed choice applies from the next ad request; a video loaded before may still be shown once
-  if you start it. For US states with privacy laws, a
-  corresponding notice with an opt-out is shown. You can change or withdraw your choice at any time under
+  Platform before ads are loaded; you can accept, decline or manage options. <strong>No consent, no ad request:</strong>
+  in these regions the game only requests ads if you have consented to storing and accessing information on your
+  device (Purpose 1) and to Google as an advertising partner. If you decline, the game makes no ad request, does not
+  start the ads SDK and preloads no video; rewarded videos are then unavailable. <strong>If you change or withdraw your
+  choice</strong>, the game immediately discards a preloaded video and any ad request in progress; after a withdrawal it
+  makes no further ad request. For US states with privacy laws, a
+  corresponding notice with an opt-out is shown; regardless of your choice, every ad is requested with restricted data
+  processing, so Google only shows non-personalised ads and limits its use of the data. You can change or withdraw your choice at any time under
   <strong>Profile → Settings (gear) → Privacy settings</strong>. The game remains fully playable without ads.
 </p>
 
@@ -216,7 +228,8 @@
   The game is free. Optional purchases (diamond packs, a special offer, permanent benefits) are available; there is
   <strong>no subscription</strong>. Payments are handled by Google Play; MP Digital Labs does not receive payment data.
   The game reads product data and your purchases of this game, credits the items and acknowledges the purchase.
-  Permanent purchases are restored automatically after reinstalling via your Google account.
+  Permanent purchases are restored automatically after reinstalling via your Google account. The Google Play Billing
+  Library also transmits its own technical log data to Google; Google determines and does not publish its exact content.
 </p>
 
 <h3>7. Resetting the game is not data deletion</h3>
@@ -238,13 +251,14 @@
 
 <h3>9. Children and teens</h3>
 <p>The game is intended for users aged 13 and over and is not directed at children. Age is not requested, so the ad
-  settings in section 4 apply to everyone.</p>
+  settings in section 4 apply to everyone. The age from which you can consent to ads yourself differs by country (in
+  the EU between 13 and 16). If you are younger, please ask your parents before consenting; the game remains fully
+  playable without consent.</p>
 
 <h3>10. Legal bases, recipients, transfers and your rights</h3>
 <p>
   Storage on your device as necessary for the game (§ 25(2) no. 2 TDDDG); ads based on consent (Art. 6(1)(a) GDPR,
-  § 25(1) TDDDG) where required; limited ads after declining or withdrawing consent (section 5) based on legitimate
-  interests in financing the free game through voluntarily watched videos and in fraud prevention (Art. 6(1)(f) GDPR);
+  § 25(1) TDDDG) where required, with no ad request without consent in the EU/EEA, the United Kingdom and Switzerland;
   purchases for performance of a contract (Art. 6(1)(b) GDPR); support requests
   (Art. 6(1)(b) or (f) GDPR). Recipient: Google; Google also processes data outside the EEA, in particular in the USA,
   based on adequacy decisions, the EU-U.S. Data Privacy Framework and standard contractual clauses. You have the rights
