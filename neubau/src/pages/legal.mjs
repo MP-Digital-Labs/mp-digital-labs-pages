@@ -14,6 +14,8 @@ const DOCS = [
     description: 'Datenschutzerklärung für die Android-App BauRechner DE von MP Digital Labs.' },
   { key: 'datenschutz-verbrauchsmonitor', path: '/datenschutz-verbrauchsmonitor.html', title: 'Datenschutzerklärung – VerbrauchsMonitor DE', h1: 'Datenschutzerklärung<br><span class="muted">VerbrauchsMonitor DE</span>', nav: 'Datenschutz VerbrauchsMonitor DE', noindex: true,
     description: 'Datenschutzerklärung für die Android-App VerbrauchsMonitor DE von MP Digital Labs.' },
+  { key: 'datenschutz-fuelandfortune', path: '/datenschutz-fuelandfortune.html', title: 'Datenschutzerklärung – Fuel & Fortune: Idle Tycoon', h1: 'Datenschutzerklärung<br><span class="muted">Fuel &amp; Fortune: Idle Tycoon</span>', nav: 'Datenschutz Fuel &amp; Fortune', noindex: true,
+    description: 'Datenschutzerklärung für das Android-Spiel Fuel & Fortune: Idle Tycoon von MP Digital Labs.' },
 ];
 
 export default DOCS.map((doc) => {
