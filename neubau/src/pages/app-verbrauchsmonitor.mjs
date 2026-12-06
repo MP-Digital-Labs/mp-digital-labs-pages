@@ -189,7 +189,7 @@ export default {
         <p class="eyebrow">Ratgeber</p>
         <h2 id="jahreswechsel" class="h3 guide__title">Ablesung zum Jahreswechsel</h2>
         <p>Viele Versorger und Vermieter fragen zum Jahreswechsel nach Ihrem Zählerstand. Unsere Checkliste zeigt in fünf Schritten, wie Sie richtig ablesen und den Stand mit einem Foto belegen.</p>
-        <div class="actions" style="margin-top:18px">${link('/ratgeber/zaehlerstand-jahreswechsel/', 'Zur Checkliste für den Jahreswechsel')}</div>
+        <div class="actions" style="margin-top:18px;column-gap:28px">${link('/ratgeber/zaehlerstand-jahreswechsel/', 'Zur Checkliste für den Jahreswechsel')}${link('/ratgeber/gas-kubikmeter-in-kwh/', 'Gas: m³ in kWh umrechnen')}</div>
       </div>
     </aside>
   </div>
