@@ -6,7 +6,7 @@ const app = APPS.verbrauchsmonitor;
 const crumbs = [['Start', '/'], ['Apps', '/apps/'], [app.name, app.path]];
 
 const features = [
-  ['gauge', 'Zähler verwalten', 'Strom, Gas, Wasser und Wärme getrennt anlegen. Bis zu zwei Zähler sind kostenlos, mit Pro beliebig viele.'],
+  ['gauge', 'Zähler verwalten', 'Strom, Gas, Wasser und Wärme getrennt anlegen. Bis zu zwei Zähler sind kostenlos, mit Pro unbegrenzt viele.'],
   ['calendar', 'Zählerstände', 'Messwerte mit Datum und optionaler Notiz erfassen. Ein Stand unter dem vorherigen wird nicht übernommen – für einen Zählerwechsel gibt es einen eigenen Ablauf.'],
   ['bell', 'Erinnerungen', 'Individuelle, lokale Ableseerinnerungen – damit regelmäßige Zählerstände nicht untergehen.'],
   ['chart', `Auswertungen${proTag()}`, 'Monats- und Jahresauswertungen, Jahresvergleich und Verbrauchstrends. Zeitanteilig geschätzte Werte werden entsprechend gekennzeichnet.'],
@@ -24,7 +24,7 @@ const flow = [
 ];
 
 const faqs = [
-  ['Welche Zähler kann ich mit VerbrauchsMonitor DE erfassen?', 'Strom, Gas, Wasser sowie Wärme beziehungsweise Heizung. Kostenlos verwalten Sie bis zu zwei aktive Zähler, mit Pro beliebig viele.'],
+  ['Welche Zähler kann ich mit VerbrauchsMonitor DE erfassen?', 'Strom, Gas, Wasser sowie Wärme beziehungsweise Heizung. Kostenlos verwalten Sie bis zu zwei aktive Zähler, mit Pro unbegrenzt viele.'],
   ['Was ist kostenlos, was enthält Pro?', `Kostenlos verwalten Sie bis zu zwei Zähler, erfassen Zählerstände, nutzen Erinnerungen und Backups. Pro schaltet unbegrenzt viele Zähler sowie Auswertungen, Trends und Tarif- und Kostenanalysen frei – einmalig ${app.pricing.proPrice}, kein Abo.`],
   ['Ist Pro ein Abo?', 'Nein. Die Grundfunktionen sind kostenlos. Pro ist ein einmaliger Kauf über Google Play; den aktuellen Preis zeigt Google Play vor dem Kauf an.'],
   ['Brauche ich ein Benutzerkonto?', 'Nein. Für die Verbrauchsverwaltung brauchen Sie kein Benutzerkonto. Ihre Zählerstände werden lokal auf Ihrem Gerät gespeichert.'],
@@ -108,7 +108,7 @@ export default {
       <div>
         <div class="prodhero__id">${appIcon(app, 72)}<div><span class="prodhero__cat">${app.category}</span>${status('live')}</div></div>
         <h1 id="page-title" class="phero__title">Zählerstände erfassen – für Strom, Gas, Wasser und Wärme.</h1>
-        <p class="lead"><strong>Verbrauch verstehen, ohne Tabellenchaos.</strong> ${app.name} ist die Android-App für Ihre Zählerstände – kostenlos, ohne Benutzerkonto und mit Pro inklusive Auswertungen und Kostenanalysen.</p>
+        <p class="lead"><strong>Verbrauch verstehen, ohne Tabellenchaos.</strong> ${app.name} ist die Android-App für Ihre Zählerstände – kostenlos und ohne Benutzerkonto. Mit Pro als Einmalkauf kommen Monats- und Jahresvergleich und geschätzte Kosten dazu.</p>
         <div class="actions">${playButton(app, { size: 'lg', campaign: 'produktseite' })}${btn(app.support, 'Hilfe & Support', { variant: 'secondary', size: 'lg' })}</div>
         <p class="maker">${mark(26)}<span>Eine App von <a href="/studio/">MP Digital Labs</a> aus Bielefeld</span></p>
       </div>
@@ -196,7 +196,7 @@ ${guideList(guidesFor(app.key), {
   label: 'Ratgeber',
   id: 'ratgeber',
   title: 'Ablesung zum Jahreswechsel und mehr.',
-  lead: 'Zum Jahreswechsel fragen viele Versorger und Vermieter nach dem Zählerstand. Unsere Ratgeber erklären, wie Sie richtig ablesen und Ihren Gasverbrauch von Kubikmetern in Kilowattstunden umrechnen.',
+  lead: 'Zum Jahreswechsel fragen viele Versorger und Vermieter nach dem Zählerstand. Unsere Ratgeber erklären, wie Sie den <a class="inline-link" href="/ratgeber/zaehlerstand-jahreswechsel/">Zählerstand zum Jahreswechsel richtig ablesen</a> und Ihren <a class="inline-link" href="/ratgeber/gas-kubikmeter-in-kwh/">Gasverbrauch von Kubikmetern in Kilowattstunden umrechnen</a>.',
 })}
 
 <section class="section section--alt" aria-labelledby="daten">

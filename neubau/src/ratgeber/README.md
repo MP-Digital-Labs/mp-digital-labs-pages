@@ -23,9 +23,10 @@ Wiederverwendbares System für Suchmaschinen-Einstiegsseiten. Jede App kann Ratg
 | `teaser` | ja | Kurztext für Karten |
 | `published`, `updated` | ja | `JJJJ-MM-TT`; `updated` bei jeder inhaltlichen Änderung anpassen |
 | `sections` | ja | `[{ id, title, html }]`; im `html` nur H3 und tiefer; die ids `app`, `fragen`, `weiterlesen` sind reserviert |
-| `appBox` | nein | App-Kasten: `title`, `tocTitle`, `kicker`, `text`, `free`, `pro`, `note` |
+| `appBox` | nein | App-Kasten: `title`, `tocTitle`, `kicker`, `text`, `free`, `pro`, `note`, `cta` (Satz direkt vor dem Store-Button) |
 | `faq` | nein | `[[Frage, Antwort]]`; erzeugt den sichtbaren Fragenblock und `FAQPage` |
 | `sources` | nein | `[[Bezeichnung, URL]]`, für Fachangaben mit Quelle |
+| `sourcesAccessed` | nein | Abrufdatum der Quellen `JJJJ-MM-TT`, wird sichtbar angezeigt |
 | `related` | nein | slugs verwandter Ratgeber oder Rechner |
 | `campaign` | nein | eigener Kampagnen-Anlass statt `ratgeber`, z. B. `rechner_gas` bei einem Ratgeber mit Rechner |
 | `order`, `cardTitle`, `topic`, `icon` | nein | Reihenfolge (kleiner zuerst), Kartentitel, Themenzeile, Symbol aus `ui.mjs` |

@@ -17,11 +17,11 @@ const rechner = `<div class="demo" data-demo="gas">
     <div class="aura" aria-hidden="true"></div>
     <p class="note" data-warn hidden>${icon('shield')}<span><strong>Bitte prüfen:</strong> Der neue Zählerstand liegt unter dem alten.</span></p>
     <div class="demo__res">
-      <div class="demo__kpi demo__kpi--main" aria-live="polite"><span>Verbrauch in Kilowattstunden</span><strong><span data-out="kwh">1.489,6</span><small>kWh</small></strong></div>
+      <div class="demo__kpi demo__kpi--main" aria-live="polite"><span>Verbrauch in Kilowattstunden (Näherung)</span><strong><span data-out="kwh">1.489,6</span><small>kWh</small></strong></div>
       <div class="demo__kpi"><span>Verbrauch in Kubikmetern</span><strong><span data-out="m3">140</span><small>m³</small></strong></div>
       <div class="demo__kpi"><span>Umrechnungsfaktor</span><strong><span data-out="faktor">10,64</span><small>kWh/m³</small></strong></div>
     </div>
-    <p class="demo__note">${icon('sparkle')}<span>Der Rechner rechnet nur in Ihrem Browser; es werden keine Daten übertragen. Voreingestellt sind die Beispielwerte unten. Maßgeblich sind Zustandszahl und Brennwert auf Ihrer Rechnung.</span></p>
+    <p class="demo__note">${icon('sparkle')}<span><strong>Näherung – maßgeblich ist Ihre Rechnung.</strong> Gerechnet wird mit der Formel oben: m³ × Zustandszahl × Brennwert. Der Rechner rechnet nur in Ihrem Browser; Eingaben werden weder gespeichert noch übertragen. Voreingestellt sind die Beispielwerte unten.</span></p>
   </div>
 </div>`;
 
@@ -50,13 +50,13 @@ export default {
 <ul>
   <li><strong>Verbrauch in m³:</strong> neuer Zählerstand minus alter Zählerstand.</li>
   <li><strong>Zustandszahl:</strong> Sie rechnet das gemessene Gasvolumen auf den Normzustand um (0 °C, 1.013,25 mbar) und berücksichtigt so Temperatur und Luftdruck am Zähler. Sie liegt meist knapp unter 1.</li>
-  <li><strong>Brennwert:</strong> der Energiegehalt des Gases in kWh pro m³. Laut Bundesnetzagentur liegt er bei L-Gas zwischen 8,4 und etwa 11,2 kWh/m³, bei dem in Deutschland überwiegend gelieferten H-Gas bei etwa 10 bis 13,1 kWh/m³.</li>
+  <li><strong>Brennwert:</strong> der Energiegehalt des Gases in kWh pro m³. Laut Bundesnetzagentur liegt er bei L-Gas zwischen 8,4 und ca. 11,2 kWh/m³, bei dem in Deutschland überwiegend gelieferten H-Gas bei ca. 10 bis 13,1 kWh/m³.</li>
 </ul>`,
     },
     {
       id: 'werte',
       title: 'Wo stehen Zustandszahl und Brennwert?',
-      html: `<p>Beide Werte stehen auf Ihrer Gasrechnung. Abgerechnet wird mit einem Abrechnungsbrennwert: einem Durchschnitt für den Abrechnungszeitraum. Der Brennwert hängt von der Zusammensetzung des Gases ab und schwankt deshalb; der Netzbetreiber veröffentlicht ihn monatsgenau. Wer zwischen zwei Rechnungen selbst rechnet, nimmt am einfachsten die Werte der letzten Rechnung und erhält so eine gute Näherung.</p>`,
+      html: `<p>Beide Werte stehen auf Ihrer Gasrechnung. Abgerechnet wird mit einem Abrechnungsbrennwert: einem Durchschnitt für den Abrechnungszeitraum. Der Brennwert hängt von der Zusammensetzung des Gases ab und schwankt deshalb; der Netzbetreiber veröffentlicht ihn monatsgenau. Zustandszahl und Brennwert unterscheiden sich je nach Netzgebiet und Zeitraum; maßgeblich sind immer die Werte auf Ihrer eigenen Rechnung. Wer zwischen zwei Rechnungen selbst rechnet, nimmt am einfachsten die Werte der letzten Rechnung und erhält so eine gute Näherung.</p>`,
     },
     {
       id: 'beispiel',
@@ -81,12 +81,14 @@ ${rechner}`,
     kicker: 'Android-App von MP Digital Labs',
     text: 'Wer monatlich abliest, sieht den Gasverbrauch der Heizsaison im Verlauf statt einmal im Jahr auf der Rechnung. Mit VerbrauchsMonitor DE tragen Sie Ablesedatum und Zählerstand ein; der Verbrauch zwischen zwei Ablesungen erscheint in der Übersicht (kostenlos, bis zu 2 Zähler). Mit Pro (einmaliger Kauf, kein Abo) hinterlegen Sie Tarife mit Arbeits- und Grundpreis und sehen geschätzte Kosten.',
     note: 'Die Daten bleiben auf Ihrem Gerät, ein Benutzerkonto ist nicht nötig. Die berechneten Kosten sind Schätzungen und ersetzen keine Abrechnung Ihres Versorgers.',
+    cta: 'VerbrauchsMonitor DE ist kostenlos bei Google Play erhältlich. Pro ist ein einmaliger Kauf, kein Abo.',
   },
   faq: [
     ['Warum ist der Brennwert nicht jeden Monat gleich?', 'Erdgas ist ein Naturprodukt; sein Energiegehalt hängt von der genauen Zusammensetzung ab. Für die Rechnung wird deshalb ein durchschnittlicher Abrechnungsbrennwert verwendet.'],
     ['Was ist der Unterschied zwischen H-Gas und L-Gas?', 'H-Gas hat einen höheren Energiegehalt als L-Gas. Welches Gas Sie erhalten, steht auf Ihrer Rechnung oder erfahren Sie bei Ihrem Netzbetreiber.'],
     ['Warum liegt die Zustandszahl unter 1?', 'Sie rechnet das Gasvolumen am Zähler auf den Normzustand bei 0 °C und 1.013,25 mbar um. Weil das Gas am Zähler in der Regel deutlich wärmer als 0 °C ist, ergibt sich meist ein Wert knapp unter 1.'],
   ],
+  sourcesAccessed: '2026-12-06',
   sources: [
     ['Bundesnetzagentur: Brennwert (Gas)', 'https://www.bundesnetzagentur.de/SharedDocs/A_Z_Glossar/B/Brennwert%20(Gas).html'],
     ['Bundesnetzagentur: Rechnungen', 'https://www.bundesnetzagentur.de/DE/Vportal/Energie/RechnungenSperrungen/Rechnungen-table.html'],

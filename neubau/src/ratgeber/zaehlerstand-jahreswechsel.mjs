@@ -32,8 +32,8 @@ export default {
       id: 'zaehlerarten',
       title: 'Strom, Gas, Wasser und Wärme: worauf es ankommt',
       html: `<ul>
-  <li><strong>Stromzähler mit Zählwerk:</strong> Die schwarzen Ziffern zeigen die verbrauchten Kilowattstunden (kWh).</li>
-  <li><strong>Digitaler Stromzähler:</strong> Das Display wechselt oft zwischen mehreren Werten. Der Gesamtverbrauch steht in der Regel bei der Kennzahl 1.8.0, bei zwei Tarifen zusätzlich bei 1.8.1 und 1.8.2.</li>
+  <li><strong>Stromzähler mit Zählwerk:</strong> Die schwarzen Ziffern zeigen in der Regel die verbrauchten Kilowattstunden (kWh) – Nachkommastelle (oft rot umrandet) weglassen, wenn der Versorger nichts anderes verlangt.</li>
+  <li><strong>Digitaler Stromzähler:</strong> Das Display wechselt oft zwischen mehreren Werten. Der Gesamtverbrauch steht in der Regel bei der Kennzahl 1.8.0, bei zwei Tarifen zusätzlich bei 1.8.1 und 1.8.2. Mit Einspeisung (z. B. Balkonkraftwerk) gibt es zusätzlich 2.8.0 – das ist die eingespeiste Menge, nicht Ihr Verbrauch.</li>
   <li><strong>Gaszähler:</strong> Er zählt Kubikmeter (m³), nicht Kilowattstunden. Wie daraus die kWh auf Ihrer Rechnung werden, erklärt unser <a href="/ratgeber/gas-kubikmeter-in-kwh/">Ratgeber zur Umrechnung</a>.</li>
   <li><strong>Wasserzähler:</strong> Ebenfalls in Kubikmetern; auch hier zählen in der Regel die schwarzen Ziffern.</li>
   <li><strong>Wärme:</strong> Wärmemengenzähler und Heizkostenverteiler in Mietwohnungen erfasst meist ein Messdienst. Für Ihre eigenen Aufzeichnungen können Sie den angezeigten Wert trotzdem notieren.</li>
@@ -53,6 +53,7 @@ export default {
     free: ['bis zu 2 Zähler', 'Erinnerungen an Ablesetermine', 'CSV-Import, Sicherung und Wiederherstellung'],
     pro: ['unbegrenzt viele Zähler', 'Monats- und Jahresvergleich', 'Tarife und geschätzte Kosten'],
     note: 'Die Daten bleiben auf Ihrem Gerät, ein Benutzerkonto ist nicht nötig. Die berechneten Kosten sind Schätzungen und ersetzen keine Abrechnung Ihres Versorgers.',
+    cta: 'VerbrauchsMonitor DE ist kostenlos bei Google Play erhältlich. Pro ist ein einmaliger Kauf, kein Abo.',
   },
   faq: [
     ['Muss ich meinen Zählerstand zum Jahreswechsel melden?', 'Das hängt von Versorger und Vertrag ab. Viele fordern ihn mit einem Ableseschreiben oder im Kundenportal an. Ohne Meldung wird der Verbrauch häufig geschätzt.'],

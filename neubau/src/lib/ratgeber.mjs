@@ -113,6 +113,7 @@ function appBox(g, app) {
   ${b.free ? `<p class="gbox__label">Kostenlos</p>${checklist(b.free)}` : ''}
   ${b.pro ? `<p class="gbox__label">Pro – einmaliger Kauf, kein Abo</p>${checklist(b.pro)}` : ''}
   ${b.note ? `<p class="gbox__note">${b.note}</p>` : ''}
+  ${b.cta ? `<p class="gbox__cta">${b.cta}</p>` : ''}
   <div class="gbox__actions">${playButton(app, { campaign: g.campaign || g.coll.campaign })}${link(app.path, `Mehr über ${app.name}`)}</div>
 </div>`;
 }
@@ -147,7 +148,7 @@ function page(g) {
     ...(g.faq?.length ? [['fragen', 'Häufige Fragen']] : []),
   ];
   const sources = g.sources?.length
-    ? `<p class="gsrc"><strong>Quellen:</strong> ${g.sources
+    ? `<p class="gsrc"><strong>Quellen${g.sourcesAccessed ? ` (abgerufen am ${dateDe(g.sourcesAccessed)})` : ''}:</strong> ${g.sources
         .map(([label, href]) => `<a href="${href}" rel="noopener noreferrer">${label}</a>`)
         .join(' · ')}</p>`
     : '';
