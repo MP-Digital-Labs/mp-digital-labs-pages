@@ -154,17 +154,36 @@
 
   /* ---------- Rechner: Gas m³ in kWh (Ratgeber) ---------- */
   $$('[data-demo="gas"]').forEach((root) => {
+    // Fachliche Pruefung 06.12.2026 (VM-Marketing): leere oder unplausible Felder nicht als 0 rechnen.
+    const roh = (name) => {
+      const el = $(`[name="${name}"]`, root);
+      if (!el || el.value === '' || (el.validity && el.validity.badInput)) return NaN;
+      const v = parseFloat(String(el.value).replace(',', '.'));
+      return Number.isFinite(v) ? v : NaN;
+    };
     const update = () => {
-      const diff = val(root, 'neu') - val(root, 'alt');
-      const faktor = val(root, 'zustand') * val(root, 'brennwert');
+      const alt = roh('alt');
+      const neu = roh('neu');
+      const zustand = roh('zustand');
+      const brennwert = roh('brennwert');
       const warn = $('[data-warn]', root);
-      warn.hidden = diff >= 0;
-      if (diff < 0) {
-        ['kwh', 'm3'].forEach((k) => set(root, k, '–'));
-      } else {
-        set(root, 'm3', new Intl.NumberFormat('de-DE', { maximumFractionDigits: 3 }).format(diff));
-        set(root, 'kwh', fmt(diff * faktor, 1));
+      const warnText = $('[data-warn-text]', root);
+      let hinweis = '';
+      if ([alt, neu, zustand, brennwert].some((v) => Number.isNaN(v))) hinweis = 'Bitte alle vier Felder ausfüllen.';
+      else if (alt < 0 || neu < 0) hinweis = 'Zählerstände können nicht negativ sein.';
+      else if (neu < alt) hinweis = 'Der neue Zählerstand liegt unter dem alten.';
+      else if (zustand < 0.5 || zustand > 1.5) hinweis = 'Die Zustandszahl liegt üblicherweise knapp unter 1 – bitte den Wert von der Rechnung übernehmen.';
+      else if (brennwert < 5 || brennwert > 15) hinweis = 'Der Brennwert liegt üblicherweise zwischen etwa 8 und 13 kWh/m³ – bitte den Wert von der Rechnung übernehmen.';
+      warn.hidden = hinweis === '';
+      if (warnText && hinweis) warnText.textContent = hinweis;
+      if (hinweis) {
+        ['kwh', 'm3', 'faktor'].forEach((k) => set(root, k, '–'));
+        return;
       }
+      const diff = Math.round((neu - alt) * 1000) / 1000;
+      const faktor = zustand * brennwert;
+      set(root, 'm3', new Intl.NumberFormat('de-DE', { maximumFractionDigits: 3 }).format(diff));
+      set(root, 'kwh', fmt(diff * faktor, 1));
       set(root, 'faktor', fmt(faktor, 2));
     };
     bindPair(root, update);

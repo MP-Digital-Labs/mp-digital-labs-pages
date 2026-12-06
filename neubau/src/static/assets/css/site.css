@@ -611,6 +611,7 @@ a.acard:hover .acard__top > .ico { transform: translateX(4px); color: var(--blue
 .demo__fig text { font-family: var(--font); font-size: 11px; font-weight: 600; fill: var(--accent); }
 .demo__note { position: relative; display: flex; gap: 8px; font-size: 0.82rem; line-height: 1.5; color: var(--ink-3); }
 .demo__note .ico { flex: 0 0 auto; width: 15px; height: 15px; margin-top: 2px; }
+.demo__hint { margin: -6px 0 0; font-size: 0.82rem; line-height: 1.5; color: var(--ink-3); }
 .demo .seg { display: inline-flex; flex-wrap: wrap; gap: 2px; min-width: 0; margin: 0; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--mist); }
 .demo .seg label { position: relative; cursor: pointer; }
 .demo .seg input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
