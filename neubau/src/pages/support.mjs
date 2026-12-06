@@ -4,6 +4,7 @@ import { icon, esc, btn, sectionHead, breadcrumbs, appIcon, faq, mailto, mailCar
 const crumbs = [['Start', '/'], ['Support', '/support/']];
 const br = APPS.baurechner;
 const vm = APPS.verbrauchsmonitor;
+const ff = APPS.fuelandfortune;
 
 const cards = [
   {
@@ -24,6 +25,15 @@ const cards = [
       ['Wie sichere ich meine Daten?', 'Über die lokale Backup-Funktion. Speicherort und Datei wählen Sie selbst über den Dateidialog des Systems.'],
     ],
   },
+  {
+    app: ff,
+    text: 'Fragen zu Spielstand, Belohnungsvideos, Käufen oder Datenschutzeinstellungen.',
+    faqs: [
+      ['Muss ich Werbung ansehen?', 'Nein. Es gibt keine Banner und keine Werbeunterbrechungen. Ein Belohnungsvideo startet nur, wenn Sie es selbst auswählen; ohne Werbung bleibt das Spiel vollständig spielbar.'],
+      ['Wo ändere ich meine Einwilligung zur Werbung?', 'Jederzeit im Spiel unter Profil → Einstellungen (Zahnrad) → Datenschutzeinstellungen.'],
+      ['Werden meine Käufe wiederhergestellt?', 'Dauerhafte Käufe wie Premium-Tankwart und Offline-Erweiterung stellt das Spiel nach einer Neuinstallation automatisch über Ihr Google-Konto wieder her. Diamanten und Spielfortschritt sind Teil des Spielstands auf Ihrem Gerät.'],
+    ],
+  },
 ];
 
 // Vorlage für Support-E-Mails: die drei Angaben aus „Vor dem Schreiben“
@@ -34,7 +44,7 @@ const supportMail = (appName = '') => ({
 });
 
 const tips = [
-  ['phone', 'Welche App?', 'BauRechner DE oder VerbrauchsMonitor DE – und wenn möglich die installierte Version.'],
+  ['phone', 'Welche App?', 'BauRechner DE, VerbrauchsMonitor DE oder Fuel & Fortune – und wenn möglich die installierte Version.'],
   ['flow', 'Was ist passiert?', 'Kurze Reihenfolge der Schritte: Was haben Sie gemacht, was erwartet und was ist stattdessen passiert?'],
   ['search', 'Welches Gerät?', 'Android-Version und Gerätemodell helfen bei Darstellungs- oder Systemproblemen.'],
 ];
@@ -42,7 +52,7 @@ const tips = [
 export default {
   path: '/support/',
   title: 'Support',
-  description: 'Hilfe, häufige Fragen, Datenschutz und direkter E-Mail-Kontakt für BauRechner DE und VerbrauchsMonitor DE von MP Digital Labs.',
+  description: 'Hilfe, häufige Fragen, Datenschutz und direkter E-Mail-Kontakt für BauRechner DE, VerbrauchsMonitor DE und Fuel & Fortune von MP Digital Labs.',
   priority: 0.7,
   breadcrumbs: crumbs,
   jsonld: [
@@ -75,7 +85,7 @@ export default {
       <div class="scard__links">
         ${btn(app.path, 'Produktseite', { variant: 'secondary', size: 'sm' })}
         ${btn(app.privacy, 'Datenschutz', { variant: 'secondary', size: 'sm', iconName: 'shield' })}
-        ${app.available ? btn(esc(playUrl(app, 'website')), 'Google Play', { variant: 'secondary', size: 'sm' }) : ''}
+        ${app.available ? btn(playUrl(app, 'website'), 'Google Play', { variant: 'secondary', size: 'sm' }) : ''}
         <a class="btn btn--primary btn--sm" href="${mailto(SITE.email, supportMail(app.name))}"><span>Frage per E-Mail</span>${icon('mail')}</a>
       </div>
     </article>`
@@ -113,7 +123,7 @@ export default {
       ${sectionHead({ index: '02', label: 'Direkter Kontakt', id: 'anfrage', title: 'Problem nicht gefunden?', cls: 'shead--stack' })}
       <p class="lead" style="font-size:1.0625rem">Schreiben Sie kurz, um welche App es geht und was genau passiert. Wir antworten per E-Mail.</p>
       <div class="contact-list" style="margin-top:32px">
-        ${[br, vm]
+        ${[br, vm, ff]
           .map((a) => `<a class="contact-item" href="${mailto(SITE.email, supportMail(a.name))}">${appIcon(a, 44)}<div><span>E-Mail mit Vorlage</span><strong>Support ${a.name}</strong></div></a>`)
           .join('')}
       </div>

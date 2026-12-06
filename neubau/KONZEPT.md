@@ -47,7 +47,7 @@ Die Gestaltung leitet sich direkt aus dem offiziellen Kreislogo ab: tiefes Nacht
 - **Hell als Grundfläche, Nacht als Akzent**: Header, Heros und Inhalte sind hell (Weiß, kühles Grau `#f4f6fa`, zarte Verläufe). Nachtblau `#060a12` erscheint gezielt bei Studio-Band, Screenshot-Galerien, Pro-Karte und Footer.
 - **Markenmotiv Ring**: Konzentrische, feine Ringe mit einem blauen Lichtbogen greifen den Logo-Ring auf, hinter den Screenshots, dem Logo und im Abschluss-Panel. Weiche blaue Leuchtflächen ersetzen harte Effekte.
 - **Silberverlauf**: Nur ein Schlüsselsatz pro Seite trägt den Verlauf Silber → Blau, analog zu „M“ und „P“ im Logo.
-- **Produktfarben**: BauRechner Orange und VerbrauchsMonitor Blau, beide aus den App-Icons, als Akzent auf den jeweiligen Produktseiten.
+- **Produktfarben**: BauRechner Orange, VerbrauchsMonitor Blau und Fuel & Fortune Petrol, jeweils aus den App-Icons, als Akzent auf den jeweiligen Produktseiten.
 
 ### Typografie
 
@@ -104,15 +104,17 @@ Beide Schriften sind variabel, lokal gehostet und stehen unter der SIL Open Font
 /                               Start
 ├── /apps/                      Produktportfolio (Vorstellungsgrafiken) + Vergleich
 │   ├── /apps/baurechner-de/        Produktseite + Screenshot-Galerie + Web-Demo „Raum-Aufmaß“
-│   └── /apps/verbrauchsmonitor-de/ Produktseite + Screenshot-Galerie + Web-Demo „Verbrauch & Kosten“
+│   ├── /apps/verbrauchsmonitor-de/ Produktseite + Screenshot-Galerie + Web-Demo „Verbrauch & Kosten“
+│   └── /apps/fuel-and-fortune/     Produktseite des Spiels + Screenshot-Galerie (ohne Web-Demo)
 ├── /arbeitsweise/              Wie eigene Produkte entstehen: Prozess, Qualitätsstandards, Praxisbeispiele
 ├── /studio/                    Über das Unternehmen, Haltung, Profil
-├── /support/                   Hilfe je App (#baurechner, #verbrauchsmonitor), FAQ, E-Mail mit Vorlage
+├── /support/                   Hilfe je App (#baurechner, #verbrauchsmonitor, #fuelandfortune), FAQ, E-Mail mit Vorlage
 ├── /kontakt/                   E-Mail-Kontakt mit Kopierfunktion, Themen mit vorbelegtem Betreff
 ├── /impressum/
 ├── /datenschutz.html
 ├── /datenschutz-baurechner.html
-└── /datenschutz-verbrauchsmonitor.html
+├── /datenschutz-verbrauchsmonitor.html
+└── /datenschutz-fuelandfortune.html
 ```
 
 **Alle bisherigen URLs und Anker bleiben erhalten**, inklusive `/#kontakt` und `/support/#…`. Das prüft der Build bei jedem Lauf automatisch.
@@ -143,9 +145,9 @@ Korrigiert gegenüber dem vorherigen Stand: „bis zu zwei Projekte“ (BauRechn
 
 | Bild | Quelle | Verwendung |
 |---|---|---|
-| App-Icons (2) | Store-Symbole 512 px (BauRechner: App-Symbol P1) | Header-Menü, Karten, Produktseiten, Support |
-| Screenshots (BauRechner 8, VerbrauchsMonitor 7) | Store-Grafiken; BauRechner 1.0.0 und VerbrauchsMonitor 1.0.4, Original je 1080 × 1920 px (ausgeliefert in 941 px Breite) | Start (Hero, Showcase), Produktseiten (Hero, Galerie mit Lightbox) |
-| Vorstellungsgrafiken (2) | Store-Grafiken, 1024 × 500 px | App-Übersicht, OG-Bild der Produktseiten |
+| App-Icons (3) | Store-Symbole 512 px (BauRechner: App-Symbol P1; Fuel & Fortune: Variante A v02) | Header-Menü, Karten, Produktseiten, Support |
+| Screenshots (BauRechner 8, VerbrauchsMonitor 7, Fuel & Fortune 5) | Store-Grafiken; BauRechner 1.0.0, VerbrauchsMonitor 1.0.4 und Fuel & Fortune 0.0.16+34 (deutsch, v02), Original je 1080 × 1920 px (ausgeliefert in 941 px Breite) | Start (Hero, Showcase), Produktseiten (Hero, Galerie mit Lightbox) |
+| Vorstellungsgrafiken (3) | Store-Grafiken, 1024 × 500 px (Fuel & Fortune: deutsche Fassung v02) | App-Übersicht, OG-Bild der Produktseiten |
 | Firmenlogo | vom Auftraggeber bereitgestellt | siehe Abschnitt 4 |
 
 Die heruntergeladenen Store-Dateien stimmen byte-genau mit den lokalen Originalen überein, die bei MP Digital Labs liegen (Marketing- und Play-Store-Ordner). Ausgeliefert wird WebP in 480 px (Galerie) und 941 px (Originalbreite, Lightbox). Neu erzeugen mit `npm run images`.

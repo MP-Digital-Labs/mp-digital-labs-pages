@@ -3,6 +3,7 @@ import { icon, esc, btn, link, sectionHead, appIcon, ctaBand, eyebrow, logo, sho
 
 const br = APPS.baurechner;
 const vm = APPS.verbrauchsmonitor;
+const ff = APPS.fuelandfortune;
 
 // Hero: Original-Screenshots beider Apps aus Google Play vor dem Ring-Motiv des Logos
 function heroVisual() {
@@ -43,9 +44,9 @@ function tile(app, { shots, meta }) {
       <ul class="tile__meta">${meta.map(([ic, t]) => `<li>${icon(ic)}${t}</li>`).join('')}</ul>
       <div class="tile__foot">
         ${app.available
-          ? `<p class="tile__price">Kostenlos · <strong>Pro einmalig ${app.pricing.proPrice}</strong></p>`
+          ? `<p class="tile__price">${app.pricing ? `Kostenlos · <strong>Pro einmalig ${app.pricing.proPrice}</strong>` : app.priceNote}</p>`
           : '<p class="tile__price"><strong>In Überarbeitung</strong> · vorübergehend nicht erhältlich</p>'}
-        <div class="tile__links">${link(app.path, 'Zur App')}${app.available ? link(esc(playUrl(app, 'website')), 'Google Play', 'tlink tlink--muted') : ''}</div>
+        <div class="tile__links">${link(app.path, 'Zur App')}${app.available ? link(playUrl(app, 'website'), 'Google Play', 'tlink tlink--muted') : ''}</div>
       </div>
     </div>
   </article>`;
@@ -122,6 +123,19 @@ export default {
         ? 'Kostenlos bei Google Play.'
         : [br, vm].map((a) => (a.available ? `${a.name} ist kostenlos bei Google Play erhältlich.` : unavailableText(a))).join(' ')
     } Preise für Pro laut Google Play, Stand ${PRICES_AS_OF} – einmaliger Kauf, kein Abo.</p>
+    ${
+      ff.available
+        ? `<div class="duo-game">
+      <div class="duo-game__intro reveal">
+        ${eyebrow('', 'Spiele')}
+        <h3 class="duo-game__title">Ein Aufbauspiel zum Abschalten.</h3>
+        <p>Fuel &amp; Fortune: Idle Tycoon ist kostenlos bei Google Play erhältlich – ohne Zwangswerbung, mit freiwilligen Belohnungsvideos und optionalen In-App-Käufen ohne Abo.</p>
+        ${link(ff.path, 'Mehr zum Spiel')}
+      </div>
+      ${tile(ff, { shots: [1, 3], meta: [['shield', 'Keine Zwangswerbung'], ['pin', 'Drei Standorte'], ['user', 'Ohne Konto']] })}
+    </div>`
+        : ''
+    }
   </div>
 </section>
 

@@ -75,13 +75,13 @@ export function btn(href, label, { variant = 'primary', size = '', iconName, cls
   const ic = iconName ?? (ext ? 'external' : 'arrow');
   const attrs = ext ? ' target="_blank" rel="noopener noreferrer"' : '';
   const sr = ext ? '<span class="sr-only"> (öffnet in neuem Tab)</span>' : '';
-  return `<a class="btn btn--${variant}${size ? ` btn--${size}` : ''} ${cls}" href="${href}"${attrs}><span>${label}</span>${ic ? icon(ic) : ''}${sr}</a>`;
+  return `<a class="btn btn--${variant}${size ? ` btn--${size}` : ''} ${cls}" href="${esc(href)}"${attrs}><span>${label}</span>${ic ? icon(ic) : ''}${sr}</a>`;
 }
 
 export function link(href, label, cls = 'tlink') {
   const ext = isExternal(href);
   const attrs = ext ? ' target="_blank" rel="noopener noreferrer"' : '';
-  return `<a class="${cls}" href="${href}"${attrs}>${label}${icon(ext ? 'external' : 'arrow')}${ext ? '<span class="sr-only"> (öffnet in neuem Tab)</span>' : ''}</a>`;
+  return `<a class="${cls}" href="${esc(href)}"${attrs}>${label}${icon(ext ? 'external' : 'arrow')}${ext ? '<span class="sr-only"> (öffnet in neuem Tab)</span>' : ''}</a>`;
 }
 
 // campaign: Anlass der Kampagnenkennung (siehe playUrl in site.mjs), z. B. 'produktseite'
@@ -243,14 +243,17 @@ export function appCard(app, { headingLevel = 3 } = {}) {
       <${h} class="acard__title"><a href="${app.path}">${app.name}</a></${h}>
       <p class="acard__text">${app.summary}</p>
       ${app.available
-        ? `<p class="acard__price">Kostenlos laden · <strong>Pro einmalig ${app.pricing.proPrice}</strong> · kein Abo</p>`
+        ? `<p class="acard__price">${app.pricing ? `Kostenlos laden · <strong>Pro einmalig ${app.pricing.proPrice}</strong> · kein Abo` : app.priceNote}</p>`
         : '<p class="acard__price"><strong>Wird derzeit überarbeitet</strong> · vorübergehend nicht bei Google Play erhältlich</p>'}
-      <div class="acard__links">${link(app.path, 'Mehr erfahren')}${app.available ? link(esc(playUrl(app, 'website')), 'Google Play', 'tlink tlink--muted') : ''}</div>
+      <div class="acard__links">${link(app.path, 'Mehr erfahren')}${app.available ? link(playUrl(app, 'website'), 'Google Play', 'tlink tlink--muted') : ''}</div>
     </div>
   </article>`;
 }
 
-export const allApps = () => Object.values(APPS).filter((a) => a.status === 'live');
+export const allApps = () => Object.values(APPS).filter((a) => a.status === 'live' && a.kind !== 'game');
+
+// Veröffentlichte Spiele (eigene Rubrik „Spiele“ in der App-Übersicht)
+export const allGames = () => Object.values(APPS).filter((a) => a.status === 'live' && a.kind === 'game');
 
 // Kostenlos & Pro – Inhalte aus APPS[x].pricing (geprüft gegen Google Play und App)
 export function plans(app, asOf) {

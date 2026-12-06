@@ -45,6 +45,16 @@ const PLAY = {
   'vm-shot-5': 'VKqvV2oYZdevld_C1pMu4VtSM81LVmwjv2tJkltg_gac6GDL_oFVqpkEcKgTffSB3C0awxWV2h7taxU-9GgE',
   'vm-shot-6': 'mErE0xOk0RDalM5GoiK2fjKHNF6oBMuGF724zHpNvtyM9qS_daV60L7DU4DATAIG1LCKE6OOb65dDwePkPO7WA',
   'vm-shot-7': '57GjTC6SseZn6MTor5Lyn9bTG8HcFqa_E4P0Zs1_fqTlVmeO_vPfze7Bp_Lst2lY55NGGtKeKltzlPQkv8Hm',
+  // Fuel & Fortune: Idle Tycoon (Stand 4. Dezember 2026): freigegebene Store-Grafiken 0.0.16+34 (deutsch, v02)
+  // und App-Symbol Variante A v02, ohne Play-ID. Die Originale werden vor dem Aufruf unverändert als
+  // .cache/play/ff-*.png abgelegt und per SHA-256 gegen die jeweilige FREIGABE.md geprüft.
+  'ff-icon': null,
+  'ff-feature': null,
+  'ff-shot-1': null,
+  'ff-shot-2': null,
+  'ff-shot-3': null,
+  'ff-shot-4': null,
+  'ff-shot-5': null,
 };
 
 const sources = { logo: path.join(root, 'brand-src', 'mpdl-logo-original.webp') };
@@ -76,7 +86,7 @@ const jobs = [
   { out: '.favicon-32.png', src: 'logo', op: 'mark', size: 32, type: P },
   { out: '.favicon-48.png', src: 'logo', op: 'mark', size: 48, type: P },
 ];
-for (const k of ['br', 'vm']) {
+for (const k of ['br', 'vm', 'ff']) {
   jobs.push({ out: `assets/img/apps/${k}-icon-192.webp`, src: `${k}-icon`, op: 'fit', size: 192, type: W, q: 0.9 });
   jobs.push({ out: `assets/img/apps/${k}-feature-1024.webp`, src: `${k}-feature`, op: 'width', size: 1024, type: W, q: 0.86 });
   jobs.push({ out: `assets/img/apps/${k}-feature-640.webp`, src: `${k}-feature`, op: 'width', size: 640, type: W, q: 0.86 });
