@@ -1,5 +1,6 @@
 import { SITE, APPS, PRICES_AS_OF } from '../lib/site.mjs';
-import { icon, btn, link, sectionHead, appIcon, status, facts, faq, checklist, featureGrid, steps, breadcrumbs, playButton, ctaBand, numInput, shot, gallery, plans, proTag, mark } from '../lib/ui.mjs';
+import { guidesFor } from '../lib/ratgeber.mjs';
+import { icon, btn, link, sectionHead, appIcon, status, facts, faq, checklist, featureGrid, steps, breadcrumbs, playButton, ctaBand, numInput, shot, gallery, plans, proTag, mark, faqLd, guideList } from '../lib/ui.mjs';
 
 const app = APPS.verbrauchsmonitor;
 const crumbs = [['Start', '/'], ['Apps', '/apps/'], [app.name, app.path]];
@@ -23,11 +24,14 @@ const flow = [
 ];
 
 const faqs = [
-  ['Welche Zähler kann ich verwalten?', 'Strom, Gas, Wasser sowie Wärme beziehungsweise Heizung.'],
+  ['Welche Zähler kann ich mit VerbrauchsMonitor DE erfassen?', 'Strom, Gas, Wasser sowie Wärme beziehungsweise Heizung. Kostenlos verwalten Sie bis zu zwei aktive Zähler, mit Pro beliebig viele.'],
   ['Was ist kostenlos, was enthält Pro?', `Kostenlos verwalten Sie bis zu zwei Zähler, erfassen Zählerstände, nutzen Erinnerungen und Backups. Pro schaltet unbegrenzt viele Zähler sowie Auswertungen, Trends und Tarif- und Kostenanalysen frei – einmalig ${app.pricing.proPrice}, kein Abo.`],
-  ['Brauche ich ein Benutzerkonto?', 'Nein. Für die Kernfunktionen ist kein MP-Digital-Labs-Konto erforderlich.'],
+  ['Ist Pro ein Abo?', 'Nein. Die Grundfunktionen sind kostenlos. Pro ist ein einmaliger Kauf über Google Play; den aktuellen Preis zeigt Google Play vor dem Kauf an.'],
+  ['Brauche ich ein Benutzerkonto?', 'Nein. Für die Verbrauchsverwaltung brauchen Sie kein Benutzerkonto. Ihre Zählerstände werden lokal auf Ihrem Gerät gespeichert.'],
+  ['Kann die App meinen Zählerstand an den Versorger senden?', 'Nein. VerbrauchsMonitor DE ist Ihr eigenes Verbrauchsprotokoll. Die Meldung an den Versorger erfolgt über dessen Portal, App oder Ableseschreiben.'],
   ['Werden Daten an Google übertragen?', 'Ihre Zählerstände und Verbräuche nicht. Für Kauf, Wiederherstellung und Prüfung von Pro verbindet sich die App mit Google Play. Die dafür eingebundene Google-Play-Bibliothek kann dabei technische Diagnosedaten verschlüsselt an Google übermitteln.'],
   ['Sind die Kostenwerte eine exakte Abrechnung?', 'Nein. Die Kostenanalyse (Pro) berechnet nachvollziehbare Schätzungen auf Basis Ihrer Eingaben und ersetzt keine Abrechnung des Versorgers.'],
+  ['Gibt es VerbrauchsMonitor DE für das iPhone?', 'Nein. VerbrauchsMonitor DE gibt es nur für Android, bei Google Play.'],
   ['Wo finde ich die Datenschutzerklärung?', `Die vollständige <a class="inline-link" href="${app.privacy}">Datenschutzerklärung für VerbrauchsMonitor DE</a> ist jederzeit online abrufbar.`],
 ];
 
@@ -69,8 +73,10 @@ function demo() {
 export default {
   path: app.path,
   title: 'VerbrauchsMonitor DE – Zählerstände & Verbrauch',
+  // Suchbegriffe vorn im Seitentitel (Entwurf E3, MA-24)
+  fullTitle: 'Zählerstände-App für Strom, Gas & Wasser – VerbrauchsMonitor DE',
   description:
-    'VerbrauchsMonitor DE erfasst Zählerstände für Strom, Gas, Wasser und Wärme offline und macht Verbrauch und Kosten nachvollziehbar – ohne Konto.',
+    'Zählerstände für Strom, Gas, Wasser und Wärme erfassen und den Verbrauch im Blick behalten: VerbrauchsMonitor DE für Android – kostenlos, ohne Konto.',
   theme: 'verbrauchsmonitor',
   priority: 0.9,
   breadcrumbs: crumbs,
@@ -91,6 +97,7 @@ export default {
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
       publisher: { '@id': `${SITE.url}/#organization` },
     },
+    faqLd(faqs),
   ],
   body: `
 <section class="phero prodhero" aria-labelledby="page-title">
@@ -100,9 +107,9 @@ export default {
     <div class="prodhero__grid">
       <div>
         <div class="prodhero__id">${appIcon(app, 72)}<div><span class="prodhero__cat">${app.category}</span>${status('live')}</div></div>
-        <h1 id="page-title" class="phero__title">Verbrauch verstehen, ohne Tabellenchaos.</h1>
-        <p class="lead"><strong>${app.name}</strong>: Zählerstände für Strom, Gas, Wasser und Wärme erfassen und die Verbrauchsentwicklung im Blick behalten – mit Pro inklusive Auswertungen und Kostenanalysen.</p>
-        <div class="actions">${playButton(app, { size: 'lg' })}${btn(app.support, 'Hilfe & Support', { variant: 'secondary', size: 'lg' })}</div>
+        <h1 id="page-title" class="phero__title">Zählerstände erfassen – für Strom, Gas, Wasser und Wärme.</h1>
+        <p class="lead"><strong>Verbrauch verstehen, ohne Tabellenchaos.</strong> ${app.name} ist die Android-App für Ihre Zählerstände – kostenlos, ohne Benutzerkonto und mit Pro inklusive Auswertungen und Kostenanalysen.</p>
+        <div class="actions">${playButton(app, { size: 'lg', campaign: 'produktseite' })}${btn(app.support, 'Hilfe & Support', { variant: 'secondary', size: 'lg' })}</div>
         <p class="maker">${mark(26)}<span>Eine App von <a href="/studio/">MP Digital Labs</a> aus Bielefeld</span></p>
       </div>
       <figure class="pshots">
@@ -184,10 +191,18 @@ export default {
   </div>
 </section>
 
+${guideList(guidesFor(app.key), {
+  index: '06',
+  label: 'Ratgeber',
+  id: 'ratgeber',
+  title: 'Ablesung zum Jahreswechsel und mehr.',
+  lead: 'Zum Jahreswechsel fragen viele Versorger und Vermieter nach dem Zählerstand. Unsere Ratgeber erklären, wie Sie richtig ablesen und Ihren Gasverbrauch von Kubikmetern in Kilowattstunden umrechnen.',
+})}
+
 <section class="section section--alt" aria-labelledby="daten">
   <div class="wrap split">
     <div class="reveal">
-      ${sectionHead({ index: '06', label: 'Datenschutz', id: 'daten', title: 'Die Verbrauchsdaten bleiben bei Ihnen.', cls: 'shead--stack' })}
+      ${sectionHead({ index: '07', label: 'Datenschutz', id: 'daten', title: 'Die Verbrauchsdaten bleiben bei Ihnen.', cls: 'shead--stack' })}
       <div class="body-copy">
         <p>VerbrauchsMonitor DE ist <strong>offline-first</strong> aufgebaut. Für die Kernfunktionen ist kein MP-Digital-Labs-Konto und kein eigener Cloud-Dienst erforderlich. Für Pro-Käufe nutzt die App Google Play; die Google-Play-Bibliothek kann dabei technische Diagnosedaten an Google übertragen, keine Verbrauchsdaten.</p>
         <p class="note">${icon('shield')}<span>Liegen Ablesungen nicht genau auf Monats- oder Tarifgrenzen, verteilt die App den Verbrauch zeitanteilig und kennzeichnet diese Werte als geschätzt. Kostenschätzungen (Pro) werden ebenfalls als Schätzung ausgewiesen.</span></p>
@@ -204,7 +219,7 @@ export default {
 ${ctaBand({
   title: 'Den eigenen Verbrauch im Blick behalten.',
   text: 'VerbrauchsMonitor DE ist kostenlos bei Google Play erhältlich – Pro schalten Sie bei Bedarf einmalig frei. Fragen beantworten wir gern im Support-Bereich.',
-  actions: `${playButton(app, { size: 'lg' })}${btn(app.support, 'Zum Support', { variant: 'secondary', size: 'lg' })}`,
+  actions: `${playButton(app, { size: 'lg', campaign: 'produktseite' })}${btn(app.support, 'Zum Support', { variant: 'secondary', size: 'lg' })}`,
 })}
 `,
 };

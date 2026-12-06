@@ -152,6 +152,25 @@
     update();
   });
 
+  /* ---------- Rechner: Gas m³ in kWh (Ratgeber) ---------- */
+  $$('[data-demo="gas"]').forEach((root) => {
+    const update = () => {
+      const diff = val(root, 'neu') - val(root, 'alt');
+      const faktor = val(root, 'zustand') * val(root, 'brennwert');
+      const warn = $('[data-warn]', root);
+      warn.hidden = diff >= 0;
+      if (diff < 0) {
+        ['kwh', 'm3'].forEach((k) => set(root, k, '–'));
+      } else {
+        set(root, 'm3', new Intl.NumberFormat('de-DE', { maximumFractionDigits: 3 }).format(diff));
+        set(root, 'kwh', fmt(diff * faktor, 1));
+      }
+      set(root, 'faktor', fmt(faktor, 2));
+    };
+    bindPair(root, update);
+    update();
+  });
+
   /* ---------- Demo: Verbrauch & Kostenschätzung (VerbrauchsMonitor) ---------- */
   $$('[data-demo="verbrauch"]').forEach((root) => {
     const PRESETS = {

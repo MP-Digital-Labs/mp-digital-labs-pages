@@ -58,7 +58,7 @@ export default {
   path: '/arbeitsweise/',
   title: 'Arbeitsweise',
   description:
-    'Wie MP Digital Labs eigene Software entwickelt: vom konkreten Alltagsproblem über einen bewusst abgegrenzten Funktionsumfang und die passende Technologie bis zur laufenden Pflege.',
+    'Wie MP Digital Labs eigene Software entwickelt: vom konkreten Alltagsproblem über einen klaren Funktionsumfang bis zur laufenden Pflege.',
   priority: 0.7,
   breadcrumbs: crumbs,
   body: `

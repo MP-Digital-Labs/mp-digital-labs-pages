@@ -949,3 +949,34 @@ html, body { overflow-x: clip; }
   .tl__ex { grid-column: 1 / -1; margin-top: 0; }
   .brandstage .logo { --w: 168px; }
 }
+
+/* ---------- Ratgeber (Einstiegsseiten, lib/ratgeber.mjs) ---------- */
+.gmeta { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; font-size: 0.86rem; color: var(--ink-3); }
+.gmeta .ico { width: 16px; height: 16px; color: var(--accent); }
+.fgrid.gguides { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.gcard { display: block; color: inherit; }
+.gcard:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.gcard__more { display: inline-flex; align-items: center; gap: 7px; margin-top: 18px; font-size: 0.95rem; font-weight: 500; color: var(--accent); }
+.gcard__more .ico { width: 1em; height: 1em; transition: transform 0.3s var(--ease); }
+.gcard:hover .gcard__more .ico { transform: translateX(3px); }
+.prose ol { display: grid; gap: 0.8em; counter-reset: gstep; }
+.prose ol > li { position: relative; padding-left: 2.5em; counter-increment: gstep; }
+.prose ol > li::before { content: counter(gstep); position: absolute; left: 0; top: 0.15em; display: grid; place-items: center; width: 1.75em; height: 1.75em; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 0.85em; font-weight: 600; }
+.prose .checks { padding-left: 0; }
+.prose .checks li::before { content: none; }
+.prose .gbox { display: grid; gap: 14px; }
+.gbox__head { display: flex; align-items: center; gap: 14px; }
+.gbox__head span { display: grid; line-height: 1.35; }
+.gbox__head small { font-size: 0.86rem; color: var(--ink-3); }
+.gbox__label { margin-top: 4px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.gbox__note { font-size: 0.86rem; color: var(--ink-3); }
+.gbox__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 6px; }
+.prose .gbox .btn, .prose .gbox .tlink { text-decoration: none; }
+.prose .gbox .btn--primary { color: var(--btn-fg); }
+.prose .gbox .tlink { color: var(--ink); }
+.prose .gbox .tlink:hover { color: var(--blue); }
+.prose .demo { grid-template-columns: 1fr; margin-top: 1.2em; font-size: 0.95rem; }
+.prose .demo__form { border-right: 0; border-bottom: 1px solid var(--line); }
+.prose .demo__out { min-height: 0; }
+.prose .demo__kpi--main strong { color: #fff; }
+.gsrc { padding-top: 1.3em; border-top: 1px solid var(--line); font-size: 0.86rem; color: var(--ink-3); }

@@ -1,5 +1,5 @@
-import { SITE, APPS, PRICES_AS_OF, unavailableText } from '../lib/site.mjs';
-import { icon, btn, link, sectionHead, appIcon, ctaBand, eyebrow, logo, shot } from '../lib/ui.mjs';
+import { SITE, APPS, PRICES_AS_OF, unavailableText, playUrl } from '../lib/site.mjs';
+import { icon, esc, btn, link, sectionHead, appIcon, ctaBand, eyebrow, logo, shot } from '../lib/ui.mjs';
 
 const br = APPS.baurechner;
 const vm = APPS.verbrauchsmonitor;
@@ -45,7 +45,7 @@ function tile(app, { shots, meta }) {
         ${app.available
           ? `<p class="tile__price">Kostenlos · <strong>Pro einmalig ${app.pricing.proPrice}</strong></p>`
           : '<p class="tile__price"><strong>In Überarbeitung</strong> · vorübergehend nicht erhältlich</p>'}
-        <div class="tile__links">${link(app.path, 'Zur App')}${app.available ? link(app.play, 'Google Play', 'tlink tlink--muted') : ''}</div>
+        <div class="tile__links">${link(app.path, 'Zur App')}${app.available ? link(esc(playUrl(app, 'website')), 'Google Play', 'tlink tlink--muted') : ''}</div>
       </div>
     </div>
   </article>`;

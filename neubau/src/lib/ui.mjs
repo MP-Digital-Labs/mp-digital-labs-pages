@@ -1,6 +1,6 @@
 // Wiederverwendbare UI-Bausteine. Alle Funktionen liefern HTML-Strings.
 
-import { APPS, unavailableText } from './site.mjs';
+import { APPS, unavailableText, playUrl } from './site.mjs';
 
 export const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -83,8 +83,9 @@ export function link(href, label, cls = 'tlink') {
   return `<a class="${cls}" href="${href}"${attrs}>${label}${icon(ext ? 'external' : 'arrow')}${ext ? '<span class="sr-only"> (öffnet in neuem Tab)</span>' : ''}</a>`;
 }
 
-export function playButton(app, { variant = 'primary', size = '' } = {}) {
-  return `<a class="btn btn--${variant}${size ? ` btn--${size}` : ''} btn--play" href="${app.play}" target="_blank" rel="noopener noreferrer">${icon('play', 'ico--fill')}<span><small>Jetzt bei</small>Google Play</span><span class="sr-only"> – ${esc(app.name)} (öffnet in neuem Tab)</span></a>`;
+// campaign: Anlass der Kampagnenkennung (siehe playUrl in site.mjs), z. B. 'produktseite'
+export function playButton(app, { variant = 'primary', size = '', campaign = '' } = {}) {
+  return `<a class="btn btn--${variant}${size ? ` btn--${size}` : ''} btn--play" href="${esc(playUrl(app, campaign))}" target="_blank" rel="noopener noreferrer">${icon('play', 'ico--fill')}<span><small>Jetzt bei</small>Google Play</span><span class="sr-only"> – ${esc(app.name)} (öffnet in neuem Tab)</span></a>`;
 }
 
 export function eyebrow(_index, label) {
@@ -243,7 +244,7 @@ export function appCard(app, { headingLevel = 3 } = {}) {
       ${app.available
         ? `<p class="acard__price">Kostenlos laden · <strong>Pro einmalig ${app.pricing.proPrice}</strong> · kein Abo</p>`
         : '<p class="acard__price"><strong>Wird derzeit überarbeitet</strong> · vorübergehend nicht bei Google Play erhältlich</p>'}
-      <div class="acard__links">${link(app.path, 'Mehr erfahren')}${app.available ? link(app.play, 'Google Play', 'tlink tlink--muted') : ''}</div>
+      <div class="acard__links">${link(app.path, 'Mehr erfahren')}${app.available ? link(esc(playUrl(app, 'website')), 'Google Play', 'tlink tlink--muted') : ''}</div>
     </div>
   </article>`;
 }
@@ -306,4 +307,40 @@ export function mailCard({ email, title, text, subject = '', body = '', id = 'ma
     <p class="mailcard__hint">Kein E-Mail-Programm eingerichtet? Kopieren Sie die Adresse und schreiben Sie uns aus Ihrem Webmail-Postfach.</p>
     <p class="mailcard__legal">Wie wir mit Ihrer E-Mail umgehen, steht in der <a href="/datenschutz.html#kontakt">Datenschutzerklärung</a>.</p>
   </div>`;
+}
+
+// Strukturierte Daten für einen sichtbaren Fragenblock (schema.org FAQPage).
+// Antworten dürfen HTML enthalten; für JSON-LD wird es zu reinem Text.
+export function faqLd(items) {
+  const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  return {
+    '@type': 'FAQPage',
+    mainEntity: items.map(([q, a]) => ({
+      '@type': 'Question',
+      name: text(q),
+      acceptedAnswer: { '@type': 'Answer', text: text(a) },
+    })),
+  };
+}
+
+// Ratgeber-Karte (Übersicht, Produktseiten, verwandte Ratgeber)
+export function guideCard(g, { headingLevel = 3 } = {}) {
+  const h = `h${headingLevel}`;
+  return `<a class="fcard gcard reveal" href="${g.path}">
+    <span class="fcard__ico">${icon(g.icon || 'doc')}</span>
+    <${h} class="fcard__title">${g.cardTitle || g.h1}</${h}>
+    <p>${g.teaser}</p>
+    <span class="gcard__more">Ratgeber lesen${icon('arrow')}</span>
+  </a>`;
+}
+
+// Abschnitt mit Ratgebern zu einer App; leer, wenn es keine gibt
+export function guideList(guides, { id = 'ratgeber', label = 'Ratgeber', title, lead = '', index } = {}) {
+  if (!guides.length) return '';
+  return `<section class="section" aria-labelledby="${id}">
+  <div class="wrap">
+    ${sectionHead({ index, label, id, title, lead })}
+    <div class="fgrid gguides">${guides.map((g) => guideCard(g)).join('')}</div>
+  </div>
+</section>`;
 }

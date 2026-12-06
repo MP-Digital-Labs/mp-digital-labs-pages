@@ -8,7 +8,7 @@ export const SITE = {
   name: 'MP Digital Labs',
   claim: 'Software mit klarem Zweck.',
   description:
-    'MP Digital Labs ist ein unabhängiges Softwarestudio aus Bielefeld. Wir entwickeln und vertreiben eigene Softwareprodukte, die konkrete Aufgaben zuverlässig lösen.',
+    'Unabhängiges Softwarestudio aus Bielefeld: Wir entwickeln und vertreiben eigene Softwareprodukte, die konkrete Aufgaben zuverlässig lösen.',
   locale: 'de_DE',
   year: 2026,
   owner: 'Manuel Petersson',
@@ -32,6 +32,7 @@ export const APPS = {
     privacy: '/datenschutz-baurechner.html',
     support: '/support/#baurechner',
     play: 'https://play.google.com/store/apps/details?id=de.mpdigitallabs.baurechner',
+    utm: 'br', // Produktkürzel für Kampagnenkennungen (UTM-Konzept MA-16)
     packageId: 'de.mpdigitallabs.baurechner',
     icon: '/assets/img/apps/br-icon-192.webp',
     img: 'br',
@@ -93,6 +94,7 @@ export const APPS = {
     privacy: '/datenschutz-verbrauchsmonitor.html',
     support: '/support/#verbrauchsmonitor',
     play: 'https://play.google.com/store/apps/details?id=de.mpdigitallabs.verbrauchsmonitorde',
+    utm: 'vm',
     packageId: 'de.mpdigitallabs.verbrauchsmonitorde',
     icon: '/assets/img/apps/vm-icon-192.webp',
     img: 'vm',
@@ -155,8 +157,21 @@ export const unavailableText = (app) =>
 // Preisangaben laut Google Play (Abrechnung über Google, Stand siehe PRICES_AS_OF)
 export const PRICES_AS_OF = 'November 2026';
 
+// Google-Play-Links mit Kampagnenkennung (UTM-Konzept MA-16 vom 04.12.2026):
+// referrer=utm_source=website&utm_medium=web&utm_campaign=<produkt>_<anlass>_<jjjjmm>, URL-codiert.
+// Die Website selbst setzt kein Tracking; den Referrer wertet nur Google Play aus.
+// Anlässe: produktseite (Produktseiten), ratgeber (Ratgeber-Seiten), website (übrige Seiten).
+export const CAMPAIGN_PERIOD = '202612';
+export const playUrl = (app, anlass) =>
+  anlass
+    ? `${app.play}&referrer=${encodeURIComponent(
+        `utm_source=website&utm_medium=web&utm_campaign=${app.utm}_${anlass}_${CAMPAIGN_PERIOD}`
+      )}`
+    : app.play;
+
 export const NAV = [
   { label: 'Apps', href: '/apps/', menu: true },
+  { label: 'Ratgeber', href: '/ratgeber/' },
   { label: 'Arbeitsweise', href: '/arbeitsweise/' },
   { label: 'Studio', href: '/studio/' },
   { label: 'Support', href: '/support/' },
