@@ -114,10 +114,9 @@ export const TOOLS = {
       ['fliesen', 'Fliesenbedarf', '', { main: true }],
       ['mitVerschnitt', 'Fläche inkl. Verschnitt', 'm²'],
       ['kartons', 'Kartons', '', { opt: true }],
-      ['kaufmenge', 'Kaufmenge', 'm²'],
       ['kosten', 'Kosten', '', { opt: true }],
     ],
-    note: 'Kaufmenge: volle Kartons beziehungsweise ganze Fliesen. Die Kosten beziehen sich auf die Kaufmenge.',
+    note: 'Die Kosten beziehen sich auf die Kaufmenge: volle Kartons beziehungsweise ganze Fliesen.',
   },
   farbe: {
     title: 'Farbrechner',

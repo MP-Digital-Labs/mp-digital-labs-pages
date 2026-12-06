@@ -263,7 +263,7 @@ const INDEX = {
     campaign: 'rechner_uebersicht',
     appText: {
       baurechner:
-        'Alle 15 Rechner gibt es in der kostenlosen Android-App BauRechner DE – mit Aufmaß, Material, Einkaufsliste und Projektakte. Die Online-Rechner rechnen genauso wie die App.',
+        'Alle 15 Rechner gibt es in der kostenlosen Android-App BauRechner DE – mit Aufmaß, Material, Einkaufsliste und Projektakte. Die Online-Rechner verwenden dieselben Formeln und Rundungen wie die App.',
     },
     disclaimer: true,
     ld: (list) => ({ '@type': 'CollectionPage', name: 'Rechner', hasPart: list.map((g) => ({ '@type': 'WebPage', name: g.h1, url: `${SITE.url}${g.path}` })) }),
