@@ -63,7 +63,7 @@ function demo() {
         <div class="demo__kpi"><span>Kosten (Schätzung)</span><strong><span data-out="kosten">–</span><small>€</small></strong></div>
         <div class="demo__kpi" style="grid-column:1/-1"><span>Hochrechnung auf ein Jahr (nur Web-Demo, Schätzung)</span><strong><span data-out="jahr">–</span><small>€</small></strong></div>
       </div>
-      <p class="demo__note" data-gas-note hidden>${icon('flame')}<span>Gas wird mit Beispielwerten von m³ in kWh umgerechnet (Brennwert 11,2 × Zustandszahl 0,95). In der App hinterlegen Sie die Werte Ihres Versorgers.</span></p>
+      <p class="demo__note" data-gas-note hidden>${icon('flame')}<span>Gas wird in dieser Demo mit Beispielwerten von m³ in kWh umgerechnet (Brennwert 11,2 × Zustandszahl 0,95). Maßgeblich sind die Werte auf Ihrer Gasrechnung.</span></p>
       <p class="demo__note">${icon('sparkle')}<span>Vereinfachte Web-Demo ohne Grundpreis – keine Abbildung der App-Oberfläche. In der App (Pro) gelten Tarife mit Gültigkeitszeitraum, Kosten werden stets als Schätzung ausgewiesen.</span></p>
       <p class="demo__note">${icon('sparkle')}<span>Die Hochrechnung auf ein Jahr gehört nur zu dieser Browser-Demo. Sie ist nicht Bestandteil der aktuellen App-Version.</span></p>
     </div>
