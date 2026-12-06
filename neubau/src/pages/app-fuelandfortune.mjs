@@ -167,7 +167,7 @@ export default {
       ${sectionHead({ index: '05', label: 'Datenschutz', id: 'daten', title: 'Ihr Spielstand bleibt auf Ihrem Gerät.', cls: 'shead--stack' })}
       <div class="body-copy">
         <p>Fuel &amp; Fortune benötigt <strong>kein Benutzerkonto</strong>. Spielstand und Einstellungen werden auf Ihrem Gerät gespeichert. MP Digital Labs betreibt für das Spiel <strong>keinen eigenen Server</strong> und setzt keine eigenen Analyse- oder Trackingdienste ein.</p>
-        <p>Internetverbindungen entstehen nur durch Google-Dienste: Google Mobile Ads für die freiwilligen Belohnungsvideos und Google Play für optionale Käufe. Damit ein Video ohne Wartezeit bereitsteht, lädt das Spiel es im Hintergrund vor.</p>
+        <p>Für die freiwilligen Belohnungsvideos und optionale Käufe nutzt das Spiel Google-Dienste: Google Mobile Ads und Google Play. Damit ein Video ohne Wartezeit bereitsteht, lädt das Spiel es im Hintergrund vor.</p>
         <p class="note">${icon('shield')}<span>In der EU, im EWR, im Vereinigten Königreich und in der Schweiz fragt das Spiel nach Ihrer Einwilligung, bevor Werbung geladen wird; ohne Einwilligung stellt es keine Werbeanfrage. Angefordert wird für alle Spielerinnen und Spieler ausschließlich nicht personalisierte Werbung.</span></p>
       </div>
       <div class="actions" style="margin-top:28px">${link(app.privacy, 'Datenschutzerklärung Fuel &amp; Fortune')}</div>
