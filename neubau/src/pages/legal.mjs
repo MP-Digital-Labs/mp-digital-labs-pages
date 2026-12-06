@@ -16,6 +16,9 @@ const DOCS = [
     description: 'Datenschutzerklärung für die Android-App VerbrauchsMonitor DE von MP Digital Labs.' },
   { key: 'datenschutz-fuelandfortune', path: '/datenschutz-fuelandfortune.html', title: 'Datenschutzerklärung – Fuel & Fortune: Idle Tycoon', h1: 'Datenschutzerklärung<br><span class="muted">Fuel &amp; Fortune: Idle Tycoon</span>', nav: 'Datenschutz Fuel &amp; Fortune', noindex: true,
     description: 'Datenschutzerklärung für das Android-Spiel Fuel & Fortune: Idle Tycoon von MP Digital Labs.' },
+  // Interne Test-App (nur interner Test-Track): nicht verlinkt (hidden), nicht in der Sitemap (noindex).
+  { key: 'datenschutz-mpdl-idle-testapp', path: '/datenschutz-mpdl-idle-testapp.html', title: 'Datenschutzerklärung – MPDL Idle Testapp', h1: 'Datenschutzerklärung<br><span class="muted">MPDL Idle Testapp (intern)</span>', nav: 'Datenschutz MPDL Idle Testapp', noindex: true, hidden: true,
+    description: 'Datenschutzerklärung für die interne Test-App MPDL Idle Testapp von MP Digital Labs.' },
 ];
 
 export default DOCS.map((doc) => {
@@ -44,7 +47,7 @@ export default DOCS.map((doc) => {
     <aside class="legal__aside">
       ${stand ? `<p class="legal__stand">Stand: ${stand}</p>` : ''}
       <nav aria-label="Rechtliche Dokumente">
-        ${DOCS.map((d) => `<a href="${d.path}"${d.key === doc.key ? ' aria-current="page"' : ''}>${d.nav}</a>`).join('')}
+        ${DOCS.filter((d) => !d.hidden || d.key === doc.key).map((d) => `<a href="${d.path}"${d.key === doc.key ? ' aria-current="page"' : ''}>${d.nav}</a>`).join('')}
       </nav>
     </aside>
     <article class="prose">
