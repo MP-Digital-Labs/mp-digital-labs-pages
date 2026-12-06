@@ -12,10 +12,11 @@ const rechner = `<div class="demo" data-demo="gas">
     ${numInput({ name: 'neu', label: 'Neuer Zählerstand', min: 0, max: 999999, step: 0.001, value: 12480, unit: 'm³', range: false })}
     ${numInput({ name: 'zustand', label: 'Zustandszahl', min: 0.5, max: 1.5, step: 0.0001, value: 0.95, unit: '', range: false })}
     ${numInput({ name: 'brennwert', label: 'Brennwert', min: 5, max: 15, step: 0.001, value: 11.2, unit: 'kWh/m³', range: false })}
+    <p class="demo__hint">Zählerstände ohne Tausenderpunkt eingeben, Nachkommastellen mit Komma (z. B. 12480,365).</p>
   </div>
   <div class="demo__out">
     <div class="aura" aria-hidden="true"></div>
-    <p class="note" data-warn hidden>${icon('shield')}<span><strong>Bitte prüfen:</strong> Der neue Zählerstand liegt unter dem alten.</span></p>
+    <p class="note" data-warn hidden>${icon('shield')}<span><strong>Bitte prüfen:</strong> <span data-warn-text>Der neue Zählerstand liegt unter dem alten.</span></span></p>
     <div class="demo__res">
       <div class="demo__kpi demo__kpi--main" aria-live="polite"><span>Verbrauch in Kilowattstunden (Näherung)</span><strong><span data-out="kwh">1.489,6</span><small>kWh</small></strong></div>
       <div class="demo__kpi"><span>Verbrauch in Kubikmetern</span><strong><span data-out="m3">140</span><small>m³</small></strong></div>
