@@ -160,7 +160,8 @@ export const PRICES_AS_OF = 'November 2026';
 // Google-Play-Links mit Kampagnenkennung (UTM-Konzept MA-16 vom 04.12.2026):
 // referrer=utm_source=website&utm_medium=web&utm_campaign=<produkt>_<anlass>_<jjjjmm>, URL-codiert.
 // Die Website selbst setzt kein Tracking; den Referrer wertet nur Google Play aus.
-// Anlässe: produktseite (Produktseiten), ratgeber (Ratgeber-Seiten), website (übrige Seiten).
+// Anlässe: produktseite (Produktseiten), ratgeber (Ratgeber-Seiten), website (übrige Seiten),
+// rechner_<name> (je Online-Rechner eine eigene Kennung, Feld campaign der Inhaltsdatei, GF 06.12.2026).
 export const CAMPAIGN_PERIOD = '202612';
 export const playUrl = (app, anlass) =>
   anlass

@@ -29,6 +29,8 @@ export default {
   slug: 'gas-kubikmeter-in-kwh',
   app: 'verbrauchsmonitor',
   order: 2,
+  // Eigene Kampagnenkennung für den Online-Rechner (GF 06.12.2026): vm_rechner_gas_202612
+  campaign: 'rechner_gas',
   topic: 'Gasverbrauch',
   icon: 'flame',
   title: 'Gasverbrauch: m³ in kWh umrechnen – mit Rechner',

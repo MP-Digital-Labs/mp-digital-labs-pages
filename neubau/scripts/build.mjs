@@ -9,19 +9,24 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { layout } from '../src/lib/layout.mjs';
 import { SITE } from '../src/lib/site.mjs';
+import { runTests } from '../test/rechner.test.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const src = path.join(root, 'src');
 const dist = path.join(root, 'dist');
 
 const t0 = Date.now();
+
+// Online-Rechner gegen die Prüfwerte aus dem App-Code prüfen; Abweichungen brechen den Build ab
+const rechnerTest = await runTests({ quiet: true });
+if (rechnerTest.failures.length) process.exit(1);
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
 await cp(path.join(src, 'static'), dist, { recursive: true });
 
 // Cache-Busting über Inhalts-Hash von CSS und JS
 const hash = createHash('sha1');
-for (const f of ['assets/css/site.css', 'assets/js/site.js']) hash.update(await readFile(path.join(dist, f)));
+for (const f of ['assets/css/site.css', 'assets/js/site.js', 'assets/js/rechner.js']) hash.update(await readFile(path.join(dist, f)));
 const assetVersion = hash.digest('hex').slice(0, 10);
 
 const ctx = {

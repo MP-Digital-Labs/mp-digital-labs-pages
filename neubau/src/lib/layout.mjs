@@ -123,6 +123,7 @@ function footer() {
         ${col('Hilfe', [
           ['Support', '/support/'],
           ['Ratgeber', '/ratgeber/'],
+          ['Online-Rechner', '/rechner/'],
           ['Datenschutz BauRechner', APPS.baurechner.privacy],
           ['Datenschutz VerbrauchsMonitor', APPS.verbrauchsmonitor.privacy],
         ])}
@@ -155,6 +156,7 @@ export function layout({
   assetVersion = '',
   bodyClass = '',
   ogImage = null,
+  scripts = [],
 }) {
   // fullTitle: vollständiger Seitentitel ohne Zusatz „– MP Digital Labs“ (für Suchbegriffe im Titel)
   const fullTitle = fullTitleOverride || (path === '/' ? title : `${title} – ${SITE.name}`);
@@ -205,7 +207,8 @@ ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robo
 <link rel="preload" href="/assets/fonts/Inter-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css${v}">
 <script src="/assets/js/site.js${v}" defer></script>
-<script type="application/ld+json">${ld}</script>
+${scripts.map((src) => `<script type="module" src="${src}${v}"></script>
+`).join('')}<script type="application/ld+json">${ld}</script>
 </head>
 <body class="${[theme && `theme-${theme}`, bodyClass].filter(Boolean).join(' ')}">
 ${header(path)}

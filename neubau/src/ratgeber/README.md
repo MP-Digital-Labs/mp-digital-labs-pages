@@ -26,7 +26,8 @@ Wiederverwendbares System für Suchmaschinen-Einstiegsseiten. Jede App kann Ratg
 | `appBox` | nein | App-Kasten: `title`, `tocTitle`, `kicker`, `text`, `free`, `pro`, `note` |
 | `faq` | nein | `[[Frage, Antwort]]`; erzeugt den sichtbaren Fragenblock und `FAQPage` |
 | `sources` | nein | `[[Bezeichnung, URL]]`, für Fachangaben mit Quelle |
-| `related` | nein | slugs verwandter Ratgeber |
+| `related` | nein | slugs verwandter Ratgeber oder Rechner |
+| `campaign` | nein | eigener Kampagnen-Anlass statt `ratgeber`, z. B. `rechner_gas` bei einem Ratgeber mit Rechner |
 | `order`, `cardTitle`, `topic`, `icon` | nein | Reihenfolge (kleiner zuerst), Kartentitel, Themenzeile, Symbol aus `ui.mjs` |
 
 ## Inhaltliche Regeln
@@ -36,6 +37,11 @@ Wiederverwendbares System für Suchmaschinen-Einstiegsseiten. Jede App kann Ratg
 - Fachangaben mit Zahlen nur mit Quelle (`sources`).
 - Keine Aussagen zum Datenschutz, die über die Datenschutzerklärung der App hinausgehen.
 - Der Google-Play-Link im App-Kasten trägt automatisch die Kampagnenkennung
-  `<produkt>_ratgeber_<jjjjmm>` (siehe `playUrl` in `src/lib/site.mjs`). Kein Tracking auf der Website.
+  `<produkt>_ratgeber_<jjjjmm>` oder, mit Feld `campaign`, `<produkt>_<campaign>_<jjjjmm>` (siehe `playUrl` in `src/lib/site.mjs`). Kein Tracking auf der Website.
 - Ein Rechner ist möglich (Beispiel: `gas-kubikmeter-in-kwh.mjs` mit `data-demo="gas"` in `static/assets/js/site.js`):
   er rechnet nur im Browser und überträgt nichts.
+
+## Online-Rechner (`src/rechner/`)
+
+Rechnerseiten unter `/rechner/<slug>/` nutzen dasselbe System (`src/lib/ratgeber.mjs`); Anleitung in
+`src/rechner/README.md`.
