@@ -1,6 +1,6 @@
 // Wiederverwendbare UI-Bausteine. Alle Funktionen liefern HTML-Strings.
 
-import { APPS, unavailableText } from './site.mjs';
+import { APPS, unavailableText, playUrl } from './site.mjs';
 
 export const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -27,6 +27,7 @@ const ICONS = {
   flame: '<path d="M12 21.5c-3.6 0-6-2.3-6-5.6 0-3.4 3.2-5.5 4.2-9.4 1.6 1.4 2.4 3 2.4 4.6 1-.6 1.7-1.7 1.9-3 2 2 3.5 4.6 3.5 7.6 0 3.4-2.4 5.8-6 5.8z"/>',
   drop: '<path d="M12 3c-3.3 4.5-6 7.8-6 11a6 6 0 0 0 12 0c0-3.2-2.7-6.5-6-11z"/>',
   heat: '<path d="M8 4c-1.5 2 1.5 4 0 6s1.5 4 0 6M12 4c-1.5 2 1.5 4 0 6s1.5 4 0 6M16 4c-1.5 2 1.5 4 0 6s1.5 4 0 6"/><path d="M5 20h14"/>',
+  stairs: '<path d="M3.5 20.5h5v-5h5v-5h5v-5h2"/><path d="M3.5 20.5V18"/>',
   ruler: '<rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6.5 8v3M10 8v4M13.5 8v3M17 8v4"/>',
   calc: '<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5v3.5M8.5 18h.01M12 18h.01"/>',
   box: '<path d="m12 2.8 8.5 4.6v9.2L12 21.2 3.5 16.6V7.4z"/><path d="m3.8 7.6 8.2 4.5 8.2-4.5M12 12.1v9"/>',
@@ -83,8 +84,9 @@ export function link(href, label, cls = 'tlink') {
   return `<a class="${cls}" href="${href}"${attrs}>${label}${icon(ext ? 'external' : 'arrow')}${ext ? '<span class="sr-only"> (öffnet in neuem Tab)</span>' : ''}</a>`;
 }
 
-export function playButton(app, { variant = 'primary', size = '' } = {}) {
-  return `<a class="btn btn--${variant}${size ? ` btn--${size}` : ''} btn--play" href="${app.play}" target="_blank" rel="noopener noreferrer">${icon('play', 'ico--fill')}<span><small>Jetzt bei</small>Google Play</span><span class="sr-only"> – ${esc(app.name)} (öffnet in neuem Tab)</span></a>`;
+// campaign: Anlass der Kampagnenkennung (siehe playUrl in site.mjs), z. B. 'produktseite'
+export function playButton(app, { variant = 'primary', size = '', campaign = '' } = {}) {
+  return `<a class="btn btn--${variant}${size ? ` btn--${size}` : ''} btn--play" href="${esc(playUrl(app, campaign))}" target="_blank" rel="noopener noreferrer">${icon('play', 'ico--fill')}<span><small>Jetzt bei</small>Google Play</span><span class="sr-only"> – ${esc(app.name)} (öffnet in neuem Tab)</span></a>`;
 }
 
 export function eyebrow(_index, label) {
@@ -243,7 +245,7 @@ export function appCard(app, { headingLevel = 3 } = {}) {
       ${app.available
         ? `<p class="acard__price">Kostenlos laden · <strong>Pro einmalig ${app.pricing.proPrice}</strong> · kein Abo</p>`
         : '<p class="acard__price"><strong>Wird derzeit überarbeitet</strong> · vorübergehend nicht bei Google Play erhältlich</p>'}
-      <div class="acard__links">${link(app.path, 'Mehr erfahren')}${app.available ? link(app.play, 'Google Play', 'tlink tlink--muted') : ''}</div>
+      <div class="acard__links">${link(app.path, 'Mehr erfahren')}${app.available ? link(esc(playUrl(app, 'website')), 'Google Play', 'tlink tlink--muted') : ''}</div>
     </div>
   </article>`;
 }
@@ -306,4 +308,40 @@ export function mailCard({ email, title, text, subject = '', body = '', id = 'ma
     <p class="mailcard__hint">Kein E-Mail-Programm eingerichtet? Kopieren Sie die Adresse und schreiben Sie uns aus Ihrem Webmail-Postfach.</p>
     <p class="mailcard__legal">Wie wir mit Ihrer E-Mail umgehen, steht in der <a href="/datenschutz.html#kontakt">Datenschutzerklärung</a>.</p>
   </div>`;
+}
+
+// Strukturierte Daten für einen sichtbaren Fragenblock (schema.org FAQPage).
+// Antworten dürfen HTML enthalten; für JSON-LD wird es zu reinem Text.
+export function faqLd(items) {
+  const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  return {
+    '@type': 'FAQPage',
+    mainEntity: items.map(([q, a]) => ({
+      '@type': 'Question',
+      name: text(q),
+      acceptedAnswer: { '@type': 'Answer', text: text(a) },
+    })),
+  };
+}
+
+// Karte für Ratgeber und Online-Rechner (Übersicht, Produktseiten, verwandte Seiten)
+export function guideCard(g, { headingLevel = 3 } = {}) {
+  const h = `h${headingLevel}`;
+  return `<a class="fcard gcard reveal" href="${g.path}">
+    <span class="fcard__ico">${icon(g.icon || 'doc')}</span>
+    <${h} class="fcard__title">${g.cardTitle || g.h1}</${h}>
+    <p>${g.teaser}</p>
+    <span class="gcard__more">${g.more || 'Ratgeber lesen'}${icon('arrow')}</span>
+  </a>`;
+}
+
+// Abschnitt mit Ratgebern oder Rechnern zu einer App; leer, wenn es keine gibt
+export function guideList(guides, { id = 'ratgeber', label = 'Ratgeber', title, lead = '', index } = {}) {
+  if (!guides.length) return '';
+  return `<section class="section" aria-labelledby="${id}">
+  <div class="wrap">
+    ${sectionHead({ index, label, id, title, lead })}
+    <div class="fgrid gguides">${guides.map((g) => guideCard(g)).join('')}</div>
+  </div>
+</section>`;
 }

@@ -1,5 +1,5 @@
-import { SITE, APPS, unavailableText } from '../lib/site.mjs';
-import { icon, btn, sectionHead, breadcrumbs, appIcon, faq, mailto, mailCard } from '../lib/ui.mjs';
+import { SITE, APPS, unavailableText, playUrl } from '../lib/site.mjs';
+import { icon, esc, btn, sectionHead, breadcrumbs, appIcon, faq, mailto, mailCard } from '../lib/ui.mjs';
 
 const crumbs = [['Start', '/'], ['Support', '/support/']];
 const br = APPS.baurechner;
@@ -75,7 +75,7 @@ export default {
       <div class="scard__links">
         ${btn(app.path, 'Produktseite', { variant: 'secondary', size: 'sm' })}
         ${btn(app.privacy, 'Datenschutz', { variant: 'secondary', size: 'sm', iconName: 'shield' })}
-        ${app.available ? btn(app.play, 'Google Play', { variant: 'secondary', size: 'sm' }) : ''}
+        ${app.available ? btn(esc(playUrl(app, 'website')), 'Google Play', { variant: 'secondary', size: 'sm' }) : ''}
         <a class="btn btn--primary btn--sm" href="${mailto(SITE.email, supportMail(app.name))}"><span>Frage per E-Mail</span>${icon('mail')}</a>
       </div>
     </article>`

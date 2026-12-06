@@ -14,7 +14,7 @@ const principles = [
 
 export default {
   path: '/apps/',
-  title: 'Apps',
+  title: 'Apps: BauRechner DE und VerbrauchsMonitor DE',
   description:
     br.available && vm.available
       ? 'Alle Apps von MP Digital Labs im Überblick: BauRechner DE und VerbrauchsMonitor DE – kostenlos bei Google Play, offline-first und ohne Benutzerkonto.'

@@ -34,9 +34,9 @@ const keyfacts = [
 
 export default {
   path: '/studio/',
-  title: 'Studio',
+  title: 'Über uns – Softwarestudio aus Bielefeld',
   description:
-    'MP Digital Labs ist das inhabergeführte Softwarestudio von Manuel Petersson in Bielefeld. Wir entwickeln und vertreiben eigene Softwareprodukte mit klar definiertem Nutzen.',
+    'MP Digital Labs ist das inhabergeführte Softwarestudio von Manuel Petersson in Bielefeld. Wir entwickeln eigene Softwareprodukte mit klarem Nutzen.',
   priority: 0.7,
   breadcrumbs: crumbs,
   body: `

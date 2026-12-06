@@ -72,6 +72,7 @@ function header(path) {
       </ul>
       <p class="mnav__label">Unternehmen</p>
       <ul class="mnav__list">
+        <li><a href="/ratgeber/"${current('/ratgeber/')}>Ratgeber</a></li>
         <li><a href="/arbeitsweise/"${current('/arbeitsweise/')}>Arbeitsweise</a></li>
         <li><a href="/studio/"${current('/studio/')}>Studio</a></li>
         <li><a href="/support/"${current('/support/')}>Support</a></li>
@@ -121,6 +122,8 @@ function footer() {
         ])}
         ${col('Hilfe', [
           ['Support', '/support/'],
+          ['Ratgeber', '/ratgeber/'],
+          ['Online-Rechner', '/rechner/'],
           ['Datenschutz BauRechner', APPS.baurechner.privacy],
           ['Datenschutz VerbrauchsMonitor', APPS.verbrauchsmonitor.privacy],
         ])}
@@ -142,6 +145,7 @@ function footer() {
 export function layout({
   path,
   title,
+  fullTitle: fullTitleOverride = '',
   description,
   body,
   theme = '',
@@ -152,8 +156,10 @@ export function layout({
   assetVersion = '',
   bodyClass = '',
   ogImage = null,
+  scripts = [],
 }) {
-  const fullTitle = path === '/' ? title : `${title} – ${SITE.name}`;
+  // fullTitle: vollständiger Seitentitel ohne Zusatz „– MP Digital Labs“ (für Suchbegriffe im Titel)
+  const fullTitle = fullTitleOverride || (path === '/' ? title : `${title} – ${SITE.name}`);
   const canonical = abs(path);
   const graph = [orgLd, ...jsonld];
   if (breadcrumbs) {
@@ -201,7 +207,8 @@ ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robo
 <link rel="preload" href="/assets/fonts/Inter-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css${v}">
 <script src="/assets/js/site.js${v}" defer></script>
-<script type="application/ld+json">${ld}</script>
+${scripts.map((src) => `<script type="module" src="${src}${v}"></script>
+`).join('')}<script type="application/ld+json">${ld}</script>
 </head>
 <body class="${[theme && `theme-${theme}`, bodyClass].filter(Boolean).join(' ')}">
 ${header(path)}

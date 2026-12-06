@@ -1,5 +1,6 @@
 import { SITE, APPS, PRICES_AS_OF, unavailableText } from '../lib/site.mjs';
-import { icon, btn, link, sectionHead, appIcon, status, facts, faq, checklist, featureGrid, steps, breadcrumbs, playButton, ctaBand, numInput, shot, gallery, plans, mark, appStatus, availabilityNote } from '../lib/ui.mjs';
+import { guidesFor, calculatorsFor } from '../lib/ratgeber.mjs';
+import { icon, btn, link, sectionHead, appIcon, status, facts, faq, checklist, featureGrid, steps, breadcrumbs, playButton, ctaBand, numInput, shot, gallery, plans, mark, appStatus, availabilityNote, faqLd, guideList } from '../lib/ui.mjs';
 
 const app = APPS.baurechner;
 const crumbs = [['Start', '/'], ['Apps', '/apps/'], [app.name, app.path]];
@@ -23,6 +24,12 @@ const flow = [
 ];
 
 // Rechnerkatalog der App (CalculatorCatalog, Version 1.0.0-rc14)
+// Online-Rechner und Ratgeber zur App (src/rechner/, src/ratgeber/); Abschnittsnummern laufen mit
+const onlineCalcs = calculatorsFor(app.key);
+const guides = guidesFor(app.key);
+const guideIndex = onlineCalcs.length ? '07' : '06';
+const dataIndex = String(6 + (onlineCalcs.length ? 1 : 0) + (guides.length ? 1 : 0)).padStart(2, '0');
+
 const calculators = ['Fläche & Volumen', 'Gefälle & Höhe', 'Treppen-Vorplanung', 'Mischungsverhältnis', 'Beton', 'Mauerwerk', 'Estrich', 'Mörtel', 'Putz', 'Pflaster', 'Fliesen', 'Trockenbau', 'Farbe', 'Holz', 'Dämmung'];
 
 const faqs = [
@@ -92,6 +99,7 @@ export default {
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', ...(app.available ? {} : { availability: 'https://schema.org/OutOfStock' }) },
       publisher: { '@id': `${SITE.url}/#organization` },
     },
+    faqLd(faqs),
   ],
   body: `
 <section class="phero prodhero" aria-labelledby="page-title">
@@ -104,7 +112,7 @@ export default {
         <h1 id="page-title" class="phero__title">Vom Aufmaß bis zur Dokumentation.</h1>
         <p class="lead"><strong>${app.name}</strong> bündelt Aufmaß, Berechnungen, Material, Einkauf, Kalkulation und Projektdokumentation in einer App – für Handwerk, Renovierung und Bauprojekte.</p>
         ${availabilityNote(app, { style: 'margin-top:22px' })}
-        <div class="actions">${app.available ? playButton(app, { size: 'lg' }) : ''}${btn(app.support, 'Hilfe & Support', { variant: 'secondary', size: 'lg' })}</div>
+        <div class="actions">${app.available ? playButton(app, { size: 'lg', campaign: 'produktseite' }) : ''}${btn(app.support, 'Hilfe & Support', { variant: 'secondary', size: 'lg' })}</div>
         <p class="maker">${mark(26)}<span>Eine App von <a href="/studio/">MP Digital Labs</a> aus Bielefeld</span></p>
       </div>
       <figure class="pshots">
@@ -160,6 +168,7 @@ export default {
     <div class="reveal" style="margin-top:48px">
       <p class="eyebrow">Alle 15 Rechner der App</p>
       <ul class="chips">${calculators.map((c) => `<li class="chip">${icon('calc')}${c}</li>`).join('')}</ul>
+      ${onlineCalcs.length ? `<p style="margin-top:20px">${link('/rechner/', 'Rechner online ausprobieren: Treppe, Beton, Trockenbau, Fliesen und Farbe')}</p>` : ''}
     </div>
   </div>
 </section>
@@ -192,10 +201,19 @@ export default {
   </div>
 </section>
 
+${guideList(onlineCalcs, {
+  index: '06',
+  label: 'Online-Rechner',
+  id: 'rechner',
+  title: 'Schnell im Browser nachrechnen.',
+  lead: 'Einige Rechner der App gibt es auch online – kostenlos, ohne Anmeldung und mit derselben Rechenlogik wie in BauRechner DE.',
+})}
+${guideList(guides, { index: guideIndex, label: 'Ratgeber', id: 'ratgeber', title: 'Ratgeber für Bauprojekte.' })}
+
 <section class="section section--alt" aria-labelledby="daten">
   <div class="wrap split">
     <div class="reveal">
-      ${sectionHead({ index: '06', label: 'Offline & Daten', id: 'daten', title: 'Für den Einsatz vor Ort gedacht.', cls: 'shead--stack' })}
+      ${sectionHead({ index: dataIndex, label: 'Offline & Daten', id: 'daten', title: 'Für den Einsatz vor Ort gedacht.', cls: 'shead--stack' })}
       <div class="body-copy">
         <p>BauRechner DE benötigt für seine Kernfunktionen <strong>kein MP-Digital-Labs-Konto</strong> und <strong>kein eigenes Cloud-Backend</strong>. Projekt-, Material-, Foto- und Eingabedaten werden lokal auf dem Gerät gespeichert.</p>
         <p class="note">${icon('shield')}<span>Backups und Exporte werden nur durch eine bewusste Aktion des Nutzers erstellt und an einen selbst gewählten Speicherort oder eine andere App übergeben.</span></p>
@@ -213,7 +231,7 @@ ${app.available
   ? ctaBand({
       title: 'Bereit für die nächste Baustelle?',
       text: 'BauRechner DE ist kostenlos bei Google Play erhältlich – Pro schalten Sie bei Bedarf einmalig frei. Fragen beantworten wir gern im Support-Bereich.',
-      actions: `${playButton(app, { size: 'lg' })}${btn(app.support, 'Zum Support', { variant: 'secondary', size: 'lg' })}`,
+      actions: `${playButton(app, { size: 'lg', campaign: 'produktseite' })}${btn(app.support, 'Zum Support', { variant: 'secondary', size: 'lg' })}`,
     })
   : ctaBand({
       title: 'Fragen zu BauRechner DE?',
