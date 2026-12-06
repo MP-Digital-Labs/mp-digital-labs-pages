@@ -152,8 +152,10 @@ export function layout({
   assetVersion = '',
   bodyClass = '',
   ogImage = null,
+  fullTitle: titleTag = null,
 }) {
-  const fullTitle = path === '/' ? title : `${title} – ${SITE.name}`;
+  // fullTitle: vollständiger Title-Tag ohne angehängten Firmennamen (z. B. für suchoptimierte Titel)
+  const fullTitle = titleTag ?? (path === '/' ? title : `${title} – ${SITE.name}`);
   const canonical = abs(path);
   const graph = [orgLd, ...jsonld];
   if (breadcrumbs) {

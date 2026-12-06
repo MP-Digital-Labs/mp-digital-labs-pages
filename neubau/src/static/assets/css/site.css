@@ -433,6 +433,15 @@ a.svc__row:hover .svc__title { color: var(--blue); }
 .prodhero__cat { display: block; margin-bottom: 8px; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
 .prodhero .phero__title { max-width: 11em; }
 .prodhero .lead strong { font-weight: 500; color: var(--ink); }
+.prodhero__sub { max-width: 30em; margin: -6px 0 18px; font-family: var(--display); font-size: clamp(1.1rem, 1.5vw, 1.3rem); font-weight: 400; line-height: 1.4; color: var(--ink); }
+.section--tight { padding-block: clamp(2.5rem, 5vw, 4rem); }
+.guide { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(18px, 3vw, 32px); align-items: start; max-width: 52rem; padding: clamp(1.5rem, 3vw, 2.25rem); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.guide__ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--accent-soft); color: var(--accent); }
+.guide__ico .ico { width: 24px; height: 24px; }
+.guide .eyebrow { margin-bottom: 10px; }
+.guide__title { margin-bottom: 10px; color: var(--ink); }
+.guide p:not(.eyebrow) { color: var(--ink-2); }
+@media (max-width: 520px) { .guide { grid-template-columns: 1fr; } }
 @media (max-width: 960px) { .prodhero__grid { grid-template-columns: 1fr; } }
 .pshots { position: relative; justify-self: center; width: min(100%, 29rem); margin: 0; }
 .pshots__stage { position: relative; aspect-ratio: 470 / 520; }
@@ -734,6 +743,13 @@ a.contact-item:hover strong { color: var(--blue); }
 .prose ul { display: grid; gap: 0.4em; padding-left: 1.2em; }
 .prose ul li { position: relative; }
 .prose ul li::before { content: ''; position: absolute; left: -1.05em; top: 0.75em; width: 5px; height: 5px; border-radius: 50%; background: var(--blue); }
+.prose ol { display: grid; gap: 0.6em; padding-left: 1.6em; list-style: decimal; }
+.prose ol li::marker { color: var(--blue); font-weight: 600; }
+.prose .formula { padding: 18px 22px; border-radius: var(--r); background: var(--mist); font-size: 1.05rem; color: var(--ink); }
+.prose .small { font-size: 0.9rem; color: var(--ink-3); }
+.prose .actions { margin-top: 1.4em; }
+.prose a.btn { text-decoration: none; }
+.prose a.btn--primary { color: var(--btn-fg); }
 .prose .card { padding: 22px 26px; border-radius: var(--r); background: var(--mist); line-height: 1.7; }
 .prose .note { display: block; border-left: 2px solid var(--blue); border-radius: 0 12px 12px 0; }
 

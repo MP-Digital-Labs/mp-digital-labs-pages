@@ -83,8 +83,29 @@ export function link(href, label, cls = 'tlink') {
   return `<a class="${cls}" href="${href}"${attrs}>${label}${icon(ext ? 'external' : 'arrow')}${ext ? '<span class="sr-only"> (öffnet in neuem Tab)</span>' : ''}</a>`;
 }
 
-export function playButton(app, { variant = 'primary', size = '' } = {}) {
-  return `<a class="btn btn--${variant}${size ? ` btn--${size}` : ''} btn--play" href="${app.play}" target="_blank" rel="noopener noreferrer">${icon('play', 'ico--fill')}<span><small>Jetzt bei</small>Google Play</span><span class="sr-only"> – ${esc(app.name)} (öffnet in neuem Tab)</span></a>`;
+// Google-Play-Link, optional mit Referrer laut UTM-Konzept (MA-16). Die Website selbst
+// bleibt ohne Tracking und Cookies; den Referrer wertet nur Google Play aus.
+export function playUrl(app, campaign = '') {
+  if (!campaign) return app.play;
+  const ref = `utm_source=website&utm_medium=web&utm_campaign=${campaign}`;
+  return `${app.play}&referrer=${encodeURIComponent(ref)}`;
+}
+
+export function playButton(app, { variant = 'primary', size = '', campaign = '', prefix = 'Jetzt bei' } = {}) {
+  return `<a class="btn btn--${variant}${size ? ` btn--${size}` : ''} btn--play" href="${esc(playUrl(app, campaign))}" target="_blank" rel="noopener noreferrer">${icon('play', 'ico--fill')}<span><small>${prefix}</small>Google Play</span><span class="sr-only"> – ${esc(app.name)} (öffnet in neuem Tab)</span></a>`;
+}
+
+// FAQPage-Strukturdaten aus denselben Frage-Antwort-Paaren wie der sichtbare Fragenblock
+export function faqLd(items) {
+  const plain = (h) => String(h).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  return {
+    '@type': 'FAQPage',
+    mainEntity: items.map(([q, a]) => ({
+      '@type': 'Question',
+      name: plain(q),
+      acceptedAnswer: { '@type': 'Answer', text: plain(a) },
+    })),
+  };
 }
 
 export function eyebrow(_index, label) {
