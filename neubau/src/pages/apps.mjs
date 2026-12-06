@@ -1,9 +1,10 @@
 import { APPS, PRICES_AS_OF, unavailableText } from '../lib/site.mjs';
-import { icon, btn, sectionHead, breadcrumbs, appCard, allApps, ctaBand } from '../lib/ui.mjs';
+import { icon, btn, sectionHead, breadcrumbs, appCard, allApps, allGames, ctaBand } from '../lib/ui.mjs';
 
 const crumbs = [['Start', '/'], ['Apps', '/apps/']];
 const br = APPS.baurechner;
 const vm = APPS.verbrauchsmonitor;
+const ff = APPS.fuelandfortune;
 const ok = (t) => `${icon('check')}${t}`;
 
 const principles = [
@@ -17,15 +18,15 @@ export default {
   title: 'Apps: BauRechner DE und VerbrauchsMonitor DE',
   description:
     br.available && vm.available
-      ? 'Alle Apps von MP Digital Labs im Überblick: BauRechner DE und VerbrauchsMonitor DE – kostenlos bei Google Play, offline-first und ohne Benutzerkonto.'
-      : 'Alle Apps von MP Digital Labs im Überblick: BauRechner DE und VerbrauchsMonitor DE – offline-first, ohne Benutzerkonto und mit kostenlosem Einstieg.',
+      ? 'Alle Apps von MP Digital Labs im Überblick: BauRechner DE, VerbrauchsMonitor DE und das Aufbauspiel Fuel & Fortune – kostenlos bei Google Play.'
+      : 'Alle Apps von MP Digital Labs im Überblick: BauRechner DE, VerbrauchsMonitor DE und das Aufbauspiel Fuel & Fortune – mit kostenlosem Einstieg.',
   priority: 0.9,
   breadcrumbs: crumbs,
   jsonld: [
     {
       '@type': 'ItemList',
       name: 'Apps von MP Digital Labs',
-      itemListElement: [br, vm].map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://mp-digital-labs.de${a.path}`, name: a.name })),
+      itemListElement: [br, vm, ff].map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://mp-digital-labs.de${a.path}`, name: a.name })),
     },
   ],
   body: `
@@ -39,13 +40,26 @@ export default {
       br.available && vm.available
         ? 'Beide Apps sind kostenlos bei Google Play erhältlich.'
         : [br, vm].map((a) => (a.available ? `${a.name} ist kostenlos bei Google Play erhältlich.` : unavailableText(a))).join(' ')
-    }</p>
+    } Dazu kommt das Aufbauspiel ${ff.short}.</p>
   </div>
 </section>
 
 <section class="section section--overlap" aria-label="Alle Apps">
   <div class="wrap">
     <div class="agrid agrid--2">${allApps().map((a) => appCard(a, { headingLevel: 2 })).join('')}</div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="spiele">
+  <div class="wrap">
+    ${sectionHead({
+      index: '01',
+      label: 'Spiele',
+      id: 'spiele',
+      title: 'Ein Aufbauspiel zum Abschalten.',
+      lead: 'Fuel &amp; Fortune: Idle Tycoon ist kostenlos bei Google Play erhältlich – ohne Zwangswerbung, mit freiwilligen Belohnungsvideos und optionalen In-App-Käufen ohne Abo.',
+    })}
+    <div class="agrid agrid--2">${allGames().map((a) => appCard(a, { headingLevel: 3 })).join('')}</div>
   </div>
 </section>
 

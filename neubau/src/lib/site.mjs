@@ -148,6 +148,67 @@ export const APPS = {
       ['Konto', 'nicht erforderlich'],
     ],
   },
+  fuelandfortune: {
+    key: 'fuelandfortune',
+    // Spiel statt Werkzeug-App: eigene Rubrik „Spiele“ in der App-Übersicht, kein Pro-Modell
+    kind: 'game',
+    name: 'Fuel & Fortune: Idle Tycoon',
+    short: 'Fuel & Fortune',
+    path: '/apps/fuel-and-fortune/',
+    privacy: '/datenschutz-fuelandfortune.html',
+    support: '/support/#fuelandfortune',
+    // Store-Adresse ohne Parameter; Kampagnenkennung über playUrl (Kürzel ff, z. B. ff_produktseite_202612)
+    play: 'https://play.google.com/store/apps/details?id=de.mpdigitallabs.fuelandfortune',
+    utm: 'ff',
+    packageId: 'de.mpdigitallabs.fuelandfortune',
+    icon: '/assets/img/apps/ff-icon-192.webp',
+    img: 'ff',
+    storeName: 'Fuel & Fortune: Idle Tycoon',
+    // Freigegebene Store-Screenshots Smartphone 01–05 (deutsch, Fassung v02, Freigabe 02.12.2026),
+    // Reihenfolge wie im Store-Eintrag; Bildunterschriften nach den Bildüberschriften
+    screenshots: [
+      'Keine Zwangswerbung – Videos nur, wenn Sie wollen',
+      'Die eigene Tankstelle ausbauen',
+      'Neuer Standort: Stadtrand mit Waschanlage',
+      'Bis zum Autobahn-Rastplatz',
+      'Tägliche Missionen und Tagesgeschenk',
+    ],
+    status: 'live',
+    // Produktion seit 03.12.2026 (1.0.0, Code 39); aktuell 1.0.1 (Code 40), veröffentlicht 03.12.2026
+    available: true,
+    category: 'Spiel · Simulation',
+    tagline: 'Von der ersten Zapfsäule zum Tankstellen-Imperium.',
+    summary:
+      'Entspanntes Idle-Aufbauspiel: Zapfsäulen bauen, Shop und Kiosk eröffnen, Tankwarte einstellen und von der Landstraße bis zum Autobahn-Rastplatz wachsen.',
+    // Kein Pro-Modell: Preiszeile für Übersichten (appCard)
+    priceNote: 'Kostenlos laden · <strong>optionale In-App-Käufe</strong> · kein Abo',
+    // Geprüft am 4. Dezember 2026 gegen freigegebene Store-Texte (0.0.16+34), Datenschutzerklärung
+    // (Stand 2. Dezember 2026) und Play-Console-Einrichtung. Keine Preisangaben (Auftrag Q4, GF 06.12.2026);
+    // Google Play zeigt die aktuellen Preise.
+    inApp: {
+      free: [
+        'ohne Werbung vollständig spielbar',
+        'keine Banner, keine Werbeunterbrechungen',
+        'Belohnungsvideos nur auf Ihren Wunsch – etwa für x2 Einnahmen',
+        'kein Benutzerkonto nötig',
+        'auch offline spielbar',
+      ],
+      paid: [
+        'Diamantenpakete – Premiumwährung für Reisebus, Skip-Tickets, Designs und Spezialverbesserungen',
+        'ein Sonderangebot, höchstens einmal in 14 Tagen',
+        'dauerhafte Vorteile: Premium-Tankwart und Offline-Erweiterung (bis zu 10 statt 2 Stunden)',
+        'dauerhafte Käufe werden nach einer Neuinstallation über Ihr Google-Konto wiederhergestellt',
+        'kein Abonnement',
+      ],
+    },
+    facts: [
+      ['Plattform', 'Android · Google Play'],
+      ['Download', 'kostenlos'],
+      ['Käufe', 'optional · kein Abo'],
+      ['Werbung', 'nur freiwillige Videos'],
+      ['Sprachen', '9 · darunter Deutsch'],
+    ],
+  },
 };
 
 // Einheitlicher Hinweis für Apps mit available: false

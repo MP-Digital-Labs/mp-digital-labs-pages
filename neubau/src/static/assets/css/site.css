@@ -51,6 +51,7 @@
   /* Produkte (aus den App-Icons) */
   --br: #c2410c;  --br-fill: #f26a21;  --br-soft: rgba(242, 106, 33, 0.09);  --br-glow: rgba(242, 106, 33, 0.45);
   --vm: #1060c8;  --vm-fill: #2f8cf0;  --vm-soft: rgba(47, 140, 240, 0.09);  --vm-glow: rgba(47, 140, 240, 0.5);
+  --ff: #0e6f7c;  --ff-fill: #13909e;  --ff-soft: rgba(19, 144, 158, 0.09);  --ff-glow: rgba(19, 144, 158, 0.45);
   --ok: #12a061;
   --pro: #8d580d; /* textsicher auch auf der eigenen Tag-Fläche */
 
@@ -89,6 +90,7 @@
     --accent-soft: rgba(90, 167, 255, 0.12);
     --br: #ff9659;  --br-soft: rgba(242, 106, 33, 0.14);
     --vm: #6db4ff;  --vm-soft: rgba(47, 140, 240, 0.15);
+    --ff: #5fd0dc;  --ff-soft: rgba(19, 144, 158, 0.16);
     --ok: #34d389;
     --pro: #e8b04f;
     --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
@@ -132,6 +134,8 @@
 .theme-verbrauchsmonitor { --accent: var(--vm); --accent-fill: var(--vm-fill); --accent-soft: var(--vm-soft); --accent-glow: var(--vm-glow); }
 .night.theme-baurechner, .theme-baurechner .night { --accent: #ff9a5c; }
 .theme-verbrauchsmonitor .night { --accent: #7cc0ff; }
+.theme-fuelandfortune { --accent: var(--ff); --accent-fill: var(--ff-fill); --accent-soft: var(--ff-soft); --accent-glow: var(--ff-glow); }
+.theme-fuelandfortune .night { --accent: #6fd6e0; }
 
 /* ---------- Basis ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -495,6 +499,7 @@ a.acard:hover .acard__top > .ico { transform: translateX(4px); color: var(--blue
 .acard__cat { margin-bottom: 8px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); }
 .acard--baurechner .acard__cat { color: var(--br); }
 .acard--verbrauchsmonitor .acard__cat { color: var(--vm); }
+.acard--fuelandfortune .acard__cat { color: var(--ff); }
 .acard__title { margin-bottom: 12px; font-size: 1.55rem; }
 .acard__title a::after { content: ''; position: absolute; inset: 0; }
 .acard__text { margin-bottom: 18px; font-size: 0.975rem; color: var(--ink-2); }
@@ -691,6 +696,7 @@ a.contact-item:hover strong { color: var(--blue); }
 .scard:target { border-color: var(--accent-fill); box-shadow: 0 0 0 4px var(--accent-soft); }
 .scard--baurechner { --accent: var(--br); --accent-fill: var(--br-fill); --accent-soft: var(--br-soft); }
 .scard--verbrauchsmonitor { --accent: var(--vm); --accent-fill: var(--vm-fill); --accent-soft: var(--vm-soft); }
+.scard--fuelandfortune { --accent: var(--ff); --accent-fill: var(--ff-fill); --accent-soft: var(--ff-soft); }
 .scard__head { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
 .scard__title { font-size: 1.5rem; }
 .scard > p { margin-bottom: 22px; color: var(--ink-2); }
@@ -876,9 +882,11 @@ html, body { overflow-x: clip; }
 /* Produktseiten: zart in der Produktfarbe getönter Einstieg */
 .theme-baurechner .prodhero { background: radial-gradient(60% 90% at 85% 15%, rgba(242, 106, 33, 0.13), transparent 62%), linear-gradient(180deg, #fff8f3 0%, var(--bg) 100%); }
 .theme-verbrauchsmonitor .prodhero { background: radial-gradient(60% 90% at 85% 15%, rgba(47, 140, 240, 0.14), transparent 62%), linear-gradient(180deg, #f2f7ff 0%, var(--bg) 100%); }
+.theme-fuelandfortune .prodhero { background: radial-gradient(60% 90% at 85% 15%, rgba(19, 144, 158, 0.14), transparent 62%), linear-gradient(180deg, #f0f9fa 0%, var(--bg) 100%); }
 @media (prefers-color-scheme: dark) {
   .theme-baurechner .prodhero { background: radial-gradient(60% 90% at 85% 15%, rgba(242, 106, 33, 0.16), transparent 62%), linear-gradient(180deg, #160f0a 0%, var(--bg) 100%); }
   .theme-verbrauchsmonitor .prodhero { background: radial-gradient(60% 90% at 85% 15%, rgba(47, 140, 240, 0.18), transparent 62%), linear-gradient(180deg, #0b1526 0%, var(--bg) 100%); }
+  .theme-fuelandfortune .prodhero { background: radial-gradient(60% 90% at 85% 15%, rgba(19, 144, 158, 0.18), transparent 62%), linear-gradient(180deg, #08171b 0%, var(--bg) 100%); }
 }
 .prodhero .phero__title { font-size: clamp(2.1rem, 3.5vw, 3.1rem); }
 .maker { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; font-size: 0.85rem; color: var(--ink-3); }
@@ -1028,3 +1036,11 @@ html, body { overflow-x: clip; }
 .prose .table-wrap { margin: 1.2em 0; }
 .legal > .prose { min-width: 0; }
 .gbox__cta { font-size: 0.92rem; font-weight: 500; color: var(--ink-2); }
+.tile--fuelandfortune { --a: var(--ff); --tint-a: #f0f9fa; --tint-b: #cdebee; }
+@media (prefers-color-scheme: dark) { .tile--fuelandfortune { --tint-a: #0a1a1d; --tint-b: #0f2b30; } }
+.duo-game { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2vw, 32px); align-items: center; margin-top: clamp(2.5rem, 4vw, 3.5rem); }
+.duo-game__intro { display: grid; gap: 14px; justify-items: start; max-width: 30rem; }
+.duo-game__intro .eyebrow { margin-bottom: 0; }
+.duo-game__title { font-family: var(--display); font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 300; letter-spacing: -0.02em; }
+.duo-game__intro p { color: var(--ink-2); }
+@media (max-width: 680px) { .duo-game { grid-template-columns: 1fr; } }

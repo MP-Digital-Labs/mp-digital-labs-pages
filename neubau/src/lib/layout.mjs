@@ -24,10 +24,11 @@ export const orgLd = {
 
 function megaMenu() {
   const live = [APPS.baurechner, APPS.verbrauchsmonitor];
+  const game = APPS.fuelandfortune;
   return `<div class="mega" id="menu-apps" hidden>
     <div class="mega__inner">
       <div class="mega__apps">
-        ${live
+        ${[...live, game]
           .map(
             (a) => `<a class="mega__app" href="${a.path}">
               ${appIcon(a, 44)}
@@ -44,7 +45,7 @@ function megaMenu() {
             : `Unsere aktuellen Apps für konkrete Aufgaben: ${live
                 .map((a) => (a.available ? `${a.name} kostenlos bei Google Play` : `${a.name} vorübergehend nicht erhältlich`))
                 .join(', ')}. Pro jeweils als Einmalkauf ohne Abo.`
-        }</p>
+        } Dazu das Aufbauspiel ${game.short} – kostenlos, mit optionalen In-App-Käufen.</p>
         <a class="tlink" href="/apps/">Alle Apps ansehen${icon('arrow')}</a>
       </div>
     </div>
@@ -68,6 +69,7 @@ function header(path) {
       <ul class="mnav__apps">
         <li><a href="${APPS.baurechner.path}">${appIcon(APPS.baurechner, 36)}<span>${APPS.baurechner.name}</span></a></li>
         <li><a href="${APPS.verbrauchsmonitor.path}">${appIcon(APPS.verbrauchsmonitor, 36)}<span>${APPS.verbrauchsmonitor.name}</span></a></li>
+        <li><a href="${APPS.fuelandfortune.path}">${appIcon(APPS.fuelandfortune, 36)}<span>${APPS.fuelandfortune.short}</span></a></li>
         <li><a href="/apps/">${icon('layers')}<span>Alle Apps</span></a></li>
       </ul>
       <p class="mnav__label">Unternehmen</p>
@@ -113,6 +115,7 @@ function footer() {
         ${col('Apps', [
           [APPS.baurechner.name, APPS.baurechner.path],
           [APPS.verbrauchsmonitor.name, APPS.verbrauchsmonitor.path],
+          [APPS.fuelandfortune.short, APPS.fuelandfortune.path],
           ['Alle Apps', '/apps/'],
         ])}
         ${col('Unternehmen', [
@@ -126,6 +129,7 @@ function footer() {
           ['Online-Rechner', '/rechner/'],
           ['Datenschutz BauRechner', APPS.baurechner.privacy],
           ['Datenschutz VerbrauchsMonitor', APPS.verbrauchsmonitor.privacy],
+          ['Datenschutz Fuel &amp; Fortune', APPS.fuelandfortune.privacy],
         ])}
         ${col('Rechtliches', [
           ['Impressum', '/impressum/'],
