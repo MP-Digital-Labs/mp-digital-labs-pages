@@ -130,7 +130,10 @@ export function appIcon(app, size = 56, { lazy = true } = {}) {
 // Original-Screenshot aus dem Google-Play-Eintrag
 export function shot(app, i, { sizes = '260px', lazy = true, cls = '' } = {}) {
   const base = `/assets/img/apps/${app.img}-shot-${i + 1}`;
-  return `<img class="shot ${cls}" src="${base}-480.webp" srcset="${base}-480.webp 480w, ${base}-941.webp 941w" sizes="${sizes}" width="480" height="853" alt="${esc(app.name)} – ${esc(app.screenshots[i])}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
+  // Abweichendes Seitenverhältnis (z. B. 1080 × 2340) je App über shotRatio, sonst 480 × 853
+  const [w, h] = app.shotRatio || [480, 853];
+  const ratio = app.shotRatio ? ` style="aspect-ratio:${w} / ${h}"` : '';
+  return `<img class="shot ${cls}" src="${base}-480.webp" srcset="${base}-480.webp 480w, ${base}-941.webp 941w" sizes="${sizes}" width="${w}" height="${h}"${ratio} alt="${esc(app.name)} – ${esc(app.screenshots[i])}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
 }
 
 export function feature(app, { sizes = '(max-width: 700px) 100vw, 560px', lazy = true, cls = '' } = {}) {

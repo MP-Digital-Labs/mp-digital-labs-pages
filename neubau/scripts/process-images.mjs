@@ -55,7 +55,22 @@ const PLAY = {
   'ff-shot-3': null,
   'ff-shot-4': null,
   'ff-shot-5': null,
+  // FeWoCockpit: Belegungsplan 1.0.0 (Stand 16. Dezember 2026): Store-Grafiken des öffentlichen
+  // Google-Play-Eintrags (de-DE), Reihenfolge der Screenshots wie im Eintrag
+  'fw-icon': 'pcsb/AEecphbAU5oy3fW2ZSiapiHVnRkDi_36ZEktPt2J7uEQzjQzNeDmTE5rjx_ZVaL1ZA0fbtixZXeEWKXJx2XkpjUlRmF6q4nZmg',
+  'fw-feature': 'pcsb/AEecphZ3sM1ebBueih0A9_hlF25kZxcjDFM9ub_JnVRCXoebrrxZF2g0n49o2R9bVF-SkFrwoeIXNOc_EAeT0ZcHQm5NXLsc4A',
+  'fw-shot-1': 'pcsb/AEecphYjfZ7kJfgXeRS_Le3KUbqMlKX5rZJ20jSxMzRTkYJyjy2LsLsrhzh5ZGldPJBQRMXCUEqUFC5AAEKcVQ-mZbHTCqWg3ZEi',
+  'fw-shot-2': 'pcsb/AEecphZYvsestjDim4zqTnvb0RZPHMLVRUoo85V5-my1aUSZMiQ1EiPe4dRxcfYFgDvQzfw6SttLjm5psgSZ9n0DWm8V0Fzjpm1T',
+  'fw-shot-3': 'pcsb/AEecphZzHkI_WHEt1_lE4jkVH3hlmHBfz9aI6DQnDLGVvL4dWkjLELZl0nSj8ra5ZZ_GTjeX-GolnYKtsSFuLhLr4A8AtwETk8w',
+  'fw-shot-4': 'pcsb/AEecphYVBMyNjJ6nM9K6bN8zj1YOutHsNGmio-FpDlvM6Pa_xe0G_2A72RkwTdFPcqAWwSjoZpeIbXLxz_3aWxdbz9U4JbarXg',
+  'fw-shot-5': 'pcsb/AEecphaNgeryGUCHzSIY6MyjF0AlSk_rzyWsBdikdCnzHlo_kNRrJn6wwnK3aIpuUmsSgWYOscrukpVIcfjUf9XDMMqza8FFJJo',
+  'fw-shot-6': 'pcsb/AEecphYznCNdF2utBnt2A3yLPloaYGWsbxP3rTpmPGuuii8sYvF92wP0lYjB2oRx_7ezSSALr78FrC1cREfYtnMBcgXdwu-hbBcU',
+  'fw-shot-7': 'pcsb/AEecpha0NTxmtvRpNPvoRNT2aDgzDfKXZtKWmCvv7ZWTeD8dhKNgQuKfb4c7804Ksf7VMiZSoi1c4tZHhwMbcqAhlDYQFs5_pIE',
 };
+
+// Optional nur die Bilder eines Produkts erzeugen (z. B. IMG_ONLY=fw), damit vorhandene
+// Bilder nicht neu kodiert werden; Logo und Favicon bleiben dann unverändert.
+const ONLY = process.env.IMG_ONLY || '';
 
 const sources = { logo: path.join(root, 'brand-src', 'mpdl-logo-original.webp') };
 for (const [name, id] of Object.entries(PLAY)) {
@@ -86,7 +101,7 @@ const jobs = [
   { out: '.favicon-32.png', src: 'logo', op: 'mark', size: 32, type: P },
   { out: '.favicon-48.png', src: 'logo', op: 'mark', size: 48, type: P },
 ];
-for (const k of ['br', 'vm', 'ff']) {
+for (const k of ['br', 'vm', 'ff', 'fw']) {
   jobs.push({ out: `assets/img/apps/${k}-icon-192.webp`, src: `${k}-icon`, op: 'fit', size: 192, type: W, q: 0.9 });
   jobs.push({ out: `assets/img/apps/${k}-feature-1024.webp`, src: `${k}-feature`, op: 'width', size: 1024, type: W, q: 0.86 });
   jobs.push({ out: `assets/img/apps/${k}-feature-640.webp`, src: `${k}-feature`, op: 'width', size: 640, type: W, q: 0.86 });
@@ -97,8 +112,11 @@ for (const name of Object.keys(PLAY).filter((n) => n.includes('-shot-'))) {
   jobs.push({ out: `assets/img/apps/${name}-941.webp`, src: name, op: "width", size: 941, type: W, q: 0.86 }); // Originalbreite
 }
 
+const run = ONLY ? jobs.filter((j) => j.src.startsWith(`${ONLY}-`)) : jobs;
+if (!run.length) throw new Error(`Keine Bilder für IMG_ONLY=${ONLY}`);
+
 const page = `<!doctype html><meta charset="utf-8"><body><script>
-const jobs = ${JSON.stringify(jobs)};
+const jobs = ${JSON.stringify(run)};
 const load = (k) => new Promise((ok, err) => { const i = new Image(); i.onload = () => ok(i); i.onerror = err; i.src = '/src/' + k; });
 const send = (body) => fetch('/result', { method: 'POST', body: JSON.stringify(body) });
 const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; return [c, x]; };
@@ -237,6 +255,9 @@ const done = new Promise((resolve, reject) => {
 
 try {
   const geo = await done;
+  if (ONLY) {
+    console.log(`Nur ${ONLY}-Bilder erzeugt; Logo und Favicon unverändert.`);
+  } else {
   console.log('Logo-Geometrie:', JSON.stringify(geo));
   // favicon.ico mit 32×32 und 48×48 (PNG-kodiert)
   const imgs = [32, 48].map((s) => [s, readFileSync(path.join(tmp, `.favicon-${s}.png`))]);
@@ -250,6 +271,7 @@ try {
   });
   writeFileSync(path.join(out, 'favicon.ico'), Buffer.concat([head, ...imgs.map(([, p]) => p)]));
   console.log('✓ favicon.ico (32, 48)');
+  }
 } finally {
   child?.kill();
   setTimeout(() => rmSync(tmp, { recursive: true, force: true }), 500);

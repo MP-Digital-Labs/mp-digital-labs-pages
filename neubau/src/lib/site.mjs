@@ -209,6 +209,68 @@ export const APPS = {
       ['Sprachen', '9 · darunter Deutsch'],
     ],
   },
+  fewocockpit: {
+    key: 'fewocockpit',
+    name: 'FeWoCockpit',
+    short: 'FeWoCockpit',
+    path: '/apps/fewocockpit/',
+    privacy: '/datenschutz-fewocockpit.html',
+    support: '/support/#fewocockpit',
+    play: 'https://play.google.com/store/apps/details?id=de.mpdigitallabs.fewocockpit',
+    utm: 'fw',
+    packageId: 'de.mpdigitallabs.fewocockpit',
+    icon: '/assets/img/apps/fw-icon-192.webp',
+    img: 'fw',
+    storeName: 'FeWoCockpit: Belegungsplan',
+    // Store-Screenshots 1.0.0 aus dem öffentlichen Google-Play-Eintrag (de-DE, Stand 16. Dezember 2026),
+    // Reihenfolge wie im Eintrag; Format 1080 × 2340 (deshalb eigenes Seitenverhältnis)
+    screenshots: [
+      'Wechseltage: wer abreist, wer ankommt, was offen ist',
+      'Gäste und Stammgäste auf einen Blick',
+      'Belegungsplan für alle Unterkünfte',
+      'Pro: einmal kaufen, dauerhaft nutzen',
+      'Portal-Kalender im Belegungsplan',
+      'Buchung mit Preis, Zahlungen und Reinigung',
+      'Einnahmen je Monat und Unterkunft',
+    ],
+    shotRatio: [480, 1040],
+    status: 'live',
+    // Produktion seit 16.12.2026 (1.0.0, Code 1), 173 Länder
+    available: true,
+    category: 'Vermietung & Ferienwohnung',
+    tagline: 'Der Belegungsplan für private Vermieter.',
+    summary:
+      'Belegungsplan, Buchungen, Gäste und Zahlungen für private Vermieter von Ferienwohnungen – lokal auf dem Gerät, ohne Konto und ohne Abo.',
+    // Geprüft am 16. Dezember 2026 gegen den veröffentlichten Google-Play-Eintrag 1.0.0 (de-DE),
+    // App-Code (release/1.0.0: Ausgaben.unterkuenfteKostenlos = 1), Pro-Screenshot und Preisnachweis
+    // (Releases\FeWoCockpit-DE\1.0.0+1\VEROEFFENTLICHUNG.md: 39,95 € in Deutschland).
+    pricing: {
+      proPrice: '39,95 €',
+      asOf: 'Dezember 2026',
+      free: [
+        'eine Unterkunft mit vollständigem Belegungskalender',
+        'Wechseltage mit An- und Abreisen',
+        'Buchungen, Gäste, Anzahlungen und Zahlungen',
+        'Buchungsbestätigung per WhatsApp, E-Mail oder SMS',
+        'Sicherung an einem selbst gewählten Ort',
+      ],
+      pro: [
+        'mehrere Unterkünfte in einem Kalender',
+        'Portal-Kalender per iCal übernehmen (nur lesend)',
+        'Einnahmen je Monat und Unterkunft, Auslastung, Kurtaxe',
+        'Reinigungsplanung mit Erledigt-Haken',
+        'Exporte: Buchungen als CSV, Belegung als Kalenderdatei',
+        'Saisonpreise für Ferien und Feiertage',
+      ],
+    },
+    facts: [
+      ['Plattform', 'Android · Google Play'],
+      ['Download', 'kostenlos für eine Unterkunft'],
+      ['Pro', 'einmalig 39,95 € · kein Abo'],
+      ['Daten', 'lokal auf dem Gerät'],
+      ['Konto', 'nicht erforderlich'],
+    ],
+  },
 };
 
 // Einheitlicher Hinweis für Apps mit available: false
