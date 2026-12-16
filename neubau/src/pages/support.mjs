@@ -5,6 +5,7 @@ const crumbs = [['Start', '/'], ['Support', '/support/']];
 const br = APPS.baurechner;
 const vm = APPS.verbrauchsmonitor;
 const ff = APPS.fuelandfortune;
+const fw = APPS.fewocockpit;
 
 const cards = [
   {
@@ -26,6 +27,15 @@ const cards = [
     ],
   },
   {
+    app: fw,
+    text: 'Fragen zu Belegungsplan, Buchungen, Zahlungen, Portal-Kalendern, Pro oder Sicherung.',
+    faqs: [
+      ['Warum fehlen Portal-Buchungen im Belegungsplan?', 'Portale wie Airbnb oder Booking.com aktualisieren ihre iCal-Kalender mit Verzögerung. FeWoCockpit ruft sie beim Öffnen der App und auf Knopfdruck ab; den Stand des letzten Abrufs zeigt der Belegungsplan an. Die Portal-Kalender sind Teil von Pro.'],
+      ['Wie stelle ich Pro nach einer Neuinstallation wieder her?', 'Über „Kauf wiederherstellen“ auf der Pro-Seite der App, mit dem Google-Konto, mit dem Sie Pro gekauft haben.'],
+      ['Wie sichere ich meine Daten?', 'Über die Sicherung in der App. Den Speicherort wählen Sie selbst über die Dateiauswahl des Systems; die automatische Android-Sicherung ist für FeWoCockpit ausgeschaltet.'],
+    ],
+  },
+  {
     app: ff,
     text: 'Fragen zu Spielstand, Belohnungsvideos, Käufen oder Datenschutzeinstellungen.',
     faqs: [
@@ -44,7 +54,7 @@ const supportMail = (appName = '') => ({
 });
 
 const tips = [
-  ['phone', 'Welche App?', 'BauRechner DE, VerbrauchsMonitor DE oder Fuel & Fortune – und wenn möglich die installierte Version.'],
+  ['phone', 'Welche App?', 'BauRechner DE, VerbrauchsMonitor DE, FeWoCockpit oder Fuel & Fortune – und wenn möglich die installierte Version.'],
   ['flow', 'Was ist passiert?', 'Kurze Reihenfolge der Schritte: Was haben Sie gemacht, was erwartet und was ist stattdessen passiert?'],
   ['search', 'Welches Gerät?', 'Android-Version und Gerätemodell helfen bei Darstellungs- oder Systemproblemen.'],
 ];
@@ -52,7 +62,7 @@ const tips = [
 export default {
   path: '/support/',
   title: 'Support',
-  description: 'Hilfe, häufige Fragen, Datenschutz und direkter E-Mail-Kontakt für BauRechner DE, VerbrauchsMonitor DE und Fuel & Fortune von MP Digital Labs.',
+  description: 'Hilfe, häufige Fragen, Datenschutz und direkter E-Mail-Kontakt für BauRechner DE, VerbrauchsMonitor DE, FeWoCockpit und Fuel & Fortune von MP Digital Labs.',
   priority: 0.7,
   breadcrumbs: crumbs,
   jsonld: [
@@ -123,7 +133,7 @@ export default {
       ${sectionHead({ index: '02', label: 'Direkter Kontakt', id: 'anfrage', title: 'Problem nicht gefunden?', cls: 'shead--stack' })}
       <p class="lead" style="font-size:1.0625rem">Schreiben Sie kurz, um welche App es geht und was genau passiert. Wir antworten per E-Mail.</p>
       <div class="contact-list" style="margin-top:32px">
-        ${[br, vm, ff]
+        ${[br, vm, fw, ff]
           .map((a) => `<a class="contact-item" href="${mailto(SITE.email, supportMail(a.name))}">${appIcon(a, 44)}<div><span>E-Mail mit Vorlage</span><strong>Support ${a.name}</strong></div></a>`)
           .join('')}
       </div>

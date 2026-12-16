@@ -4,6 +4,7 @@ import { icon, esc, btn, link, sectionHead, appIcon, ctaBand, eyebrow, logo, sho
 const br = APPS.baurechner;
 const vm = APPS.verbrauchsmonitor;
 const ff = APPS.fuelandfortune;
+const fw = APPS.fewocockpit;
 
 // Hero: Original-Screenshots beider Apps aus Google Play vor dem Ring-Motiv des Logos
 function heroVisual() {
@@ -22,6 +23,10 @@ function heroVisual() {
 
 // Hinweis über der Überschrift: nennt nur Apps, die tatsächlich bei Google Play erhältlich sind
 function kicker() {
+  // Neueste App zuerst ankündigen, solange sie erhältlich ist
+  if (fw.available) {
+    return `<a class="hero__kicker" href="${fw.path}"><b>Neu</b>${fw.name} für Ferienwohnungen${icon('arrow')}</a>`;
+  }
   const available = [br, vm].filter((a) => a.available);
   if (available.length === 2) {
     return `<a class="hero__kicker" href="/apps/"><b>Google Play</b>Zwei Apps jetzt verfügbar${icon('arrow')}</a>`;
@@ -54,7 +59,7 @@ function tile(app, { shots, meta }) {
 
 const principles = [
   ['offline', 'Offline nutzbar', 'Die Kernfunktionen arbeiten ohne dauerhafte Internetverbindung – auf der Baustelle genauso wie im Keller am Zähler.'],
-  ['user', 'Kein Konto', 'Keine Registrierung, kein Login. Projekt- und Verbrauchsdaten bleiben lokal auf dem Gerät.'],
+  ['user', 'Kein Konto', 'Keine Registrierung, kein Login. Projekt-, Verbrauchs- und Buchungsdaten bleiben lokal auf dem Gerät.'],
   [
     'tag',
     'Einmalkauf statt Abo',
@@ -110,7 +115,7 @@ export default {
     <div class="duo-head">
       <div>
         ${eyebrow('', 'Produkte')}
-        <h2 id="produkte" class="shead__title">Zwei Apps. Jede mit einer klaren Aufgabe.</h2>
+        <h2 id="produkte" class="shead__title">${fw.available ? 'Drei' : 'Zwei'} Apps. Jede mit einer klaren Aufgabe.</h2>
       </div>
       ${link('/apps/', 'Alle Apps im Vergleich')}
     </div>
@@ -123,6 +128,19 @@ export default {
         ? 'Kostenlos bei Google Play.'
         : [br, vm].map((a) => (a.available ? `${a.name} ist kostenlos bei Google Play erhältlich.` : unavailableText(a))).join(' ')
     } Preise für Pro laut Google Play, Stand ${PRICES_AS_OF} – einmaliger Kauf, kein Abo.</p>
+    ${
+      fw.available
+        ? `<div class="duo-game">
+      <div class="duo-game__intro reveal">
+        ${eyebrow('', 'Neu bei Google Play')}
+        <h3 class="duo-game__title">Der Belegungsplan für Ferienwohnungen.</h3>
+        <p>${fw.name} zeigt privaten Vermietern Buchungen, Gäste, Zahlungen und Wechseltage auf einen Blick – kostenlos für eine Unterkunft, Pro einmalig ${fw.pricing.proPrice} ohne Abo.</p>
+        ${link(fw.path, `Mehr zu ${fw.name}`)}
+      </div>
+      ${tile(fw, { shots: [2, 0], meta: [['calendar', 'Belegungsplan'], ['offline', 'Offline nutzbar'], ['user', 'Ohne Konto']] })}
+    </div>`
+        : ''
+    }
     ${
       ff.available
         ? `<div class="duo-game">
@@ -145,7 +163,7 @@ export default {
       label: 'Aktuelle Apps',
       id: 'prinzipien',
       title: 'Was unsere aktuellen Apps auszeichnet.',
-      lead: 'Technologie ist dann gut, wenn sie sich selbstverständlich anfühlt. Für BauRechner DE und VerbrauchsMonitor DE bedeutet das konkret:',
+      lead: 'Technologie ist dann gut, wenn sie sich selbstverständlich anfühlt. Für BauRechner DE, VerbrauchsMonitor DE und FeWoCockpit bedeutet das konkret:',
       cls: 'shead--stack lay-aside__head',
     })}
     <div class="principles principles--2">

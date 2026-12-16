@@ -5,6 +5,7 @@ const crumbs = [['Start', '/'], ['Apps', '/apps/']];
 const br = APPS.baurechner;
 const vm = APPS.verbrauchsmonitor;
 const ff = APPS.fuelandfortune;
+const fw = APPS.fewocockpit;
 const ok = (t) => `${icon('check')}${t}`;
 
 const principles = [
@@ -15,18 +16,18 @@ const principles = [
 
 export default {
   path: '/apps/',
-  title: 'Apps: BauRechner DE und VerbrauchsMonitor DE',
+  title: 'Apps: BauRechner DE, VerbrauchsMonitor DE und FeWoCockpit',
   description:
     br.available && vm.available
-      ? 'Alle Apps von MP Digital Labs im Überblick: BauRechner DE, VerbrauchsMonitor DE und das Aufbauspiel Fuel & Fortune – kostenlos bei Google Play.'
-      : 'Alle Apps von MP Digital Labs im Überblick: BauRechner DE, VerbrauchsMonitor DE und das Aufbauspiel Fuel & Fortune – mit kostenlosem Einstieg.',
+      ? 'Alle Apps von MP Digital Labs im Überblick: BauRechner DE, VerbrauchsMonitor DE, FeWoCockpit und das Aufbauspiel Fuel & Fortune – kostenlos bei Google Play.'
+      : 'Alle Apps von MP Digital Labs im Überblick: BauRechner DE, VerbrauchsMonitor DE, FeWoCockpit und das Aufbauspiel Fuel & Fortune – mit kostenlosem Einstieg.',
   priority: 0.9,
   breadcrumbs: crumbs,
   jsonld: [
     {
       '@type': 'ItemList',
       name: 'Apps von MP Digital Labs',
-      itemListElement: [br, vm, ff].map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://mp-digital-labs.de${a.path}`, name: a.name })),
+      itemListElement: [br, vm, fw, ff].map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://mp-digital-labs.de${a.path}`, name: a.name })),
     },
   ],
   body: `
@@ -37,16 +38,16 @@ export default {
     <p class="eyebrow"><span>Produktportfolio</span></p>
     <h1 id="page-title" class="phero__title">Klare Werkzeuge für konkrete Aufgaben.</h1>
     <p class="lead">Ohne unnötige Komplexität und mit einem Fokus auf verlässliche, verständliche Nutzung. ${
-      br.available && vm.available
-        ? 'Beide Apps sind kostenlos bei Google Play erhältlich.'
-        : [br, vm].map((a) => (a.available ? `${a.name} ist kostenlos bei Google Play erhältlich.` : unavailableText(a))).join(' ')
+      [br, vm, fw].every((a) => a.available)
+        ? 'Alle drei Apps sind kostenlos bei Google Play erhältlich.'
+        : [br, vm, fw].map((a) => (a.available ? `${a.name} ist kostenlos bei Google Play erhältlich.` : unavailableText(a))).join(' ')
     } Dazu kommt das Aufbauspiel ${ff.short}.</p>
   </div>
 </section>
 
 <section class="section section--overlap" aria-label="Alle Apps">
   <div class="wrap">
-    <div class="agrid agrid--2">${allApps().map((a) => appCard(a, { headingLevel: 2 })).join('')}</div>
+    <div class="agrid">${allApps().map((a) => appCard(a, { headingLevel: 2 })).join('')}</div>
   </div>
 </section>
 
@@ -70,27 +71,27 @@ export default {
       label: 'Auf einen Blick',
       id: 'vergleich',
       title: 'Gleiche Haltung, unterschiedliche Aufgaben.',
-      lead: 'Beide Apps folgen denselben Grundsätzen: lokale Daten, kein Konto, kostenloser Einstieg und ein einmaliger Kauf für Pro – ohne Abo.',
+      lead: 'Alle drei Apps folgen denselben Grundsätzen: lokale Daten, kein Konto, kostenloser Einstieg und ein einmaliger Kauf für Pro – ohne Abo.',
     })}
     <div class="table-wrap reveal">
       <table class="table">
         <caption class="sr-only">Vergleich der veröffentlichten Apps</caption>
         <thead>
-          <tr><td></td><th scope="col">${br.name}<small>${br.category}</small></th><th scope="col">${vm.name}<small>${vm.category}</small></th></tr>
+          <tr><td></td><th scope="col">${br.name}<small>${br.category}</small></th><th scope="col">${vm.name}<small>${vm.category}</small></th><th scope="col">${fw.name}<small>${fw.category}</small></th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Wofür</th><td>Aufmaß, Berechnungen, Material, Kalkulation und Projektdokumentation</td><td>Zählerstände und Verbrauchsentwicklung für Strom, Gas, Wasser und Wärme</td></tr>
-          <tr><th scope="row">Plattform</th><td>Android · Google Play</td><td>Android · Google Play</td></tr>
-          <tr><th scope="row">Datenspeicherung</th><td>${ok('lokal auf dem Gerät')}</td><td>${ok('lokal auf dem Gerät')}</td></tr>
-          <tr><th scope="row">Benutzerkonto</th><td>${ok('nicht erforderlich')}</td><td>${ok('nicht erforderlich')}</td></tr>
-          <tr><th scope="row">Kostenlos</th><td>ein aktives Projekt mit beliebig vielen Aufmaßen, alle 15 Rechner, Materialplanung, Kalkulation, Backup</td><td>bis zu 2 Zähler, Zählerstände, Erinnerungen, Backup</td></tr>
-          <tr><th scope="row">Pro</th><td>einmalig ${br.pricing.proPrice} · mehrere Projekte, PDF, CSV, Varianten, Budget</td><td>einmalig ${vm.pricing.proPrice} · unbegrenzt Zähler, Auswertungen, Tarife &amp; Kosten</td></tr>
-          <tr><th scope="row">Abo</th><td>${ok('kein Abo')}</td><td>${ok('kein Abo')}</td></tr>
-          <tr><th scope="row">Mehr</th><td><a class="tlink" href="${br.path}">Zur Produktseite${icon('arrow')}</a></td><td><a class="tlink" href="${vm.path}">Zur Produktseite${icon('arrow')}</a></td></tr>
+          <tr><th scope="row">Wofür</th><td>Aufmaß, Berechnungen, Material, Kalkulation und Projektdokumentation</td><td>Zählerstände und Verbrauchsentwicklung für Strom, Gas, Wasser und Wärme</td><td>Belegungsplan, Buchungen, Gäste und Zahlungen für Ferienwohnungen</td></tr>
+          <tr><th scope="row">Plattform</th><td>Android · Google Play</td><td>Android · Google Play</td><td>Android · Google Play</td></tr>
+          <tr><th scope="row">Datenspeicherung</th><td>${ok('lokal auf dem Gerät')}</td><td>${ok('lokal auf dem Gerät')}</td><td>${ok('lokal auf dem Gerät')}</td></tr>
+          <tr><th scope="row">Benutzerkonto</th><td>${ok('nicht erforderlich')}</td><td>${ok('nicht erforderlich')}</td><td>${ok('nicht erforderlich')}</td></tr>
+          <tr><th scope="row">Kostenlos</th><td>ein aktives Projekt mit beliebig vielen Aufmaßen, alle 15 Rechner, Materialplanung, Kalkulation, Backup</td><td>bis zu 2 Zähler, Zählerstände, Erinnerungen, Backup</td><td>eine Unterkunft mit Belegungsplan, Wechseltagen, Buchungen, Zahlungen, Sicherung</td></tr>
+          <tr><th scope="row">Pro</th><td>einmalig ${br.pricing.proPrice} · mehrere Projekte, PDF, CSV, Varianten, Budget</td><td>einmalig ${vm.pricing.proPrice} · unbegrenzt Zähler, Auswertungen, Tarife &amp; Kosten</td><td>einmalig ${fw.pricing.proPrice} · mehrere Unterkünfte, Portal-Kalender, Einnahmen, Exporte</td></tr>
+          <tr><th scope="row">Abo</th><td>${ok('kein Abo')}</td><td>${ok('kein Abo')}</td><td>${ok('kein Abo')}</td></tr>
+          <tr><th scope="row">Mehr</th><td><a class="tlink" href="${br.path}">Zur Produktseite${icon('arrow')}</a></td><td><a class="tlink" href="${vm.path}">Zur Produktseite${icon('arrow')}</a></td><td><a class="tlink" href="${fw.path}">Zur Produktseite${icon('arrow')}</a></td></tr>
         </tbody>
       </table>
     </div>
-    <p class="table-note">Preise laut Google Play, Stand ${PRICES_AS_OF}. Die Abrechnung erfolgt über Google Play.${[br, vm]
+    <p class="table-note">Preise laut Google Play in Deutschland, Stand ${PRICES_AS_OF} (${fw.name}: ${fw.pricing.asOf}). Die Abrechnung erfolgt über Google Play.${[br, vm, fw]
       .filter((a) => !a.available)
       .map((a) => ` ${unavailableText(a)}`)
       .join('')}</p>
