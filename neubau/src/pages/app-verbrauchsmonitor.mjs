@@ -3,7 +3,7 @@ import { guidesFor } from '../lib/ratgeber.mjs';
 import { icon, btn, link, sectionHead, appIcon, status, facts, faq, checklist, featureGrid, steps, breadcrumbs, playButton, ctaBand, numInput, shot, gallery, plans, proTag, mark, faqLd, guideList } from '../lib/ui.mjs';
 
 const app = APPS.verbrauchsmonitor;
-const crumbs = [['Start', '/'], ['Apps', '/apps/'], [app.name, app.path]];
+const crumbs = [['Start', '/'], ['Produkte', '/apps/'], [app.name, app.path]];
 
 const features = [
   ['gauge', 'Zähler verwalten', 'Strom, Gas, Wasser und Wärme getrennt anlegen. Bis zu zwei Zähler sind kostenlos, mit Pro unbegrenzt viele.'],

@@ -123,7 +123,7 @@ ${checklistBoard()}
   ],
   appBox: {
     title: 'Stampwright: Schwärzen und Stempeln in einem Programm',
-    tocTitle: 'Software in Vorbereitung',
+    tocTitle: 'Software in Qualitätssicherung',
     kicker: 'Windows-Programm von MP Digital Labs',
     text: 'Wir entwickeln ein Programm für genau diese Abläufe: Textstellen und Flächen schwärzen, Scans mit Texterkennung durchsuchen, Anlagen stempeln und Seiten fortlaufend nummerieren. Die Dokumente werden auf dem eigenen Rechner verarbeitet, nicht in einer Cloud.',
     note: 'Stampwright ist in der Qualitätssicherung und noch nicht erhältlich. Auch mit Stampwright bleibt die Sichtprüfung Ihre Aufgabe.',

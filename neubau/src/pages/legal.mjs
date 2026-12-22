@@ -3,7 +3,8 @@
 // Kontaktformulare angepasst; App-Datenschutzerklärungen je App-Version aktualisiert) und
 // werden nur in das neue Layout eingebettet. URLs bleiben exakt erhalten.
 
-import { breadcrumbs } from '../lib/ui.mjs';
+import { APPS } from '../lib/site.mjs';
+import { icon, breadcrumbs, appIcon } from '../lib/ui.mjs';
 
 const DOCS = [
   { key: 'impressum', path: '/impressum/', title: 'Impressum', h1: 'Impressum', nav: 'Impressum', noindex: false,
@@ -25,8 +26,77 @@ const DOCS = [
     description: 'Datenschutzerklärung für die interne Test-App MPDL Idle Testapp von MP Digital Labs.' },
 ];
 
-export default DOCS.map((doc) => {
-  const crumbs = [['Start', '/'], [doc.nav, doc.path]];
+const HUB = '/rechtliches/';
+const standOf = (raw) => (raw.match(/Stand: ([^-]+?) -->/) || [])[1]?.trim() ?? '';
+
+// Übersicht „Rechtliches“: verweist nur auf veröffentlichte Texte. Den Stand liest sie aus den Dokumenten selbst.
+// Nutzungs- und Lizenzbedingungen: Für kein Produkt liegt eine freigegebene Fassung vor (22.12.2026).
+// Stampwright: Datenschutzhinweis und Lizenzbedingungen (DE/EN) erst nach rechtlicher Freigabe der GF unter
+// src/legal/ ablegen, in DOCS eintragen und hier die Zeile ohne Link durch die Verweise ersetzen.
+const PRODUCTS = [
+  { title: 'Android-Apps', apps: [APPS.baurechner, APPS.verbrauchsmonitor, APPS.fewocockpit, APPS.kabinenkasse] },
+  { title: 'Spiele', apps: [APPS.fuelandfortune] },
+  { title: 'Windows-Software', apps: [APPS.stampwright] },
+];
+const row = ({ href, lead, title, text, stand }) => {
+  const inner = `${lead}<span class="lawrow__text"><strong>${title}</strong><span>${text}</span></span>${stand ? `<span class="lawrow__stand">Stand ${stand}</span>` : ''}`;
+  return `<li>${href ? `<a class="lawrow" href="${href}">${inner}${icon('arrow')}</a>` : `<div class="lawrow">${inner}</div>`}</li>`;
+};
+const hubCrumbs = [['Start', '/'], ['Rechtliches', HUB]];
+const hub = {
+  path: HUB,
+  title: 'Rechtliches: Impressum und Datenschutz',
+  description: 'Impressum, Datenschutzerklärung der Website und die Datenschutzerklärungen aller Produkte von MP Digital Labs auf einen Blick.',
+  priority: 0.3,
+  breadcrumbs: hubCrumbs,
+  body: async (ctx) => {
+    const stand = async (path) => standOf(await ctx.legal(DOCS.find((d) => d.path === path).key));
+    const groups = await Promise.all(
+      PRODUCTS.map(async ({ title, apps }) => `<div class="lawgroup">
+        <h3 class="shelf__title">${title}</h3>
+        <ul>${(
+          await Promise.all(
+            apps.map(async (app) =>
+              row(
+                app.privacy
+                  ? { href: app.privacy, lead: appIcon(app, 44), title: app.name.replace('&', '&amp;'), text: 'Datenschutzerklärung', stand: await stand(app.privacy) }
+                  : { lead: appIcon(app, 44), title: app.name, text: 'In Qualitätssicherung. Datenschutzhinweis und Lizenzbedingungen veröffentlichen wir mit der Produktfreigabe.' }
+              )
+            )
+          )
+        ).join('')}</ul>
+      </div>`)
+    );
+    const mark = (name) => `<span class="lawrow__ico">${icon(name)}</span>`;
+    return `
+<section class="phero phero--compact" aria-labelledby="page-title">
+  <div class="wrap phero__inner">
+    ${breadcrumbs(hubCrumbs)}
+    <h1 id="page-title" class="phero__title">Rechtliches</h1>
+    <p class="lead phero__lead">Alle rechtlichen Angaben zur Website und zu unseren Produkten an einem Ort.</p>
+  </div>
+</section>
+<section class="section section--alt" style="padding-top:clamp(2.5rem,4vw,4rem)">
+  <div class="wrap law">
+    <section aria-labelledby="unternehmen">
+      <h2 id="unternehmen">Unternehmen und Website</h2>
+      <ul>
+        ${row({ href: '/impressum/', lead: mark('pin'), title: 'Impressum', text: 'Anbieter, Kontakt und Steuerangaben', stand: await stand('/impressum/') })}
+        ${row({ href: '/datenschutz.html', lead: mark('shield'), title: 'Datenschutz der Website', text: 'Hosting, Kontakt per E‑Mail und Ihre Rechte', stand: await stand('/datenschutz.html') })}
+      </ul>
+    </section>
+    <section aria-labelledby="produkte">
+      <h2 id="produkte">Datenschutz der Produkte</h2>
+      ${groups.join('')}
+    </section>
+  </div>
+</section>
+`;
+  },
+};
+
+const pages = DOCS.map((doc) => {
+  const crumbs = [['Start', '/'], ['Rechtliches', HUB], [doc.nav, doc.path]];
   return {
     path: doc.path,
     title: doc.title,
@@ -36,7 +106,7 @@ export default DOCS.map((doc) => {
     breadcrumbs: crumbs,
     body: async (ctx) => {
       const raw = await ctx.legal(doc.key);
-      const stand = (raw.match(/Stand: ([^-]+?) -->/) || [])[1]?.trim() ?? '';
+      const stand = standOf(raw);
       const html = raw.replace(/^<!--.*?-->\s*/s, '');
       return `
 <section class="phero phero--compact" aria-labelledby="page-title">
@@ -51,6 +121,7 @@ export default DOCS.map((doc) => {
     <aside class="legal__aside">
       ${stand ? `<p class="legal__stand">Stand: ${stand}</p>` : ''}
       <nav aria-label="Rechtliche Dokumente">
+        <a href="${HUB}">Übersicht</a>
         ${DOCS.filter((d) => !d.hidden || d.key === doc.key).map((d) => `<a href="${d.path}"${d.key === doc.key ? ' aria-current="page"' : ''}>${d.nav}</a>`).join('')}
       </nav>
     </aside>
@@ -63,3 +134,5 @@ export default DOCS.map((doc) => {
     },
   };
 });
+
+export default [hub, ...pages];

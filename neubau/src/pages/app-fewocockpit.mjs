@@ -2,7 +2,7 @@ import { SITE, APPS } from '../lib/site.mjs';
 import { icon, btn, link, sectionHead, appIcon, appStatus, facts, faq, faqLd, featureGrid, breadcrumbs, playButton, ctaBand, shot, gallery, plans, proTag, mark } from '../lib/ui.mjs';
 
 const app = APPS.fewocockpit;
-const crumbs = [['Start', '/'], ['Apps', '/apps/'], [app.name, app.path]];
+const crumbs = [['Start', '/'], ['Produkte', '/apps/'], [app.name, app.path]];
 
 // Belegt durch den veröffentlichten Google-Play-Eintrag 1.0.0 (de-DE), die Store-Screenshots
 // und die Datenschutzerklärung FeWoCockpit (Stand 16. Dezember 2026)

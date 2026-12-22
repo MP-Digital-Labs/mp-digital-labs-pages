@@ -1,27 +1,42 @@
 import { SITE, APPS, PRICES_AS_OF, unavailableText, playUrl } from '../lib/site.mjs';
-import { icon, esc, btn, link, sectionHead, appIcon, ctaBand, eyebrow, logo, shot } from '../lib/ui.mjs';
+import { icon, esc, btn, link, sectionHead, appIcon, ctaBand, eyebrow, logo } from '../lib/ui.mjs';
 
-const br = APPS.baurechner;
-const vm = APPS.verbrauchsmonitor;
-const ff = APPS.fuelandfortune;
-const fw = APPS.fewocockpit;
-const kk = APPS.kabinenkasse;
-const neu = [fw, kk].filter((a) => a.available);
+const { baurechner: br, verbrauchsmonitor: vm, fuelandfortune: ff, fewocockpit: fw, kabinenkasse: kk, stampwright: sw } = APPS;
 
-// Hero: Original-Screenshots beider Apps aus Google Play vor dem Ring-Motiv des Logos
-function heroVisual() {
-  return `<figure class="hshots">
-  <div class="hshots__stage">
-    <div class="rings" aria-hidden="true"></div>
-    <a class="hshots__phone hshots__phone--a" href="${br.path}" aria-label="${br.name} ansehen">${shot(br, 0, { sizes: '(max-width: 980px) 44vw, 270px', lazy: false })}</a>
-    <a class="hshots__phone hshots__phone--b" href="${vm.path}" aria-label="${vm.name} ansehen">${shot(vm, 0, { sizes: '(max-width: 980px) 44vw, 270px', lazy: false })}</a>
-    <span class="hshots__chip hshots__chip--3" aria-hidden="true"><i style="background:#3ee08f"></i>Offline nutzbar</span>
-    <span class="hshots__chip hshots__chip--1" aria-hidden="true"><i style="background:#5cb5ff"></i>Kein Konto nötig</span>
-    <span class="hshots__chip hshots__chip--2" aria-hidden="true"><i style="background:#f6a04d"></i>Pro ohne Abo</span>
-  </div>
-  <figcaption>${icon('play', 'ico--fill')}Original-Screenshots aus Google Play</figcaption>
-</figure>`;
-}
+// Alle Produkte nach Art. Die Ausschnitte stammen aus den Original-Screenshots:
+// [Bild ohne Größenangabe, kleine Breite, große Breite, Seitenverhältnis, Breite im Feld in %, Versatz x/y in % des Bildes]
+const groups = [
+  {
+    title: 'Android-Apps',
+    span: 4,
+    items: [
+      { app: br, name: 'BauRechner', text: 'Aufmaß, Material und Kosten auf der Baustelle', peek: ['br-shot-1', 480, 941, '480 / 853', 150, 16.6, 28] },
+      { app: vm, name: 'Verbrauchs&shy;Monitor', text: 'Zählerstände und Verbrauch im Blick', peek: ['vm-shot-1', 480, 941, '480 / 853', 143, 14.6, 44.5] },
+      { app: fw, name: 'FeWoCockpit', text: 'Belegungsplan für private Vermieter', peek: ['fw-shot-3', 480, 941, '480 / 1040', 128, 0, 6] },
+      { app: kk, name: 'Kabinenkasse', text: 'Mannschaftskasse für den Kassenwart', peek: ['kk-shot-1', 480, 941, '480 / 853', 106, 0, 6] },
+    ],
+  },
+  { title: 'Spiele', span: 1, items: [{ app: ff, name: 'Fuel &amp; Fortune', text: 'Aufbauspiel rund um die eigene Tankstelle', peek: ['ff-shot-2', 480, 941, '480 / 853', 143, 15, 50] }] },
+  { title: 'Windows-Software', span: 1, items: [{ app: sw, name: 'Stampwright', text: 'PDF schwärzen und stempeln', peek: ['sw-dokumente', 480, 846, '846 / 488', 210, 0, 0] }] },
+];
+
+const peek = ([name, small, large, ratio, width, x, y]) =>
+  `<span class="pcard__peek" aria-hidden="true"><img src="/assets/img/apps/${name}-${small}.webp" srcset="/assets/img/apps/${name}-${small}.webp ${small}w, /assets/img/apps/${name}-${large}.webp ${large}w" sizes="300px" alt="" decoding="async" style="aspect-ratio:${ratio};width:${width}%;transform:translate(-${x}%,-${y}%)"></span>`;
+
+// Produktregal im Hauptbereich: jedes Produkt mit Original-Symbol, Aufgabe und Ausschnitt
+const shelf = () => `<div class="shelf">
+      ${groups
+        .map((g, i) => `<section class="shelf__group shelf__group--${g.span}" aria-labelledby="regal-${i}">
+        <h2 class="shelf__title" id="regal-${i}">${g.title}</h2>
+        <ul>${g.items
+          .map(({ app, name, text, peek: img }) => `<li><a class="pcard tint--${app.key}" href="${app.path}">
+          <span class="pcard__body">${appIcon(app, 48, { lazy: false })}<strong>${name}</strong><span>${text}</span></span>
+          ${peek(img)}${app.status === 'qa' ? '<span class="pcard__state">In Qualitätssicherung</span>' : ''}
+        </a></li>`)
+          .join('')}</ul>
+      </section>`)
+        .join('')}
+    </div>`;
 
 // Aktuelle Themen: kompakt am Hauptbereich, höchstens zwei Einträge. Die Grafiken sind reine Zierde.
 const topics = [
@@ -36,7 +51,7 @@ const topics = [
     path: '/ratgeber/pdf-schwaerzen/',
     title: 'PDF richtig schwärzen',
     text: 'Warum ein schwarzer Balken nicht genügt und wie Sie vertrauliche Daten dauerhaft entfernen.',
-    pdf: ['/assets/downloads/checkliste-pdf-schwaerzen.pdf', 'Checkliste (PDF)'],
+    pdf: ['/assets/downloads/checkliste-pdf-schwaerzen.pdf', 'Kostenlose Checkliste (PDF)'],
     art: '<span class="topic__art topic__art--sheet"><i></i><i class="k"></i><i></i><i class="m"></i><i class="k"></i><i></i></span>',
   },
 ];
@@ -51,41 +66,31 @@ const topicBand = () => `<section class="topics" aria-labelledby="aktuell">
           .join('')}
       </section>`;
 
-// Hinweis über der Überschrift: nennt nur Apps, die tatsächlich bei Google Play erhältlich sind
-function kicker() {
-  // Neueste App zuerst ankündigen, solange sie erhältlich ist
-  if (fw.available) {
-    return `<a class="hero__kicker" href="${fw.path}"><b>Neu</b>${fw.name} für Ferienwohnungen${icon('arrow')}</a>`;
-  }
-  const available = [br, vm].filter((a) => a.available);
-  if (available.length === 2) {
-    return `<a class="hero__kicker" href="/apps/"><b>Google Play</b>Zwei Apps jetzt verfügbar${icon('arrow')}</a>`;
-  }
-  if (available.length === 1) {
-    return `<a class="hero__kicker" href="${available[0].path}"><b>Google Play</b>${available[0].name} jetzt verfügbar${icon('arrow')}</a>`;
-  }
-  return '';
+// Preise und Bezug: eine Zeile je Produkt, Preise und Leistungsumfang aus site.mjs
+const offers = [
+  { app: br, kind: 'Android-App', text: 'Kostenlos: ein aktives Projekt und alle 15 Rechner.' },
+  { app: vm, kind: 'Android-App', text: 'Kostenlos: bis zu 2 Zähler für Strom, Gas, Wasser und Wärme.' },
+  { app: fw, kind: 'Android-App', text: 'Kostenlos: eine Unterkunft mit vollständigem Belegungskalender.' },
+  { app: kk, kind: 'Android-App', text: 'Kostenlos: eine Mannschaft mit beliebig vielen Spielern.' },
+  { app: ff, kind: 'Android-Spiel', text: 'Ohne Werbung vollständig spielbar, Belohnungsvideos nur auf Wunsch.' },
+  { app: sw, kind: 'Windows-Software', text: 'In Qualitätssicherung, noch nicht erhältlich.' },
+];
+function offer({ app, kind, text }) {
+  const price = app.available
+    ? app.pricing ? `<strong>${app.pricing.proPrice}</strong><span>Pro, einmaliger Kauf</span>` : '<strong>Kostenlos</strong><span>optionale In-App-Käufe</span>'
+    : app.status === 'qa' ? '' : '<span>vorübergehend nicht erhältlich</span>';
+  const get = app.available
+    ? link(playUrl(app, 'website'), 'Google Play')
+    : app.contact ? link(app.contact, 'Interesse mitteilen') : '';
+  return `<li class="offer">
+        ${appIcon(app, 48)}
+        <div class="offer__name"><h3><a href="${app.path}">${esc(app.short)}</a></h3><p>${kind}</p></div>
+        <p class="offer__text">${text}</p>
+        <p class="offer__price">${price}</p>
+        <p class="offer__get">${get}</p>
+      </li>`;
 }
-
-// Kompakte Produktkachel: Screenshots, Kurzinfo, Fakten im Kontext, Aktionen
-function tile(app, { shots, meta }) {
-  return `<article class="tile tile--${app.key} reveal">
-    <div class="tile__media" aria-hidden="true">
-      <div class="tile__phones">${shots.map((i) => shot(app, i, { sizes: '(max-width: 860px) 36vw, 230px' })).join('')}</div>
-    </div>
-    <div class="tile__body">
-      <div class="tile__head">${appIcon(app, 52)}<div><p class="tile__cat">${app.category}</p><h3 class="tile__title"><a href="${app.path}">${app.name}</a></h3></div></div>
-      <p class="tile__text">${app.summary}</p>
-      <ul class="tile__meta">${meta.map(([ic, t]) => `<li>${icon(ic)}${t}</li>`).join('')}</ul>
-      <div class="tile__foot">
-        ${app.available
-          ? `<p class="tile__price">${app.pricing ? `Kostenlos · <strong>Pro einmalig ${app.pricing.proPrice}</strong>` : app.priceNote}</p>`
-          : '<p class="tile__price"><strong>In Überarbeitung</strong> · vorübergehend nicht erhältlich</p>'}
-        <div class="tile__links">${link(app.path, 'Zur App')}${app.available ? link(playUrl(app, 'website'), 'Google Play', 'tlink tlink--muted') : ''}</div>
-      </div>
-    </div>
-  </article>`;
-}
+const neu = [fw, kk].filter((a) => a.available);
 
 const principles = [
   ['offline', 'Offline nutzbar', 'Die Kernfunktionen arbeiten ohne dauerhafte Internetverbindung – auf der Baustelle genauso wie im Keller am Zähler.'],
@@ -111,6 +116,7 @@ export default {
   title: 'MP Digital Labs – Softwarestudio aus Bielefeld',
   description: SITE.description,
   priority: 1.0,
+  bodyClass: 'home',
   jsonld: [
     {
       '@type': 'WebSite',
@@ -125,55 +131,28 @@ export default {
 <section class="hero" aria-labelledby="hero-title">
   <div class="aura" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="hero__grid">
+    <div class="hero__head">
+      <h1 id="hero-title" class="display hero__title">Software mit klarem Zweck. <em class="shine">Gebaut für den Alltag.</em></h1>
       <div class="hero__copy">
-        ${kicker()}
-        <h1 id="hero-title" class="display hero__title">Software mit klarem Zweck. <em class="shine">Gebaut für den Alltag.</em></h1>
-        <p class="lead hero__lead">MP Digital Labs ist ein unabhängiges Softwarestudio aus Bielefeld. Wir entwickeln und vertreiben eigene Softwareprodukte, die konkrete Aufgaben zuverlässig lösen. Unser Fokus liegt auf durchdachter Technologie, verständlicher Bedienung und echtem Mehrwert im Alltag.</p>
-        <div class="actions">
-          ${btn('/apps/', 'Unsere Apps entdecken', { variant: 'primary', size: 'lg' })}
-          ${btn('/studio/', 'Über das Studio', { variant: 'secondary', size: 'lg' })}
-        </div>
+        <p class="lead">Wir sind ein unabhängiges Softwarestudio aus Bielefeld und entwickeln eigene Produkte, die konkrete Aufgaben zuverlässig lösen.</p>
+        <div class="actions">${btn('/apps/', 'Alle Produkte ansehen')}${link('/studio/', 'Über das Studio')}</div>
       </div>
-      ${topicBand()}
-      ${heroVisual()}
     </div>
+    ${shelf()}
+    ${topicBand()}
   </div>
 </section>
 
-<section class="section duo-section" aria-labelledby="produkte">
+<section class="section" aria-labelledby="produkte">
   <div class="wrap">
-    <div class="duo-head">
-      <div>
-        ${eyebrow('', 'Produkte')}
-        <h2 id="produkte" class="shead__title">${['Zwei', 'Drei', 'Vier'][neu.length]} Apps. Jede mit einer klaren Aufgabe.</h2>
-      </div>
-      ${link('/apps/', 'Alle Apps im Vergleich')}
+    <div class="offers-head">
+      <h2 id="produkte" class="shead__title">Preise und Verfügbarkeit</h2>
+      ${link('/apps/', 'Funktionsumfang vergleichen')}
     </div>
-    <div class="duo">
-      ${tile(br, { shots: [1, 3], meta: [['calc', '15 Rechner'], ['offline', 'Offline nutzbar'], ['user', 'Ohne Konto']] })}
-      ${tile(vm, { shots: [1, 2], meta: [['gauge', 'Strom · Gas · Wasser · Wärme'], ['offline', 'Offline nutzbar'], ['user', 'Ohne Konto']] })}
-      ${fw.available ? tile(fw, { shots: [2, 0], meta: [['calendar', 'Belegungsplan'], ['offline', 'Offline nutzbar'], ['user', 'Ohne Konto']] }) : ''}
-      ${kk.available ? tile(kk, { shots: [0, 1], meta: [['doc', 'Strafenkatalog'], ['offline', 'Offline nutzbar'], ['user', 'Ohne Konto']] }) : ''}
-    </div>
-    <p class="duo-note">${
-      br.available && vm.available
-        ? 'Kostenlos bei Google Play.'
-        : [br, vm].map((a) => (a.available ? `${a.name} ist kostenlos bei Google Play erhältlich.` : unavailableText(a))).join(' ')
-    } Preise für Pro laut Google Play, Stand ${PRICES_AS_OF}${neu.length ? ` (${neu.map((a) => a.name).join(' und ')}: ${neu[0].pricing.asOf})` : ''} – einmaliger Kauf, kein Abo.</p>
-    ${
-      ff.available
-        ? `<div class="duo-game">
-      <div class="duo-game__intro reveal">
-        ${eyebrow('', 'Spiele')}
-        <h3 class="duo-game__title">Ein Aufbauspiel zum Abschalten.</h3>
-        <p>Fuel &amp; Fortune: Idle Tycoon ist kostenlos bei Google Play erhältlich – ohne Zwangswerbung, mit freiwilligen Belohnungsvideos und optionalen In-App-Käufen ohne Abo.</p>
-        ${link(ff.path, 'Mehr zum Spiel')}
-      </div>
-      ${tile(ff, { shots: [1, 3], meta: [['shield', 'Keine Zwangswerbung'], ['pin', 'Drei Standorte'], ['user', 'Ohne Konto']] })}
-    </div>`
-        : ''
-    }
+    <ul class="offers">
+      ${offers.map(offer).join('')}
+    </ul>
+    <p class="offers-note">${[br, vm].filter((a) => !a.available).map(unavailableText).join(' ')} Pro ist ein einmaliger Kauf, kein Abo. Preise laut Google Play, Stand ${PRICES_AS_OF}${neu.length ? ` (${neu.map((a) => a.name).join(' und ')}: ${neu[0].pricing.asOf})` : ''}.</p>
   </div>
 </section>
 
@@ -232,7 +211,6 @@ export default {
       <h2 id="studio" class="h2" style="margin-bottom:22px">Ein unabhängiges Softwarestudio aus Bielefeld.</h2>
       <div class="body-copy">
         <p>MP Digital Labs ist das Softwareunternehmen von <strong>${SITE.owner}</strong>. Wir konzipieren, entwickeln und vertreiben eigene Softwareprodukte mit klar definiertem Anwendungsnutzen.</p>
-        <p>Neue Funktionen entstehen nicht als Selbstzweck. Sie werden priorisiert, getestet und an realistischen Nutzungsszenarien ausgerichtet – für Produkte, die verständlich, zuverlässig und langfristig nutzbar sind.</p>
       </div>
       <div class="actions" style="margin-top:30px">${btn('/studio/', 'Mehr über das Studio', { variant: 'secondary' })}</div>
     </div>
@@ -241,7 +219,7 @@ export default {
 
 ${ctaBand({
   id: 'kontakt',
-  title: 'Fragen, Feedback oder Ideen zu unseren Apps?',
+  title: 'Fragen, Feedback oder Ideen zu unseren Produkten?',
   text: 'Wir freuen uns über Rückmeldungen aus der Praxis. Für Hilfe zu einer App finden Sie im Support-Bereich direkte Antworten.',
   actions: `${btn('/kontakt/', 'Kontakt aufnehmen', { variant: 'primary', size: 'lg' })}${btn('/support/', 'Zum Support', { variant: 'secondary', size: 'lg' })}`,
 })}

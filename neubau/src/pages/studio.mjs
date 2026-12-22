@@ -1,4 +1,4 @@
-import { SITE, APPS } from '../lib/site.mjs';
+import { SITE, APPS, unavailableText } from '../lib/site.mjs';
 import { icon, btn, sectionHead, breadcrumbs, ctaBand, logo, eyebrow, appIcon } from '../lib/ui.mjs';
 
 const crumbs = [['Start', '/'], ['Studio', '/studio/']];
@@ -10,18 +10,21 @@ const values = [
   ['Langfristig wartbar', 'Schlanke Produkte sind stabiler und lassen sich zuverlässig weiterentwickeln. Qualität entsteht durch Verzicht auf Unnötiges.'],
 ];
 
-// Aussage zum aktuellen Portfolio – berücksichtigt vorübergehend nicht erhältliche Apps
+// Portfolio in der Reihenfolge der Startseite; vorübergehend nicht erhältliche Apps werden genannt
+const portfolio = [
+  [APPS.baurechner, 'br'],
+  [APPS.verbrauchsmonitor, 'vm'],
+  [APPS.fewocockpit, 'fw'],
+  [APPS.kabinenkasse, 'kk'],
+  [APPS.fuelandfortune, 'ff'],
+  [APPS.stampwright, 'sw'],
+];
 function portfolioLead() {
-  const apps = [APPS.baurechner, APPS.verbrauchsmonitor];
-  const paused = apps.filter((a) => !a.available);
-  const live = apps.filter((a) => a.available);
-  const tail = 'Was sich im Alltag bewährt, prägt jede weitere Produktentscheidung.';
-  if (!paused.length) {
-    return 'Unser aktuelles Portfolio umfasst zwei Android-Apps, erhältlich bei Google Play. Was sich dort im Alltag bewährt, prägt jede weitere Produktentscheidung.';
-  }
-  const liveText = live.length ? `${live.map((a) => a.name).join(' und ')} ist bei Google Play erhältlich, ` : '';
-  const pausedText = paused.map((a) => a.name).join(' und ');
-  return `Unser aktuelles Portfolio umfasst zwei Android-Apps: ${liveText}${pausedText} wird derzeit überarbeitet und ist vorübergehend nicht erhältlich. ${tail}`;
+  const paused = portfolio.map(([a]) => a).filter((a) => a !== APPS.stampwright && !a.available);
+  const play = paused.length
+    ? paused.map((a) => unavailableText(a)).join(' ')
+    : 'Vier Android-Apps und ein Aufbauspiel sind bei Google Play erhältlich.';
+  return `${play} Stampwright für Windows ist in der Qualitätssicherung und noch nicht erhältlich.`;
 }
 
 const keyfacts = [
@@ -59,15 +62,15 @@ export default {
     ${sectionHead({
       label: 'Aktuelles Portfolio',
       id: 'produkte',
-      title: 'Werkzeuge für Handwerk und Haushalt.',
+      title: 'Apps, ein Spiel und Windows-Software.',
       lead: portfolioLead(),
     })}
     <div class="appline">
-      ${[APPS.baurechner, APPS.verbrauchsmonitor]
+      ${portfolio
         .map(
-          (a, i) => `<article class="appline__item reveal" style="--d:${i}">
+          ([a, tone], i) => `<article class="appline__item reveal" style="--d:${i}">
         ${appIcon(a, 60)}
-        <div><p class="tile__cat" style="color:var(--${a.key === 'baurechner' ? 'br' : 'vm'})">${a.category}</p><h3><a href="${a.path}">${a.name}</a></h3><p>${a.tagline}</p></div>
+        <div><p class="appline__cat" style="color:var(--${tone})">${a.category.replace('&', '&amp;')}</p><h3><a href="${a.path}">${a.name.replace('&', '&amp;')}</a></h3><p>${a.tagline}</p></div>
         ${icon('arrow')}
       </article>`
         )

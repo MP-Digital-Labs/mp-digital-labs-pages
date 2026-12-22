@@ -2,7 +2,7 @@ import { SITE, APPS } from '../lib/site.mjs';
 import { icon, btn, link, sectionHead, appIcon, appStatus, facts, faq, faqLd, checklist, featureGrid, steps, breadcrumbs, playButton, ctaBand, shot, gallery, mark } from '../lib/ui.mjs';
 
 const app = APPS.fuelandfortune;
-const crumbs = [['Start', '/'], ['Apps', '/apps/'], [app.name, app.path]];
+const crumbs = [['Start', '/'], ['Produkte', '/apps/'], [app.name, app.path]];
 // Store-Adresse ohne Kampagnenparameter (nur für strukturierte Daten)
 const storeUrl = `https://play.google.com/store/apps/details?id=${app.packageId}`;
 
