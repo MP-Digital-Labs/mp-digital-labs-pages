@@ -62,10 +62,10 @@ const PLAY = {
   'fw-shot-1': 'pcsb/AEecphYjfZ7kJfgXeRS_Le3KUbqMlKX5rZJ20jSxMzRTkYJyjy2LsLsrhzh5ZGldPJBQRMXCUEqUFC5AAEKcVQ-mZbHTCqWg3ZEi',
   'fw-shot-2': 'pcsb/AEecphZYvsestjDim4zqTnvb0RZPHMLVRUoo85V5-my1aUSZMiQ1EiPe4dRxcfYFgDvQzfw6SttLjm5psgSZ9n0DWm8V0Fzjpm1T',
   'fw-shot-3': 'pcsb/AEecphZzHkI_WHEt1_lE4jkVH3hlmHBfz9aI6DQnDLGVvL4dWkjLELZl0nSj8ra5ZZ_GTjeX-GolnYKtsSFuLhLr4A8AtwETk8w',
-  'fw-shot-4': 'pcsb/AEecphYVBMyNjJ6nM9K6bN8zj1YOutHsNGmio-FpDlvM6Pa_xe0G_2A72RkwTdFPcqAWwSjoZpeIbXLxz_3aWxdbz9U4JbarXg',
+  'fw-shot-4': null, // 1.0.1: freigegebenes Store-Original, lokal in .cache/play/
   'fw-shot-5': 'pcsb/AEecphaNgeryGUCHzSIY6MyjF0AlSk_rzyWsBdikdCnzHlo_kNRrJn6wwnK3aIpuUmsSgWYOscrukpVIcfjUf9XDMMqza8FFJJo',
   'fw-shot-6': 'pcsb/AEecphYznCNdF2utBnt2A3yLPloaYGWsbxP3rTpmPGuuii8sYvF92wP0lYjB2oRx_7ezSSALr78FrC1cREfYtnMBcgXdwu-hbBcU',
-  'fw-shot-7': 'pcsb/AEecpha0NTxmtvRpNPvoRNT2aDgzDfKXZtKWmCvv7ZWTeD8dhKNgQuKfb4c7804Ksf7VMiZSoi1c4tZHhwMbcqAhlDYQFs5_pIE',
+  'fw-shot-7': null, // 1.0.1: freigegebenes Store-Original, lokal in .cache/play/
   // Kabinenkasse: Mannschaftskasse 1.0.0 (Stand 22. Dezember 2026): Store-Grafiken des öffentlichen
   // Google-Play-Eintrags (de-DE), Reihenfolge der Screenshots wie im Eintrag
   'kk-icon': 'pcsb/AEecphZLhtA4SD52sQmtANSMEUa812ZX4JljvNESAupSH_Wcf4H5wV2HAO-POLzlyZtsESqmKEPcsjQnDefExSj2c0Mjoej5UCU',

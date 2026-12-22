@@ -4,24 +4,24 @@ import { icon, btn, link, sectionHead, appIcon, appStatus, facts, faq, faqLd, fe
 const app = APPS.fewocockpit;
 const crumbs = [['Start', '/'], ['Produkte', '/apps/'], [app.name, app.path]];
 
-// Belegt durch den veröffentlichten Google-Play-Eintrag 1.0.0 (de-DE), die Store-Screenshots
-// und die Datenschutzerklärung FeWoCockpit (Stand 16. Dezember 2026)
+// Belegt durch den veröffentlichten Google-Play-Eintrag 1.0.1 (de-DE, 22. Dezember 2026), die Store-Screenshots
+// und die Datenschutzerklärung FeWoCockpit (Stand 22. Dezember 2026)
 const features = [
   ['calendar', 'Belegungsplan', 'Unterkünfte als Zeilen, Tage als Spalten: Ein Blick genügt, um zu sehen, ob die Woche ab dem 17. Juli noch frei ist. Freie Nächte zeigen Ihren Preis – praktisch am Telefon.'],
   ['flow', 'Wechseltage', 'Wer reist heute ab, wer kommt an, wann wird gereinigt? Abreise und Anreise treffen sich in einer Tageszelle, die Wochenleiste zeigt alle An- und Abreisen.'],
   ['user', 'Buchungen &amp; Gäste', 'Gast, Zeitraum, Erwachsene und Kinder eintragen, als Anfrage oder fest gebucht, mit Herkunft wie direkt, Telefon, Airbnb oder Booking.com. Die Buchungsbestätigung senden Sie per WhatsApp, E-Mail oder SMS.'],
   ['euro', 'Preise &amp; Zahlungen', 'Der Preis ergibt sich aus Übernachtung, Endreinigung, Kurtaxe und Nachlass. Anzahlung und Restzahlung erfassen Sie direkt; offene Beträge sehen Sie auf einen Blick, am Anreisetag mit Hinweis.'],
   ['layers', `Portal-Kalender${proTag()}`, 'Belegte und gesperrte Zeiten aus Airbnb, Booking.com, FeWo-direkt/Vrbo und anderen Portalen per iCal-Link übernehmen – nur lesend, beim Öffnen der App und auf Knopfdruck.'],
-  ['chart', `Einnahmen &amp; Reinigung${proTag()}`, 'Einnahmen je Monat und Unterkunft, Auslastung und Kurtaxe. Dazu die Reinigungsplanung: wer reinigt, mit Erledigt-Haken.'],
+  ['chart', `Einnahmen &amp; Reinigung${proTag()}`, 'Einnahmen je Monat und Unterkunft, Auslastung und eine Quartalsauswertung für Kurtaxe oder Übernachtungssteuer. Dazu die Reinigungsplanung: wer reinigt, mit Erledigt-Haken.'],
 ];
 
 const faqs = [
-  ['Was ist kostenlos, was enthält Pro?', `Kostenlos verwalten Sie eine Unterkunft mit vollständigem Belegungskalender, Wechseltagen, Buchungen, Gästen, Zahlungen, Buchungsbestätigung und Sicherung. Pro schaltet mehrere Unterkünfte, Portal-Kalender, Einnahmen, Reinigungsplanung, Exporte und Saisonpreise frei – einmalig ${app.pricing.proPrice}, kein Abo.`],
+  ['Was ist kostenlos, was enthält Pro?', `Kostenlos verwalten Sie eine Unterkunft mit vollständigem Belegungskalender, Wechseltagen, Buchungen, Gästen, Zahlungen, Buchungsbestätigung und Sicherung. Pro schaltet mehrere Unterkünfte, Portal-Kalender, Einnahmen, Quartalsauswertung, Reinigungsplanung, Exporte und Saisonpreise frei – einmalig ${app.pricing.proPrice}, kein Abo.`],
   ['Ist Pro ein Abo?', `Nein. Pro ist ein einmaliger Kauf über Google Play. In Deutschland kostet Pro ${app.pricing.proPrice}; in anderen Ländern zeigt Google Play vor dem Kauf den Preis in Ihrer Währung.`],
   ['Brauche ich ein Konto oder Internet?', 'Ein Benutzerkonto ist nicht nötig. Internet brauchen Sie nur für den Kauf von Pro und für den Abruf der Portal-Kalender; alles andere funktioniert offline.'],
   ['Ist FeWoCockpit ein Channel-Manager?', 'Nein. FeWoCockpit übernimmt belegte Zeiträume und Sperren aus den iCal-Kalendern der Portale, schreibt aber nichts zurück und synchronisiert nicht in Echtzeit. Portale aktualisieren ihre Kalender mit Verzögerung; Doppelbuchungen lassen sich damit verringern, aber nicht ausschließen. Gastnamen und Preise liefern die Portale im Kalender meist nicht.'],
   ['Wie komme ich mit meinen Daten auf ein neues Gerät?', 'Über die Sicherung in der App: Sie speichern die Sicherungsdatei an einem Ort Ihrer Wahl und stellen sie auf dem neuen Gerät wieder her. Die automatische Android-Sicherung ist für FeWoCockpit ausgeschaltet. Pro stellen Sie über „Kauf wiederherstellen“ mit Ihrem Google-Konto wieder her.'],
-  ['Kann ich mit FeWoCockpit die neue Übernachtungssteuer abrechnen?', 'Dafür ist die App noch nicht ausgelegt. Das Feld „Kurtaxe“ kennt je Unterkunft nur einen festen Satz ohne Startdatum. Tragen Sie dort eine neue Steuer ein, ändern sich auch die Beträge bereits gespeicherter Buchungen. Halten Sie die Steuer deshalb vorerst getrennt fest. Fristen, Rechenbeispiele und eine Druckvorlage finden Sie im <a class="inline-link" href="/ratgeber/uebernachtungssteuer-ferienwohnung/">Ratgeber zur Übernachtungssteuer</a>.'],
+  ['Kann ich mit FeWoCockpit die neue Übernachtungssteuer abrechnen?', 'Ab Version 1.0.1 berechnet FeWoCockpit feste Beträge pro Person und Nacht. Sie tragen den Satz Ihrer Gemeinde mit dem Datum ein, ab dem er gilt. Bei Aufenthalten über den Jahreswechsel rechnet jede Nacht mit dem Satz ihres Datums. Bereits gespeicherte Buchungen ändern sich erst, wenn Sie den neuen Satz dafür ausdrücklich übernehmen. Mit Pro erhalten Sie zusätzlich eine Quartalsauswertung, auch als CSV. Die Steueranmeldung bei der Gemeinde übernehmen Sie weiterhin selbst. Prozentuale Abgaben berechnet die App nicht. Fristen, Rechenbeispiele und eine Druckvorlage finden Sie im <a class="inline-link" href="/ratgeber/uebernachtungssteuer-ferienwohnung/">Ratgeber zur Übernachtungssteuer</a>.'],
   ['Ersetzt FeWoCockpit Buchhaltung, Rechnung oder Meldeschein?', 'Nein. FeWoCockpit ist Ihr Belegungsplan mit Buchungen und Zahlungen. Rechnungen, Buchhaltung und Meldescheine erledigen Sie weiterhin wie gewohnt.'],
   ['In welchen Sprachen gibt es die App?', 'Auf Deutsch, Englisch, Spanisch, Französisch, Italienisch, Polnisch, Portugiesisch, Türkisch und Arabisch – mit eigener Währung sowie passenden Zahlen- und Datumsformaten.'],
   ['Gibt es FeWoCockpit für das iPhone?', 'Nein. FeWoCockpit gibt es nur für Android, bei Google Play.'],
@@ -66,7 +66,7 @@ export default {
       ${icon('alert')}
       <div>
         <p class="notice__title">Neue Vorschriften 2027 für Ferienwohnungen</p>
-        <p>Bielefeld, Hürth und Lahr führen eine Übernachtungssteuer ein, einige Städte verlangen eine Registrierungsnummer im Inserat. Für die neue Steuer ist ${app.name} noch nicht ausgelegt.</p>
+        <p>Bielefeld, Hürth und Lahr führen eine Übernachtungssteuer ein, einige Städte verlangen eine Registrierungsnummer im Inserat. Ab Version 1.0.1 rechnet ${app.name} mit Sätzen, die ab einem bestimmten Datum gelten.</p>
       </div>
       ${btn('/ratgeber/uebernachtungssteuer-ferienwohnung/', 'Zum Ratgeber', { variant: 'secondary', size: 'sm' })}
     </aside>

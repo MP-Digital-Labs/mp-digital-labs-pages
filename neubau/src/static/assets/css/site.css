@@ -386,6 +386,8 @@ main:focus { outline: none; }
 .phero--compact { padding-bottom: clamp(2.25rem, 4vw, 3.25rem); }
 .phero__inner { position: relative; }
 .phero__title { max-width: 15em; margin-bottom: 22px; font-size: clamp(2.15rem, 3.7vw, 3.3rem); font-weight: 300; line-height: 1.08; letter-spacing: -0.028em; }
+/* Überlange Wörter (z. B. „Übernachtungssteuer“) passen sonst auf schmalen Smartphones nicht in die Zeile */
+@media (max-width: 400px) { .phero__title--lang { font-size: 8.3vw; } }
 .phero .actions { margin-top: 40px; }
 .phero--compact { padding-bottom: clamp(48px, 6vw, 80px); }
 .crumbs { margin-bottom: clamp(2rem, 4vw, 3.25rem); font-size: 0.85rem; }
