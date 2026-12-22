@@ -30,6 +30,7 @@ Wiederverwendbares System für Suchmaschinen-Einstiegsseiten. Jede App kann Ratg
 | `heroActions` | nein | Schaltflächen im Seitenkopf (HTML aus `btn`) |
 | `stage` | nein | Große Grafik in voller Breite zwischen Kopf und Text; enthält ein `<h2 id="vergleich">`. Die Themenzeile über der Überschrift entfällt dann |
 | `ogImage` | nein | Eigenes Vorschaubild `{src, w, h, alt}` statt der Vorstellungsgrafik der App (`scripts/render-assets.mjs`) |
+| `download` | nein | Druckvorlage für die Übersicht `/ratgeber/#vorlagen`: `file`, `image` (Vorschau `assets/img/vorlagen/<image>-720.webp`), `size`, `title`, `text`, `format` |
 | `related` | nein | slugs verwandter Ratgeber oder Rechner |
 | `campaign` | nein | eigener Kampagnen-Anlass statt `ratgeber`, z. B. `rechner_gas` bei einem Ratgeber mit Rechner |
 | `campaignPeriod` | nein | abweichender Zeitraum der Kampagnenkennung `JJJJMM` (Vorgabe: `CAMPAIGN_PERIOD` bzw. `utmPeriod` der App) |

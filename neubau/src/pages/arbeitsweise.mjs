@@ -1,7 +1,7 @@
 import { APPS } from '../lib/site.mjs';
 import { icon, btn, sectionHead, breadcrumbs, ctaBand, appIcon, mark } from '../lib/ui.mjs';
 
-const crumbs = [['Start', '/'], ['Arbeitsweise', '/arbeitsweise/']];
+const crumbs = [['Start', '/'], ['Über uns', '/studio/'], ['Arbeitsweise', '/arbeitsweise/']];
 const br = APPS.baurechner;
 const vm = APPS.verbrauchsmonitor;
 

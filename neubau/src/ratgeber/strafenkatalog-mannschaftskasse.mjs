@@ -19,6 +19,12 @@ export default {
   campaign: 'ratgeber_strafenkatalog',
   topic: 'Mannschaftskasse',
   icon: 'doc',
+  download: {
+    file: VORLAGE, image: 'strafenkatalog', size: [720, 1019],
+    title: 'Strafenkatalog für die Mannschaft',
+    text: 'Je eine Seite für Fußball, Handball und Kegelclub, mit Beispielbeträgen und einer Spalte für eigene Werte.',
+    format: '3 Seiten, DIN A4',
+  },
   title: 'Strafenkatalog für die Mannschaftskasse: Vorlage',
   description:
     'Strafenkatalog für Fußball, Handball und Kegelclub zum Ausdrucken. Mit Beispielbeträgen und fünf Regeln, die Streit in der Kabine vermeiden.',

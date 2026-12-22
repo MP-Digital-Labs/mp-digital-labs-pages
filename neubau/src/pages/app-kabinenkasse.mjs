@@ -1,6 +1,6 @@
 import { SITE, APPS } from '../lib/site.mjs';
 import { guidesFor } from '../lib/ratgeber.mjs';
-import { icon, btn, link, sectionHead, appIcon, appStatus, facts, faq, faqLd, featureGrid, steps, breadcrumbs, playButton, ctaBand, shot, gallery, guideList, plans, proTag, mark } from '../lib/ui.mjs';
+import { icon, btn, link, sectionHead, appIcon, appStatus, facts, faq, faqLd, featureGrid, steps, breadcrumbs, playButton, ctaBand, shot, gallery, guideList, plans, qrHint, proTag, mark } from '../lib/ui.mjs';
 
 const app = APPS.kabinenkasse;
 const crumbs = [['Start', '/'], ['Produkte', '/apps/'], [app.name, app.path]];
@@ -76,6 +76,7 @@ export default {
         <p class="lead">Zu spät zum Training, Trikot vergessen, Gelb fürs Meckern: Mit <strong>${app.name}</strong> trägst du Strafen in Sekunden ein und weißt jederzeit, wer noch zahlen muss. Dein Team braucht weder App noch Konto.</p>
         <p class="note" style="margin-top:22px">${icon('shield')}<span><strong>Deine Daten bleiben bei dir:</strong> Mannschafts- und Kassendaten liegen nur auf deinem Handy. Kein Konto, keine Werbung, kein Server.</span></p>
         <div class="actions">${playButton(app, { size: 'lg', campaign: 'produktseite' })}${btn(app.support, 'Hilfe & Support', { variant: 'secondary', size: 'lg' })}</div>
+        ${qrHint(app)}
         <p class="maker">${mark(26)}<span>Eine App von <a href="/studio/">MP Digital Labs</a> aus Bielefeld</span></p>
       </div>
       <figure class="pshots">
@@ -140,7 +141,7 @@ export default {
       title: 'Kasse führen kostenlos. Erinnern mit Pro.',
       lead: 'Für eine Mannschaft ist die komplette Kassenführung kostenlos. Pro nimmt dir das Erinnern und den Saisonabschluss ab. Einmal kaufen, kein Abo.',
     })}
-    ${plans(app, app.pricing.asOf)}
+    ${plans(app)}
   </div>
 </section>
 
@@ -171,7 +172,7 @@ ${guideList(guidesFor(app.key), {
 
 ${ctaBand({
   title: 'Wer schuldet der Kasse noch was?',
-  text: 'Kabinenkasse ist kostenlos bei Google Play erhältlich, für eine Mannschaft dauerhaft. Pro gibt es bei Bedarf einmalig und ohne Abo.',
+  text: 'Kabinenkasse ist für eine Mannschaft kostenlos bei Google Play erhältlich. Pro gibt es bei Bedarf einmalig und ohne Abo.',
   actions: `${playButton(app, { size: 'lg', campaign: 'produktseite' })}${btn(app.support, 'Zum Support', { variant: 'secondary', size: 'lg' })}`,
 })}
 `,

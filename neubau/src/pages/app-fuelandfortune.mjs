@@ -1,5 +1,5 @@
 import { SITE, APPS } from '../lib/site.mjs';
-import { icon, btn, link, sectionHead, appIcon, appStatus, facts, faq, faqLd, checklist, featureGrid, steps, breadcrumbs, playButton, ctaBand, shot, gallery, mark } from '../lib/ui.mjs';
+import { icon, btn, link, sectionHead, appIcon, appStatus, facts, faq, faqLd, checklist, featureGrid, steps, breadcrumbs, playButton, ctaBand, shot, gallery, mark, qrHint, qrBand, planBuy } from '../lib/ui.mjs';
 
 const app = APPS.fuelandfortune;
 const crumbs = [['Start', '/'], ['Produkte', '/apps/'], [app.name, app.path]];
@@ -41,6 +41,7 @@ function offer() {
         <h3 class="plan__title">Spielen ohne Kosten</h3>
         <p class="plan__price"><b>Kostenlos</b>Download bei Google Play – ohne Konto</p>
         ${checklist(app.inApp.free)}
+        ${planBuy(app, 'Für Personen ab 13 Jahren.')}
       </article>
       <article class="plan plan--pro night reveal" style="--d:1">
         <p class="plan__label">Optional · kein Abo</p>
@@ -48,8 +49,10 @@ function offer() {
         <p class="plan__price"><b>Optional</b>je Kauf über Google Play</p>
         ${checklist(app.inApp.paid)}
         <p class="plan__note">Die Abrechnung erfolgt über Google Play; dort sehen Sie vor jedem Kauf den aktuellen Preis.</p>
+        ${planBuy(app, 'Käufe sind freiwillig und starten nur im Spiel.')}
       </article>
-    </div>`;
+    </div>
+    ${qrBand(app)}`;
 }
 
 export default {
@@ -93,6 +96,7 @@ export default {
         <p class="lead"><strong>${app.name}</strong> ist ein entspanntes Idle Game, Aufbauspiel und Tankstellen-Simulator: Zapfsäulen bauen, Shop und Kiosk eröffnen, Tankwarte einstellen und von der Landstraße bis zum Autobahn-Rastplatz wachsen.</p>
         <p class="note" style="margin-top:22px">${icon('shield')}<span><strong>Keine Zwangswerbung:</strong> Kein Video startet von allein. Belohnungsvideos sehen Sie nur, wenn Sie selbst eines starten.</span></p>
         <div class="actions">${playButton(app, { size: 'lg', campaign: 'produktseite' })}${btn(app.support, 'Hilfe & Support', { variant: 'secondary', size: 'lg' })}</div>
+        ${qrHint(app)}
         <p class="maker">${mark(26)}<span>Ein Spiel von <a href="/studio/">MP Digital Labs</a> aus Bielefeld</span></p>
       </div>
       <figure class="pshots">

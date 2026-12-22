@@ -1,5 +1,5 @@
 import { SITE, APPS } from '../lib/site.mjs';
-import { icon, btn, link, sectionHead, appIcon, appStatus, facts, faq, faqLd, featureGrid, breadcrumbs, playButton, ctaBand, shot, gallery, plans, proTag, mark } from '../lib/ui.mjs';
+import { icon, btn, link, sectionHead, appIcon, appStatus, facts, faq, faqLd, featureGrid, breadcrumbs, playButton, ctaBand, shot, gallery, plans, qrHint, proTag, mark } from '../lib/ui.mjs';
 
 const app = APPS.fewocockpit;
 const crumbs = [['Start', '/'], ['Produkte', '/apps/'], [app.name, app.path]];
@@ -77,6 +77,7 @@ export default {
         <p class="lead"><strong>${app.name}</strong> zeigt Buchungen, Gäste, Zahlungen und alle Wechseltage auf einen Blick – für private Vermieter mit einer oder wenigen Ferienwohnungen, Ferienhäusern oder Gästezimmern. Kostenlos für eine Unterkunft, Pro als Einmalkauf ohne Abo.</p>
         <p class="note" style="margin-top:22px">${icon('shield')}<span><strong>Ihre Daten bleiben bei Ihnen:</strong> Buchungs- und Gästedaten liegen nur auf Ihrem Gerät – kein Konto, keine Werbung, kein Tracking, keine Cloud.</span></p>
         <div class="actions">${playButton(app, { size: 'lg', campaign: 'produktseite' })}${btn(app.support, 'Hilfe & Support', { variant: 'secondary', size: 'lg' })}</div>
+        ${qrHint(app)}
         <p class="maker">${mark(26)}<span>Eine App von <a href="/studio/">MP Digital Labs</a> aus Bielefeld</span></p>
       </div>
       <figure class="pshots">
@@ -141,9 +142,9 @@ export default {
       label: 'Kostenlos & Pro',
       id: 'preise',
       title: 'Eine Unterkunft kostenlos. Mehr mit Pro.',
-      lead: 'Für eine Unterkunft ist FeWoCockpit vollständig kostenlos. Pro schaltet mehrere Unterkünfte und alle Zusatzfunktionen dauerhaft frei – einmal bezahlen, kein Abo.',
+      lead: 'Für eine Unterkunft ist FeWoCockpit kostenlos. Pro schaltet mehrere Unterkünfte und die aufgeführten Zusatzfunktionen frei – einmal bezahlen, kein Abo.',
     })}
-    ${plans(app, app.pricing.asOf)}
+    ${plans(app)}
   </div>
 </section>
 
@@ -166,7 +167,7 @@ export default {
 
 ${ctaBand({
   title: 'Den Belegungsplan immer dabei.',
-  text: 'FeWoCockpit ist kostenlos bei Google Play erhältlich – für eine Unterkunft dauerhaft, Pro bei Bedarf einmalig ohne Abo. Fragen beantworten wir gern im Support-Bereich.',
+  text: 'FeWoCockpit ist kostenlos bei Google Play erhältlich – für eine Unterkunft, Pro bei Bedarf einmalig ohne Abo. Fragen beantworten wir gern im Support-Bereich.',
   actions: `${playButton(app, { size: 'lg', campaign: 'produktseite' })}${btn(app.support, 'Zum Support', { variant: 'secondary', size: 'lg' })}`,
 })}
 `,

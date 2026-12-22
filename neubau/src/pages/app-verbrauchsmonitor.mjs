@@ -1,6 +1,6 @@
-import { SITE, APPS, PRICES_AS_OF } from '../lib/site.mjs';
+import { SITE, APPS } from '../lib/site.mjs';
 import { guidesFor } from '../lib/ratgeber.mjs';
-import { icon, btn, link, sectionHead, appIcon, status, facts, faq, checklist, featureGrid, steps, breadcrumbs, playButton, ctaBand, numInput, shot, gallery, plans, proTag, mark, faqLd, guideList } from '../lib/ui.mjs';
+import { icon, btn, link, sectionHead, appIcon, status, facts, faq, checklist, featureGrid, steps, breadcrumbs, playButton, ctaBand, numInput, shot, gallery, plans, qrHint, proTag, mark, faqLd, guideList } from '../lib/ui.mjs';
 
 const app = APPS.verbrauchsmonitor;
 const crumbs = [['Start', '/'], ['Produkte', '/apps/'], [app.name, app.path]];
@@ -110,6 +110,7 @@ export default {
         <h1 id="page-title" class="phero__title">Zählerstände erfassen – für Strom, Gas, Wasser und Wärme.</h1>
         <p class="lead"><strong>Verbrauch verstehen, ohne Tabellenchaos.</strong> ${app.name} ist die Android-App für Ihre Zählerstände – kostenlos und ohne Benutzerkonto. Mit Pro als Einmalkauf kommen Monats- und Jahresvergleich und geschätzte Kosten dazu.</p>
         <div class="actions">${playButton(app, { size: 'lg', campaign: 'produktseite' })}${btn(app.support, 'Hilfe & Support', { variant: 'secondary', size: 'lg' })}</div>
+        ${qrHint(app)}
         <p class="maker">${mark(26)}<span>Eine App von <a href="/studio/">MP Digital Labs</a> aus Bielefeld</span></p>
       </div>
       <figure class="pshots">
@@ -185,9 +186,9 @@ export default {
       label: 'Kostenlos & Pro',
       id: 'preise',
       title: 'Einfach starten, bei Bedarf erweitern.',
-      lead: 'Bis zu zwei Zähler verwalten Sie kostenlos. Pro schaltet unbegrenzt viele Zähler sowie Auswertungen und Kostenanalysen dauerhaft frei – als einmaliger Kauf ohne Abo.',
+      lead: 'Bis zu zwei Zähler verwalten Sie kostenlos. Pro schaltet unbegrenzt viele Zähler sowie Auswertungen und Kostenanalysen frei – als einmaliger Kauf ohne Abo.',
     })}
-    ${plans(app, PRICES_AS_OF)}
+    ${plans(app)}
   </div>
 </section>
 
