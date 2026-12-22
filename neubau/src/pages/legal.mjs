@@ -24,6 +24,16 @@ const DOCS = [
   // Interne Test-App (nur interner Test-Track): nicht verlinkt (hidden), nicht in der Sitemap (noindex).
   { key: 'datenschutz-mpdl-idle-testapp', path: '/datenschutz-mpdl-idle-testapp.html', title: 'Datenschutzerklärung – MPDL Idle Testapp', h1: 'Datenschutzerklärung<br><span class="muted">MPDL Idle Testapp (intern)</span>', nav: 'Datenschutz MPDL Idle Testapp', noindex: true, hidden: true,
     description: 'Datenschutzerklärung für die interne Test-App MPDL Idle Testapp von MP Digital Labs.' },
+  // Stampwright (GF-Freigabe F1, 22.12.2026): Adressen sind im Programm fest eingebaut und dürfen sich nicht ändern.
+  // Bis zum Verkaufsstart nicht in der Website verlinkt (hidden) und nicht in der Sitemap (noindex).
+  { key: 'datenschutz-stampwright', path: '/datenschutz-stampwright.html', title: 'Datenschutzhinweis – Stampwright', h1: 'Datenschutzhinweis – Stampwright', nav: 'Datenschutz Stampwright', noindex: true, hidden: true,
+    description: 'Datenschutzhinweis für die Windows-App Stampwright und den Lizenzdienst von MP Digital Labs.' },
+  { key: 'privacy-stampwright', path: '/privacy-stampwright.html', title: 'Privacy Notice – Stampwright', h1: 'Privacy Notice – Stampwright', nav: 'Privacy Notice Stampwright', noindex: true, hidden: true, lang: 'en',
+    description: 'Privacy notice for the Windows app Stampwright and the MP Digital Labs license service.' },
+  { key: 'lizenz-stampwright', path: '/lizenz-stampwright.html', title: 'Lizenzbedingungen für Stampwright', h1: 'Lizenzbedingungen für Stampwright', nav: 'Lizenzbedingungen Stampwright', noindex: true, hidden: true,
+    description: 'Lizenzbedingungen für die Windows-App Stampwright von MP Digital Labs.' },
+  { key: 'license-stampwright', path: '/license-stampwright.html', title: 'Stampwright License Terms', h1: 'Stampwright License Terms', nav: 'License Terms Stampwright', noindex: true, hidden: true, lang: 'en',
+    description: 'License terms for the Windows app Stampwright by MP Digital Labs.' },
 ];
 
 const HUB = '/rechtliches/';
@@ -107,25 +117,26 @@ const pages = DOCS.map((doc) => {
     body: async (ctx) => {
       const raw = await ctx.legal(doc.key);
       const stand = standOf(raw);
+      const lang = doc.lang ? ` lang="${doc.lang}"` : '';
       const html = raw.replace(/^<!--.*?-->\s*/s, '');
       return `
 <section class="phero phero--compact" aria-labelledby="page-title">
   <div class="wrap phero__inner">
     ${breadcrumbs(crumbs)}
     <p class="eyebrow">Rechtliches</p>
-    <h1 id="page-title" class="${titleCls(doc.h1)}" style="max-width:16em">${doc.h1}</h1>
+    <h1 id="page-title"${lang} class="${titleCls(doc.h1)}" style="max-width:16em">${doc.h1}</h1>
   </div>
 </section>
 <section class="section section--alt" style="padding-top:clamp(2.5rem,4vw,4rem)">
   <div class="wrap legal">
     <aside class="legal__aside">
-      ${stand ? `<p class="legal__stand">Stand: ${stand}</p>` : ''}
+      ${stand ? `<p class="legal__stand"${lang}>${doc.lang === 'en' ? 'Last updated' : 'Stand'}: ${stand}</p>` : ''}
       <nav aria-label="Rechtliche Dokumente">
         <a href="${HUB}">Übersicht</a>
         ${DOCS.filter((d) => !d.hidden || d.key === doc.key).map((d) => `<a href="${d.path}"${d.key === doc.key ? ' aria-current="page"' : ''}>${d.nav}</a>`).join('')}
       </nav>
     </aside>
-    <article class="prose">
+    <article class="prose"${lang}>
       ${html}
     </article>
   </div>
