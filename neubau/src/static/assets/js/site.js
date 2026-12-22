@@ -12,6 +12,16 @@
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  /* ---------- Werbetest: feste Kampagnenkennung an den Google-Play-Link übergeben ----------
+     Nur die hier aufgeführte Kennung; es wird nichts gespeichert und niemand wiedererkannt. */
+  if (new URLSearchParams(location.search).get('utm_campaign') === 'fwc_werbetest_202612') {
+    $$('a[href*="id=de.mpdigitallabs.fewocockpit&"]').forEach((a) => {
+      const ziel = new URL(a.href);
+      ziel.searchParams.set('referrer', 'utm_source=meta&utm_medium=paid&utm_campaign=fwc_werbetest_202612');
+      a.href = ziel.href;
+    });
+  }
+
   /* ---------- Mega-Menü ---------- */
   $$('[data-menu]').forEach((item) => {
     const btn = $('.nav__toggle', item);
