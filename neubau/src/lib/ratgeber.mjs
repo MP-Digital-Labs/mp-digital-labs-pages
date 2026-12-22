@@ -62,6 +62,7 @@ function validate(g, file, coll) {
   for (const d of ['published', 'updated']) if (g[d] && !/^\d{4}-\d{2}-\d{2}$/.test(g[d])) errors.push(`${d} im Format JJJJ-MM-TT`);
   if (g.published && g.updated && g.updated < g.published) errors.push('updated liegt vor published');
   if (g.campaign && !/^[a-z0-9]+(_[a-z0-9]+)*$/.test(g.campaign)) errors.push('campaign nur aus a–z, 0–9 und Unterstrichen');
+  if (g.campaignPeriod && !/^\d{6}$/.test(g.campaignPeriod)) errors.push('campaignPeriod im Format JJJJMM');
   for (const t of g.tools || []) if (!TOOLS[t]) errors.push(`unbekannter Rechner: ${t}`);
   const ids = new Set();
   for (const s of g.sections || []) {
@@ -114,7 +115,7 @@ function appBox(g, app) {
   ${b.pro ? `<p class="gbox__label">Pro – einmaliger Kauf, kein Abo</p>${checklist(b.pro)}` : ''}
   ${b.note ? `<p class="gbox__note">${b.note}</p>` : ''}
   ${b.cta ? `<p class="gbox__cta">${b.cta}</p>` : ''}
-  <div class="gbox__actions">${playButton(app, { campaign: g.campaign || g.coll.campaign })}${link(app.path, `Mehr über ${app.name}`)}</div>
+  <div class="gbox__actions">${playButton(app, { campaign: g.campaign || g.coll.campaign, period: g.campaignPeriod })}${link(app.path, `Mehr über ${app.name}`)}</div>
 </div>`;
 }
 
@@ -247,9 +248,9 @@ ${
 // Übersichtsseiten
 const INDEX = {
   ratgeber: {
-    title: 'Ratgeber: Zählerstände und Verbrauch',
+    title: 'Ratgeber: Verbrauch, Vermietung, Verein',
     description:
-      'Praktische Ratgeber von MP Digital Labs: Zählerstände richtig ablesen, Gasverbrauch umrechnen und mehr – verständlich erklärt, mit Beispielen.',
+      'Praktische Ratgeber von MP Digital Labs: Zählerstände ablesen, Übernachtungssteuer für Ferienwohnungen, Strafenkatalog für die Mannschaftskasse.',
     h1: 'Wissen für den Alltag – kurz und verständlich.',
     lead: 'Praktische Anleitungen rund um die Aufgaben, für die wir unsere Apps entwickeln: mit Checklisten, Rechenbeispielen und klaren Antworten.',
     ld: (list) => ({ '@type': 'CollectionPage', name: 'Ratgeber', hasPart: list.map((g) => ({ '@type': 'Article', headline: g.h1, url: `${SITE.url}${g.path}` })) }),

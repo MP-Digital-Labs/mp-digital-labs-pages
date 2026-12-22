@@ -271,6 +271,67 @@ export const APPS = {
       ['Konto', 'nicht erforderlich'],
     ],
   },
+  kabinenkasse: {
+    key: 'kabinenkasse',
+    name: 'Kabinenkasse',
+    short: 'Kabinenkasse',
+    path: '/apps/kabinenkasse/',
+    privacy: '/datenschutz-kabinenkasse.html',
+    support: '/support/#kabinenkasse',
+    play: 'https://play.google.com/store/apps/details?id=de.mpdigitallabs.kabinenkasse',
+    utm: 'kk',
+    utmPeriod: '202701', // Kampagnenzeitraum Januar 2027 (z. B. kk_produktseite_202701)
+    packageId: 'de.mpdigitallabs.kabinenkasse',
+    icon: '/assets/img/apps/kk-icon-192.webp',
+    img: 'kk',
+    storeName: 'Kabinenkasse: Mannschaftskasse',
+    // Store-Screenshots 1.0.0 aus dem öffentlichen Google-Play-Eintrag (de-DE, Stand 22. Dezember 2026),
+    // Reihenfolge wie im Eintrag
+    screenshots: [
+      'Kassenstand und offene Beträge auf einen Blick',
+      'Strafe für mehrere Spieler auf einmal buchen',
+      'Zahlung erfassen, bar oder per Überweisung',
+      'Tabelle: wer noch zahlen muss',
+      'Spieler mit Verlauf und offenem Betrag',
+      'Kassenbuch mit Einnahmen und Ausgaben',
+    ],
+    status: 'live',
+    // Produktion seit Dezember 2026 (1.0.0, Code 2)
+    available: true,
+    category: 'Verein & Mannschaft',
+    tagline: 'Die Mannschaftskasse für den Kassenwart.',
+    summary:
+      'Strafen, Zahlungen und Kassenstand der Mannschaft auf einen Blick. Nur der Kassenwart braucht die App – ohne Konto und ohne Abo.',
+    // Geprüft am 22. Dezember 2026 gegen den veröffentlichten Google-Play-Eintrag 1.0.0 (de-DE);
+    // In-App-Preis laut Google Play in Deutschland: 9,99 €
+    pricing: {
+      proPrice: '9,99 €',
+      asOf: 'Dezember 2026',
+      free: [
+        'eine Mannschaft mit beliebig vielen Spielern',
+        'Strafenkatalog mit Vorlagen für Fußball, Handball, Kegelclub und Stammtisch',
+        'Zahlungen, Guthaben und Tabelle',
+        'Kisten getrennt vom Geld',
+        'Kassenbuch mit Einnahmen und Ausgaben',
+        'Sicherung als Datei, auch für den nächsten Kassenwart',
+      ],
+      pro: [
+        'fertige WhatsApp-Erinnerung je Spieler',
+        'Sammelerinnerung für die Team-Gruppe',
+        'GiroCode: Die Banking-App füllt die Überweisung aus',
+        'Kassenbericht als PDF und Export für Excel',
+        'mehrere Mannschaften in einer App',
+        'Statistik und Strafenkönig',
+      ],
+    },
+    facts: [
+      ['Plattform', 'Android · Google Play'],
+      ['Download', 'kostenlos für eine Mannschaft'],
+      ['Pro', 'einmalig 9,99 € · kein Abo'],
+      ['Daten', 'lokal auf dem Gerät'],
+      ['Konto', 'nicht erforderlich'],
+    ],
+  },
 };
 
 // Einheitlicher Hinweis für Apps mit available: false
@@ -286,10 +347,11 @@ export const PRICES_AS_OF = 'November 2026';
 // Anlässe: produktseite (Produktseiten), ratgeber (Ratgeber-Seiten), website (übrige Seiten),
 // rechner_<name> (je Online-Rechner eine eigene Kennung, Feld campaign der Inhaltsdatei, GF 06.12.2026).
 export const CAMPAIGN_PERIOD = '202612';
-export const playUrl = (app, anlass) =>
+// Abweichender Zeitraum: utmPeriod je App oder campaignPeriod je Ratgeber (Seiten, die später online gehen).
+export const playUrl = (app, anlass, period = app.utmPeriod || CAMPAIGN_PERIOD) =>
   anlass
     ? `${app.play}&referrer=${encodeURIComponent(
-        `utm_source=website&utm_medium=web&utm_campaign=${app.utm}_${anlass}_${CAMPAIGN_PERIOD}`
+        `utm_source=website&utm_medium=web&utm_campaign=${app.utm}_${anlass}_${period}`
       )}`
     : app.play;
 

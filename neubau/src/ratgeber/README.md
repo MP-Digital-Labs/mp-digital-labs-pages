@@ -16,7 +16,7 @@ Wiederverwendbares System für Suchmaschinen-Einstiegsseiten. Jede App kann Ratg
 | Feld | Pflicht | Inhalt |
 |---|---|---|
 | `slug` | ja | URL-Teil, gleich dem Dateinamen |
-| `app` | ja | Schlüssel aus `APPS` (`baurechner`, `verbrauchsmonitor`) |
+| `app` | ja | Schlüssel aus `APPS` (z. B. `baurechner`, `verbrauchsmonitor`, `fewocockpit`, `kabinenkasse`) |
 | `title` | ja | Seitentitel, höchstens 60 Zeichen, ohne Zusatz „– MP Digital Labs“ |
 | `description` | ja | Meta-Beschreibung, 70–160 Zeichen |
 | `h1`, `lead` | ja | Überschrift und Einleitung |
@@ -29,6 +29,7 @@ Wiederverwendbares System für Suchmaschinen-Einstiegsseiten. Jede App kann Ratg
 | `sourcesAccessed` | nein | Abrufdatum der Quellen `JJJJ-MM-TT`, wird sichtbar angezeigt |
 | `related` | nein | slugs verwandter Ratgeber oder Rechner |
 | `campaign` | nein | eigener Kampagnen-Anlass statt `ratgeber`, z. B. `rechner_gas` bei einem Ratgeber mit Rechner |
+| `campaignPeriod` | nein | abweichender Zeitraum der Kampagnenkennung `JJJJMM` (Vorgabe: `CAMPAIGN_PERIOD` bzw. `utmPeriod` der App) |
 | `order`, `cardTitle`, `topic`, `icon` | nein | Reihenfolge (kleiner zuerst), Kartentitel, Themenzeile, Symbol aus `ui.mjs` |
 
 ## Inhaltliche Regeln
@@ -41,6 +42,12 @@ Wiederverwendbares System für Suchmaschinen-Einstiegsseiten. Jede App kann Ratg
   `<produkt>_ratgeber_<jjjjmm>` oder, mit Feld `campaign`, `<produkt>_<campaign>_<jjjjmm>` (siehe `playUrl` in `src/lib/site.mjs`). Kein Tracking auf der Website.
 - Ein Rechner ist möglich (Beispiel: `gas-kubikmeter-in-kwh.mjs` mit `data-demo="gas"` in `static/assets/js/site.js`):
   er rechnet nur im Browser und überträgt nichts.
+
+## Druckvorlagen (PDF)
+
+Vorlagen zu Ratgebern liegen unter `src/static/assets/downloads/`. Sie werden mit
+`node scripts/render-vorlagen.mjs` aus HTML erzeugt (lokales Chrome oder Edge) und versioniert abgelegt.
+Im Ratgeber werden sie mit `btn('/assets/downloads/…')` verlinkt; der Build prüft, ob die Datei vorhanden ist.
 
 ## Online-Rechner (`src/rechner/`)
 

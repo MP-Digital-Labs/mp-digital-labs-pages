@@ -34,15 +34,15 @@ export default {
   campaign: 'rechner_gas',
   topic: 'Gasverbrauch',
   icon: 'flame',
-  title: 'Gasverbrauch: m³ in kWh umrechnen – mit Rechner',
+  title: 'Gas: m³ in kWh umrechnen – Rechner und Formel',
   description:
-    'Ihr Gaszähler zählt Kubikmeter, die Rechnung Kilowattstunden. So rechnen Sie mit Zustandszahl und Brennwert um – mit Beispiel und Rechner.',
+    'm³ × Zustandszahl × Brennwert = kWh. Kostenlos online rechnen, mit Beispiel und Hinweis, wo beide Werte auf Ihrer Gasrechnung stehen.',
   h1: 'Gas: Kubikmeter in Kilowattstunden umrechnen',
   cardTitle: 'Gasverbrauch von m³ in kWh umrechnen',
   lead: 'Ihr Gaszähler misst Kubikmeter (m³). Abgerechnet wird aber in Kilowattstunden (kWh). Die Umrechnung ist einfach, wenn Sie zwei Werte von Ihrer Gasrechnung kennen.',
   teaser: 'Die Formel mit Zustandszahl und Brennwert, ein Rechenbeispiel und ein Rechner, der nur in Ihrem Browser rechnet.',
   published: '2026-12-06',
-  updated: '2026-12-06',
+  updated: '2026-12-22',
   sections: [
     {
       id: 'formel',

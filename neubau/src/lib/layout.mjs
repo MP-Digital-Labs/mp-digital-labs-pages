@@ -23,7 +23,7 @@ export const orgLd = {
 };
 
 function megaMenu() {
-  const live = [APPS.baurechner, APPS.verbrauchsmonitor, APPS.fewocockpit];
+  const live = [APPS.baurechner, APPS.verbrauchsmonitor, APPS.fewocockpit, APPS.kabinenkasse];
   const game = APPS.fuelandfortune;
   return `<div class="mega" id="menu-apps" hidden>
     <div class="mega__inner">
@@ -70,6 +70,7 @@ function header(path) {
         <li><a href="${APPS.baurechner.path}">${appIcon(APPS.baurechner, 36)}<span>${APPS.baurechner.name}</span></a></li>
         <li><a href="${APPS.verbrauchsmonitor.path}">${appIcon(APPS.verbrauchsmonitor, 36)}<span>${APPS.verbrauchsmonitor.name}</span></a></li>
         <li><a href="${APPS.fewocockpit.path}">${appIcon(APPS.fewocockpit, 36)}<span>${APPS.fewocockpit.name}</span></a></li>
+        <li><a href="${APPS.kabinenkasse.path}">${appIcon(APPS.kabinenkasse, 36)}<span>${APPS.kabinenkasse.name}</span></a></li>
         <li><a href="${APPS.fuelandfortune.path}">${appIcon(APPS.fuelandfortune, 36)}<span>${APPS.fuelandfortune.short}</span></a></li>
         <li><a href="/apps/">${icon('layers')}<span>Alle Apps</span></a></li>
       </ul>
@@ -117,6 +118,7 @@ function footer() {
           [APPS.baurechner.name, APPS.baurechner.path],
           [APPS.verbrauchsmonitor.name, APPS.verbrauchsmonitor.path],
           [APPS.fewocockpit.name, APPS.fewocockpit.path],
+          [APPS.kabinenkasse.name, APPS.kabinenkasse.path],
           [APPS.fuelandfortune.short, APPS.fuelandfortune.path],
           ['Alle Apps', '/apps/'],
         ])}
@@ -132,6 +134,7 @@ function footer() {
           ['Datenschutz BauRechner', APPS.baurechner.privacy],
           ['Datenschutz VerbrauchsMonitor', APPS.verbrauchsmonitor.privacy],
           ['Datenschutz FeWoCockpit', APPS.fewocockpit.privacy],
+          ['Datenschutz Kabinenkasse', APPS.kabinenkasse.privacy],
           ['Datenschutz Fuel &amp; Fortune', APPS.fuelandfortune.privacy],
         ])}
         ${col('Rechtliches', [

@@ -66,6 +66,16 @@ const PLAY = {
   'fw-shot-5': 'pcsb/AEecphaNgeryGUCHzSIY6MyjF0AlSk_rzyWsBdikdCnzHlo_kNRrJn6wwnK3aIpuUmsSgWYOscrukpVIcfjUf9XDMMqza8FFJJo',
   'fw-shot-6': 'pcsb/AEecphYznCNdF2utBnt2A3yLPloaYGWsbxP3rTpmPGuuii8sYvF92wP0lYjB2oRx_7ezSSALr78FrC1cREfYtnMBcgXdwu-hbBcU',
   'fw-shot-7': 'pcsb/AEecpha0NTxmtvRpNPvoRNT2aDgzDfKXZtKWmCvv7ZWTeD8dhKNgQuKfb4c7804Ksf7VMiZSoi1c4tZHhwMbcqAhlDYQFs5_pIE',
+  // Kabinenkasse: Mannschaftskasse 1.0.0 (Stand 22. Dezember 2026): Store-Grafiken des öffentlichen
+  // Google-Play-Eintrags (de-DE), Reihenfolge der Screenshots wie im Eintrag
+  'kk-icon': 'pcsb/AEecphZLhtA4SD52sQmtANSMEUa812ZX4JljvNESAupSH_Wcf4H5wV2HAO-POLzlyZtsESqmKEPcsjQnDefExSj2c0Mjoej5UCU',
+  'kk-feature': 'pcsb/AEecphZq4woyBp-rl9blYp4Nu69PeS-n5Kt7SWJxZGQceeV_YUQRgNjTqQaEP_EjSax1UaWf_RrYRghdYrmVQaSs5RQ4fACxNgs',
+  'kk-shot-1': 'pcsb/AEecphbTqRo-n8XJwvJWJayqAa6gckeIsE9zQRyQCHbfv_oMWxj6hBSr3l6B2tmktszkOOwMlfiyDLgq4OUiIPjP58izcvwHjkg',
+  'kk-shot-2': 'pcsb/AEecphacf4HBtCvt8U_jIZFKGbexQvFjfdCZyS0IZcj2HSYuBCcwQWdWsn1T1bqGKU6Y1G6aA4BUZaUmijjxufWgYvUSUKfAAQ',
+  'kk-shot-3': 'pcsb/AEecphahVIF-njjMESy5ldX1kJgCLsBrI7AS2M0lsaPw8IuSqQfZP9c5YkXTzJxoRlWwwqZHhTbrE0R1k4rxYjUl4ucgKSQYPfYD',
+  'kk-shot-4': 'pcsb/AEecphZMjcHTWHNVfoPztdkM_pDk-NAo4kinTLgayN_pxosjZPfulI5jr9X5v-vexMpUHlqhtlb692nPULdRtSAtChbtebEUjKyO',
+  'kk-shot-5': 'pcsb/AEecphYc8FyWz8EHexsAmWaj-kPXmRtRf37zA_tUfCRVDW2sDwr323pRQcniarXCrG1RMG8Vl-npDyXncDRySmiTxyx65c9gnUI',
+  'kk-shot-6': 'pcsb/AEecphYM8iaOI-r86rW82z7QnXgOrJWZuD-P6FVxzYjPMGqoQ92UZgg2sAKA1OnPw8UMynMEM6MKiphZHTauWZvSbDTF4q77zVc',
 };
 
 // Optional nur die Bilder eines Produkts erzeugen (z. B. IMG_ONLY=fw), damit vorhandene
@@ -74,6 +84,7 @@ const ONLY = process.env.IMG_ONLY || '';
 
 const sources = { logo: path.join(root, 'brand-src', 'mpdl-logo-original.webp') };
 for (const [name, id] of Object.entries(PLAY)) {
+  if (ONLY && !name.startsWith(`${ONLY}-`)) continue; // Originale anderer Produkte werden dann nicht gebraucht
   const file = path.join(cache, `${name}.png`);
   if (!existsSync(file)) {
     if (!id) throw new Error(`Lokales Original fehlt: ${file}`);
@@ -101,7 +112,7 @@ const jobs = [
   { out: '.favicon-32.png', src: 'logo', op: 'mark', size: 32, type: P },
   { out: '.favicon-48.png', src: 'logo', op: 'mark', size: 48, type: P },
 ];
-for (const k of ['br', 'vm', 'ff', 'fw']) {
+for (const k of ['br', 'vm', 'ff', 'fw', 'kk']) {
   jobs.push({ out: `assets/img/apps/${k}-icon-192.webp`, src: `${k}-icon`, op: 'fit', size: 192, type: W, q: 0.9 });
   jobs.push({ out: `assets/img/apps/${k}-feature-1024.webp`, src: `${k}-feature`, op: 'width', size: 1024, type: W, q: 0.86 });
   jobs.push({ out: `assets/img/apps/${k}-feature-640.webp`, src: `${k}-feature`, op: 'width', size: 640, type: W, q: 0.86 });

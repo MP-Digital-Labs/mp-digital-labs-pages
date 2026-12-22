@@ -85,8 +85,8 @@ export function link(href, label, cls = 'tlink') {
 }
 
 // campaign: Anlass der Kampagnenkennung (siehe playUrl in site.mjs), z. B. 'produktseite'
-export function playButton(app, { variant = 'primary', size = '', campaign = '' } = {}) {
-  return `<a class="btn btn--${variant}${size ? ` btn--${size}` : ''} btn--play" href="${esc(playUrl(app, campaign))}" target="_blank" rel="noopener noreferrer">${icon('play', 'ico--fill')}<span><small>Jetzt bei</small>Google Play</span><span class="sr-only"> – ${esc(app.name)} (öffnet in neuem Tab)</span></a>`;
+export function playButton(app, { variant = 'primary', size = '', campaign = '', period } = {}) {
+  return `<a class="btn btn--${variant}${size ? ` btn--${size}` : ''} btn--play" href="${esc(playUrl(app, campaign, period))}" target="_blank" rel="noopener noreferrer">${icon('play', 'ico--fill')}<span><small>Jetzt bei</small>Google Play</span><span class="sr-only"> – ${esc(app.name)} (öffnet in neuem Tab)</span></a>`;
 }
 
 export function eyebrow(_index, label) {
