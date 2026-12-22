@@ -11,6 +11,7 @@ const ICONS = {
   chevron: '<path d="m6 9 6 6 6-6"/>',
   check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
+  alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7.2v6"/><path d="M12 16.6h.01"/>',
   cross: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
   stamp: '<path d="M9.5 13.5c.8-1.6.9-3 .3-4.8a3.3 3.3 0 1 1 4.4 0c-.6 1.8-.5 3.2.3 4.8"/><path d="M6.5 13.5h11a1.5 1.5 0 0 1 1.5 1.5v2.5H5V15a1.5 1.5 0 0 1 1.5-1.5zM5 20.5h14"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>',

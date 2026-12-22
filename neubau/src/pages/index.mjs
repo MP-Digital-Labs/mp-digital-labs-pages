@@ -23,6 +23,34 @@ function heroVisual() {
 </figure>`;
 }
 
+// Aktuelle Themen: kompakt am Hauptbereich, höchstens zwei Einträge. Die Grafiken sind reine Zierde.
+const topics = [
+  {
+    path: '/ratgeber/uebernachtungssteuer-ferienwohnung/',
+    title: 'Ferienwohnung vermieten: neue Vorschriften 2027',
+    text: 'Übernachtungssteuer oder Registrierungsnummer? Pflichten und Fristen für private Vermieter.',
+    pdf: ['/assets/downloads/belegungsplan-ferienwohnung-2027.pdf', 'Belegungsplan 2027 (PDF)'],
+    art: '<span class="topic__art topic__art--leaf"><b>2027</b><i>1</i><small>Januar</small></span>',
+  },
+  {
+    path: '/ratgeber/pdf-schwaerzen/',
+    title: 'PDF richtig schwärzen',
+    text: 'Warum ein schwarzer Balken nicht genügt und wie Sie vertrauliche Daten dauerhaft entfernen.',
+    pdf: ['/assets/downloads/checkliste-pdf-schwaerzen.pdf', 'Checkliste (PDF)'],
+    art: '<span class="topic__art topic__art--sheet"><i></i><i class="k"></i><i></i><i class="m"></i><i class="k"></i><i></i></span>',
+  },
+];
+const topicBand = () => `<section class="topics" aria-labelledby="aktuell">
+        <h2 id="aktuell" class="topics__title">Aktuelle Themen</h2>
+        ${topics
+          .map((t) => `<article class="topic"><span aria-hidden="true">${t.art}</span><div>
+          <h3 class="topic__title"><a href="${t.path}">${t.title}</a></h3>
+          <p>${t.text}</p>
+          <p class="topic__links">${link(t.path, 'Ratgeber lesen')}<a class="tlink tlink--muted" href="${t.pdf[0]}">${t.pdf[1]}</a></p>
+        </div></article>`)
+          .join('')}
+      </section>`;
+
 // Hinweis über der Überschrift: nennt nur Apps, die tatsächlich bei Google Play erhältlich sind
 function kicker() {
   // Neueste App zuerst ankündigen, solange sie erhältlich ist
@@ -107,6 +135,7 @@ export default {
           ${btn('/studio/', 'Über das Studio', { variant: 'secondary', size: 'lg' })}
         </div>
       </div>
+      ${topicBand()}
       ${heroVisual()}
     </div>
   </div>
