@@ -1218,6 +1218,13 @@ figure > figcaption { margin-top: 18px; font-size: 0.86rem; line-height: 1.55; c
   .notice > div { display: contents; }
   .notice p:not(.notice__title), .notice .btn { grid-column: 1 / -1; }
   .notice .btn { justify-self: start; margin-top: 6px; }
+  /* FeWoCockpit am Smartphone: Google-Play-Button im ersten Bildschirm, Datenhinweis und Vorschriften danach */
+  .theme-fewocockpit .prodhero .phero__inner, .theme-fewocockpit .prodhero__grid > div { display: flex; flex-direction: column; }
+  .theme-fewocockpit .prodhero .actions { margin-top: 28px; }
+  .theme-fewocockpit .prodhero .note { order: 1; }
+  .theme-fewocockpit .prodhero .maker { order: 2; }
+  .theme-fewocockpit .prodhero .notice { order: 1; margin: 36px 0 0; }
+  .theme-fewocockpit .prodhero .factstrip { order: 2; }
 }
 
 /* ---------- Ausschnitt aus einem Original-Screenshot (ui.mjs peek) ---------- */
