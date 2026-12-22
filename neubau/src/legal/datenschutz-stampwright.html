@@ -1,0 +1,99 @@
+<!-- Datenschutzhinweis Stampwright (Fassung v04) | Stand: 22. Dezember 2026 -->
+<p>Stand: 22. Dezember 2026</p>
+
+<h2>1. Verantwortlicher</h2>
+<div class="card">
+  Manuel Petersson, handelnd unter der Geschäftsbezeichnung MP Digital Labs<br>
+  Splittenbrede 53, 33613 Bielefeld, Deutschland<br>
+  E-Mail: <a href="mailto:contact@mp-digital-labs.de">contact@mp-digital-labs.de</a><br>
+  Telefon: +49 521 48899170
+</div>
+
+<h2>2. Worum es geht</h2>
+<p>Dieser Hinweis gilt für die Windows-App <strong>Stampwright</strong> (Microsoft Store und Direktvertrieb) und den dazugehörigen <strong>Lizenzdienst</strong> von MP Digital Labs.</p>
+<p>Kurz gesagt:</p>
+<ul>
+  <li><strong>Ihre Dokumente bleiben auf Ihrem Computer.</strong> Stempeln, Schwärzen, Texterkennung (OCR), Verzeichnisse und Zusammenführen laufen vollständig lokal. Stampwright überträgt Dateiinhalte, Dateinamen und Ordnerpfade weder an uns noch an Dritte.</li>
+  <li><strong>Stampwright sendet keine Telemetrie</strong>, zeigt keine Werbung, verfolgt Sie nicht und braucht kein Benutzerkonto bei uns.</li>
+  <li>Eine Internetverbindung nutzt Stampwright <strong>nur für die Lizenzprüfung und den Kauf im Microsoft Store</strong>. Die Testversion braucht keine Verbindung.</li>
+  <li>Windows und der Microsoft Store können eigene Daten an Microsoft senden, zum Beispiel Fehlerberichte (Abschnitt 5).</li>
+</ul>
+
+<h2>3. Daten auf Ihrem Computer</h2>
+<p>Stampwright speichert unter <code>%LOCALAPPDATA%\MP Digital Labs\Stampwright\</code>:</p>
+<ul>
+  <li><strong>Einstellungen</strong> (<code>settings.json</code>), z. B. Stempelformat und -optionen, Titel des Anlagenverzeichnisses, nächste freie Nummer;</li>
+  <li><strong>Angaben zum letzten Lauf</strong> (<code>last-run.json</code>), damit „Rückgängig“ nur eigene, unveränderte Ausgaben entfernt; enthalten sind Dateipfade und Prüfsummen;</li>
+  <li><strong>Lizenzstatus</strong> (<code>license-m3.json</code>): Lizenz-ID, Geräte-ID, Gerätegeheimnis und die vom Lizenzdienst signierte Freigabe.</li>
+</ul>
+<p>Produktionsverzeichnisse (CSV/PDF) und Schwärzungsprotokolle legt Stampwright nur in dem Zielordner ab, den Sie wählen. Schwärzungsprotokolle enthalten Seite, Lage und Grund einer Schwärzung, nicht den geschwärzten Text.</p>
+<p>Einstellungen, Angaben zum letzten Lauf, Verzeichnisse und Protokolle verlassen Ihren Computer nicht. Welche Lizenzdaten übertragen werden, steht in Abschnitt 4. In der Fassung aus dem Microsoft Store legt Windows die drei Dateien in einem eigenen Bereich der App ab und entfernt sie bei der Deinstallation. Sonst löschen Sie sie, indem Sie den Ordner entfernen; vorher sollten Sie das Gerät in der Lizenzverwaltung abmelden, damit der Platz frei wird.</p>
+
+<h2>4. Lizenzprüfung über den Lizenzdienst</h2>
+<h3>Wann eine Verbindung entsteht</h3>
+<ul>
+  <li>bei der <strong>Aktivierung</strong> mit Lizenzschlüssel oder mit einem Store-Kauf,</li>
+  <li>bei der <strong>automatischen Verlängerung</strong> der Freigabe (die Freigabe gilt online 30 Tage; Stampwright verlängert sie, sobald die Restlaufzeit unter 20 Tagen liegt),</li>
+  <li>beim <strong>Abmelden</strong> eines Geräts und bei der Nutzung der <strong>Lizenzverwaltung</strong> (nur Administratoren).</li>
+</ul>
+<p>Öffnen Sie in der Hilfe einen Link zu unserer Website, startet Ihr Browser; dafür gilt die <a href="/datenschutz.html">Datenschutzerklärung der Website</a>.</p>
+<p>Ohne Internet können Sie Stampwright vollständig über eine <strong>Anfrage- und Antwortdatei</strong> freischalten; die Anfragedatei enthält dieselben Gerätedaten wie unten und wird von Ihnen selbst übertragen.</p>
+<h3>Welche Daten der Dienst erhält und speichert</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tabelle">
+<table class="lawtable">
+<thead><tr><th scope="col">Daten</th><th scope="col">Herkunft</th><th scope="col">Gespeichert beim Dienst</th></tr></thead>
+<tbody>
+<tr><td>Lizenzschlüssel, Admin-Schlüssel, Wiederherstellungscode</td><td>Ihre Eingabe</td><td>nur als Prüfwert (SHA-256), nie im Klartext</td></tr>
+<tr><td>Geräte-Prüfwert</td><td>in der App aus der Windows-Kennung <code>MachineGuid</code> berechnet (SHA-256); die Kennung selbst wird nicht übertragen</td><td>als weiterer, an die Lizenz gebundener Prüfwert</td></tr>
+<tr><td><strong>Gerätebezeichnung</strong></td><td>die Bezeichnung, die Sie im Lizenzfenster vor der Aktivierung selbst eintragen (Vorgabe „Computer“, später änderbar); der Windows-Computername wird <strong>nicht</strong> übertragen</td><td>ja</td></tr>
+<tr><td>Programmversion</td><td>App</td><td>ja</td></tr>
+<tr><td>Geräte-ID, Gerätegeheimnis</td><td>vom Dienst zufällig erzeugt</td><td>Geräte-ID ja, Gerätegeheimnis nur als Prüfwert</td></tr>
+<tr><td>Zeitpunkte von Aktivierung, Verlängerung und Abmeldung, Freigabedauer, Art (online/offline), Status</td><td>Dienst</td><td>ja</td></tr>
+<tr><td>Lizenzdaten: Lizenz-ID, Lizenznehmer (der beim Kauf angegebene Firmen- bzw. Kundenname; bei Store-Käufen „Microsoft Store“), Lizenzstufe, Zahl der Plätze, Status, Kaufweg</td><td>Kauf</td><td>ja</td></tr>
+<tr><td>Ereignisprotokoll (Aktion, Zeitpunkt, Geräte-ID)</td><td>Dienst</td><td>ja</td></tr>
+</tbody>
+</table>
+</div>
+<p>Der Lizenznehmer wird in der App angezeigt („Lizenziert für …“) und ist Teil der signierten Freigabe.</p>
+<p><strong>Nicht</strong> übertragen oder gespeichert werden: Dokumente, Dateinamen, Pfade, Inhalte, E-Mail-Adressen, Benutzernamen. IP-Adressen speichert und protokolliert der Dienst nicht; sie werden für den Verbindungsaufbau und die Missbrauchsabwehr vom Hosting-Anbieter verarbeitet (Abschnitt 6). Anfrageprotokolle des Anbieters sind ausgeschaltet.</p>
+<h3>Zweck und Rechtsgrundlage</h3>
+<p>Freischaltung und Einhaltung der erworbenen Lizenz (Zahl der Computer, Ersatzgeräte, Sperre nach Erstattung) und die Lizenzverwaltung durch Ihren Administrator: Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung). Schutz vor Missbrauch (Begrenzung von Fehlversuchen, Ereignisprotokoll): Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist die Absicherung des Lizenzmodells. Hat ein Unternehmen die Lizenz erworben, stützen wir die Verarbeitung der Gerätedaten seiner Beschäftigten ebenfalls auf Art. 6 Abs. 1 lit. f DSGVO; unser Interesse ist, die Lizenz des Unternehmens zu erfüllen.</p>
+<p>Das Auslesen der Windows-Kennung für den Geräte-Prüfwert und das Speichern des Lizenzstatus sind für die von Ihnen gewünschte Freischaltung unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Ohne diese Angaben lässt sich die Vollversion nicht freischalten; die Testversion funktioniert ohne sie.</p>
+<p><strong>Abmelden und Platzfreigabe:</strong> Meldet sich ein Computer ab, bleibt sein Platz belegt, bis die bereits ausgestellte Freigabe abgelaufen wäre (online höchstens 30 Tage, bei Offline-Freigabe höchstens 180 Tage); dafür bleibt sein Datensatz bis dahin bestehen. Derselbe Computer lässt sich jederzeit erneut aktivieren. Sofort frei wird ein Platz nur über die Ersatzfreigabe der Lizenzverwaltung.</p>
+<p>Die Entscheidung, ob Stampwright als Vollversion oder Testversion läuft, trifft die App automatisch anhand der Freigabe. Sie hat keine rechtliche Wirkung über die Lizenzvereinbarung hinaus.</p>
+
+<h2>5. Kauf über den Microsoft Store</h2>
+<p>Kaufen Sie „Solo“ im Microsoft Store, verarbeitet Microsoft Ihre Konto-, Kauf- und Zahlungsdaten als eigener Verantwortlicher (<a href="https://privacy.microsoft.com/de-de/privacystatement" rel="noopener">Datenschutzerklärung von Microsoft</a>). Wir erhalten von Microsoft keine Namen, E-Mail-Adressen oder Zahlungsdaten.</p>
+<p>Zur Bindung des Store-Kaufs an Ihre Lizenz fordert die App bei Microsoft einen <strong>Store-ID-Schlüssel</strong> an. Das ist ein von Microsoft ausgestellter, zeitlich begrenzter Nachweis Ihrer Käufe für diese App, der Sie gegenüber uns nur pseudonym kennzeichnet. Der Lizenzdienst fragt damit bei Microsoft ab, ob das Add-on gekauft wurde, und später, ob es erstattet wurde. Gespeichert werden ein Prüfwert der Kaufkennung und der Store-ID-Schlüssel bis zu seinem Ablauf; der Dienst erneuert ihn, solange die Lizenz genutzt wird.</p>
+<p><strong>Berichte von Microsoft:</strong> Microsoft stellt uns zusammengefasste Berichte über Downloads und Verkäufe bereit, zum Beispiel nach Land, sowie die öffentlichen Bewertungen. Stürzt die App ab, kann Windows je nach Ihren Diagnoseeinstellungen einen Fehlerbericht an Microsoft senden. Microsoft zeigt uns daraus technische Angaben: Art und Zeitpunkt des Fehlers, Programmversion, Gerätetyp und -modell, Windows-Version und die Liste der zuletzt ausgeführten Programmfunktionen. Bei Vorabversionen von Windows (Insider) kann eine Fehlerdatei hinzukommen, die auch Auszüge aus dem Arbeitsspeicher enthalten kann. Stampwright löst diese Berichte nicht aus und kann sie nicht abschalten; Sie steuern sie in den Windows-Einstellungen unter „Datenschutz und Sicherheit“. Wir nutzen die Berichte nur, um Fehler zu beheben (Art. 6 Abs. 1 lit. f DSGVO), versuchen nicht, Personen zu erkennen, und löschen darin enthaltene personenbezogene Daten spätestens nach 30 Tagen.</p>
+
+<h2>6. Hosting des Lizenzdienstes</h2>
+<p>Der Lizenzdienst läuft bei <strong>Cloudflare, Inc.</strong>, 101 Townsend St., San Francisco, CA 94107, USA, als Auftragsverarbeiter nach Art. 28 DSGVO (<a href="https://www.cloudflare.com/cloudflare-customer-dpa/" rel="noopener">Vertrag zur Auftragsverarbeitung</a>, <a href="https://www.cloudflare.com/gdpr/subprocessors/" rel="noopener">Unterauftragsverarbeiter</a>). Die Datenbank liegt im <strong>Rechtsraum EU</strong>. Zur Zustellung und Absicherung der Verbindungen verarbeitet Cloudflare technisch bedingt IP-Adressen und Verbindungsdaten, auch in Rechenzentren außerhalb der EU. Cloudflare beruft sich für Übermittlungen in die USA auf seine Zertifizierung nach dem EU-U.S. Data Privacy Framework (Angemessenheitsbeschluss der Europäischen Kommission). Entfällt diese Grundlage, gelten nach dem Vertrag die Standardvertragsklauseln der Europäischen Kommission; sie gelten auch für andere Länder ohne Angemessenheitsbeschluss. Zur Abwehr von Missbrauch begrenzt Cloudflare die Zahl der Anfragen je IP-Adresse (Art. 6 Abs. 1 lit. f DSGVO); die Adresse dient dabei nur als flüchtiger Zählschlüssel und wird vom Lizenzdienst weder gespeichert noch protokolliert.</p>
+
+<h2>7. Direktvertrieb (Lizenzen für mehrere Plätze)</h2>
+<p>Lizenzen für mehrere Plätze (Team und größer) verkaufen wir selbst, ausschließlich an Unternehmen und öffentliche Stellen, auf Anfrage und gegen Rechnung. Dafür verarbeiten wir Firma, Anschrift, Ansprechpartner, E-Mail-Adresse, gegebenenfalls Umsatzsteuer-Identifikationsnummer sowie Bestell-, Rechnungs- und Zahlungsdaten. Rechtsgrundlagen sind Art. 6 Abs. 1 lit. b DSGVO (Vertrag), bei Ansprechpartnern Art. 6 Abs. 1 lit. f DSGVO (Abwicklung mit Ihrem Unternehmen) und für Rechnungen Art. 6 Abs. 1 lit. c DSGVO (gesetzliche Aufbewahrung). Empfänger sind unser Kreditinstitut und, soweit erforderlich, Steuerberatung und Finanzbehörden. In den Lizenzdienst übernehmen wir daraus nur Lizenznehmer, Lizenzstufe und Zahl der Plätze.</p>
+
+<h2>8. Support per E-Mail</h2>
+<p>Schreiben Sie uns, verarbeiten wir Ihre Angaben zur Bearbeitung der Anfrage (Art. 6 Abs. 1 lit. b oder f DSGVO). Unsere E-Mails laufen über den Weiterleitungsdienst ImprovMX und ein Postfach bei Google Gmail; Einzelheiten, auch zur Übermittlung in die USA, stehen in Abschnitt 3 der <a href="/datenschutz.html">Datenschutzerklärung der Website</a>. Senden Sie uns bitte keine vertraulichen Dokumente.</p>
+
+<h2>9. Speicherdauer</h2>
+<ul>
+  <li><strong>Lizenzdaten</strong> (Lizenz-ID, Lizenznehmer, Stufe, Plätze, Status, Kaufweg) und das Kauf- und Statusprotokoll: solange die Lizenz besteht, <strong>unabhängig von der letzten Nutzung</strong>. Lizenzen gelten unbefristet, und wir haben zugesagt, sie auch bei einer Einstellung des Dienstes nutzbar zu halten. Eine Erstattung oder Sperre bleibt dadurch dauerhaft wirksam.</li>
+  <li><strong>Gerätedaten</strong> (Prüfwert, Gerätebezeichnung, Programmversion, Zeiten) und das <strong>Aktivierungs- und Verwaltungsprotokoll</strong>: werden <strong>12 Monate nach Ende der Freigabe</strong> bzw. nach Abmeldung oder Widerruf automatisch gelöscht (täglicher Lauf). Grund: Wir müssen Gerätewechsel, Platzstreitigkeiten und Supportfälle über einen Jahreszyklus nachvollziehen können; die Ersatzfreigaben zählen ebenfalls je zwölf Monate. Eine Aktivierung ist danach jederzeit neu möglich, die Lizenz bleibt gültig.</li>
+  <li><strong>Store-ID-Schlüssel:</strong> wird bei Erstattung oder Sperre der Lizenz sofort gelöscht und für eine beendete Lizenz nicht mehr gespeichert; nach seinem Ablauf wird er spätestens am folgenden Tag gelöscht. Die App liefert bei Bedarf einen neuen Nachweis.</li>
+  <li><strong>Zähler für Fehlversuche:</strong> ein Tag.</li>
+  <li><strong>Sicherungskopien der Lizenzdatenbank:</strong> verschlüsselt; sie werden 90 Tage aufbewahrt und danach ersetzt, damit auch Sicherungen keine Gerätedaten länger als 12 Monate plus diese Frist enthalten. Wird eine Sicherung wiedereingespielt, läuft der Löschlauf sofort.</li>
+  <li><strong>Auf Verlangen früher:</strong> Gerätebezeichnung, Programmversion, Store-ID-Schlüssel und Aktivierungsprotokoll Ihrer Lizenz löschen wir auf Anfrage (Abschnitt 10) sofort; Einträge mit noch laufender Freigabe bleiben ohne Bezeichnung bis zu deren Ende bestehen, damit der Platz nicht vorzeitig frei wird, und werden danach innerhalb eines Tages gelöscht, sofern der Computer die Lizenz seit Ihrer Anfrage nicht weiter genutzt hat. Nutzen Sie die Lizenz weiter, entstehen Programmversion und (bei Store-Käufen) Store-ID-Schlüssel mit der nächsten Verlängerung neu. Über die Löschung bleibt ein Vermerk mit dem Zeitpunkt bestehen, ohne Gerätedaten. Einträge über genutzte Ersatzfreigaben bleiben ohne Gerätebezug bis zu ihrer regulären Löschung nach zwölf Monaten erhalten, weil sie für das Kontingent zählen.</li>
+  <li><strong>Rechnungen und Geschäftspost</strong> aus dem Direktvertrieb: nach § 147 der Abgabenordnung acht Jahre (Rechnungen und Buchungsbelege) bzw. sechs Jahre (Geschäftsbriefe), jeweils ab dem Ende des Kalenderjahres.</li>
+</ul>
+
+<h2>10. Ihre Rechte</h2>
+<p>Sie haben nach Maßgabe der DSGVO das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21). Wenden Sie sich dazu an die Adresse in Abschnitt 1. Für Anfragen zu einer Lizenz nennen Sie bitte die Lizenz-ID.</p>
+<p>Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren, z. B. bei der für uns zuständigen Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen.</p>
+
+<h2>11. Sicherheit</h2>
+<p>Verbindungen zum Lizenzdienst sind verschlüsselt (HTTPS). Freigaben sind digital signiert und werden in der App offline geprüft. Schlüssel und Geheimnisse speichert der Dienst nur als Prüfwerte.</p>
+
+<h2>12. Änderungen</h2>
+<p>Ändert sich die Verarbeitung, passen wir diesen Hinweis an. Es gilt die jeweils auf <a href="/datenschutz-stampwright.html">https://mp-digital-labs.de/datenschutz-stampwright.html</a> veröffentlichte Fassung.</p>
+<style>.lawtable{width:100%;min-width:30rem;border-collapse:collapse;font-size:.93rem;line-height:1.55}.lawtable th,.lawtable td{padding:10px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.lawtable th{font-weight:600;color:var(--ink)}.lawtable tr:last-child td{border-bottom:0}.prose code{overflow-wrap:anywhere}</style>
