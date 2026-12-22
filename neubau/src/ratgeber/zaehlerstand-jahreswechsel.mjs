@@ -7,9 +7,9 @@ export default {
   order: 1,
   topic: 'Zählerstände',
   icon: 'calendar',
-  title: 'Zählerstand zum Jahreswechsel ablesen: Checkliste',
+  title: 'Zählerstand zum Jahreswechsel: Stromzähler am 31.12. ablesen',
   description:
-    'Strom, Gas und Wasser zum 31.12. richtig ablesen: Checkliste, Foto-Tipp und was Sie bei der Meldung an den Versorger beachten sollten.',
+    'Checkliste in fünf Schritten für Strom, Gas und Wasser: welche Ziffern zählen, was 1.8.0 beim digitalen Zähler bedeutet und warum ein Foto hilft.',
   h1: 'Zählerstand zum Jahreswechsel ablesen – so geht es richtig',
   cardTitle: 'Zählerstand zum Jahreswechsel ablesen',
   lead: 'Viele Versorger und Vermieter fragen zum Jahreswechsel nach Ihrem Zählerstand. Mit einem genauen Stand und einem Foto als Beleg vermeiden Sie Schätzungen und Rückfragen.',
