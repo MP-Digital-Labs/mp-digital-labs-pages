@@ -28,7 +28,7 @@ const faqs = [
   ['Wann erscheint Stampwright?', 'Ein Termin steht noch nicht fest. Das Programm wird derzeit geprüft und überarbeitet. Es erscheint erst, wenn diese Arbeit abgeschlossen ist.'],
   ['Was wird Stampwright kosten?', 'Der Preis steht noch nicht fest. Wir nennen ihn mit der Veröffentlichung.'],
   ['Auf welchen Rechnern läuft es?', 'Vorgesehen sind Windows 10 und Windows 11 in der 64-Bit-Fassung. Die Oberfläche gibt es auf Deutsch und Englisch.'],
-  ['Werden meine Dokumente in eine Cloud geladen?', 'Nein. Stampwright verarbeitet Dokumente auf dem eigenen Rechner, auch die Texterkennung. Eine Internetverbindung ist nur für die Lizenzprüfung vorgesehen. Dokumentinhalte werden dabei nicht übertragen.'],
+  ['Werden meine Dokumente in eine Cloud geladen?', 'Nein. Stampwright verarbeitet Dokumente auf dem eigenen Rechner, auch die Texterkennung. Eine Internetverbindung ist für Kauf und Lizenzprüfung vorgesehen. Dabei werden Lizenz- und Gerätedaten übertragen, keine Dokumentinhalte.'],
   ['Garantiert Stampwright eine vollständige Schwärzung?', 'Nein. Kein Programm erkennt zuverlässig jede vertrauliche Angabe. Stampwright soll das Entfernen und Finden erleichtern und auf Seiten hinweisen, die Sie selbst durchsehen müssen. Die Kontrolle vor der Weitergabe bleibt bei Ihnen.'],
   ['Kann ich vorab testen?', 'Zurzeit gibt es keine öffentliche Testfassung. Beschreiben Sie uns gern Ihren Anwendungsfall, dann melden wir uns, sobald sich das ändert.'],
 ];
