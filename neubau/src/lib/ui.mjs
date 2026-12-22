@@ -11,6 +11,8 @@ const ICONS = {
   chevron: '<path d="m6 9 6 6 6-6"/>',
   check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
+  cross: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+  stamp: '<path d="M9.5 13.5c.8-1.6.9-3 .3-4.8a3.3 3.3 0 1 1 4.4 0c-.6 1.8-.5 3.2.3 4.8"/><path d="M6.5 13.5h11a1.5 1.5 0 0 1 1.5 1.5v2.5H5V15a1.5 1.5 0 0 1 1.5-1.5zM5 20.5h14"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
   pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
   offline: '<path d="M3 3l18 18"/><path d="M8.5 6.4A6 6 0 0 1 17.6 10 4 4 0 0 1 20 17.2M17 18H7a5 5 0 0 1-1.6-9.7"/>',
@@ -109,13 +111,17 @@ export function status(s) {
     // Vorübergehend nicht erhältlich: Punkt in Bernstein statt Grün (vorhandener Farbwert --pro)
     return '<span class="status status--paused" style="--ok:var(--pro)"><span class="status__dot"></span>In Überarbeitung</span>';
   }
+  if (s === 'qa') {
+    // Noch nicht erhältlich, in der Qualitätssicherung (Stampwright)
+    return '<span class="status status--qa" style="--ok:var(--pro)"><span class="status__dot"></span>In Qualitätssicherung</span>';
+  }
   return s === 'live'
     ? '<span class="status status--live"><span class="status__dot"></span>Veröffentlicht</span>'
     : '<span class="status status--dev"><span class="status__dot"></span>In Entwicklung</span>';
 }
 
 // Status einer veröffentlichten App unter Berücksichtigung vorübergehender Nichtverfügbarkeit
-export const appStatus = (app) => status(app.available ? app.status : 'paused');
+export const appStatus = (app) => status(app.status === 'qa' ? 'qa' : app.available ? app.status : 'paused');
 
 // Hinweis „vorübergehend nicht erhältlich“ im vorhandenen Hinweis-Stil; leer, wenn verfügbar
 export function availabilityNote(app, { style = '' } = {}) {

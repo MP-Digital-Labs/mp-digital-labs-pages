@@ -2,13 +2,15 @@
 // Ergebnisse liegen versioniert unter src/static/assets/downloads/.
 //
 // Aufruf: node scripts/render-vorlagen.mjs   (nur bei inhaltlichen Änderungen)
+// Einzelne Vorlage: VORLAGEN_ONLY=checkliste node scripts/render-vorlagen.mjs
 
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, writeFileSync, existsSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { QR } from './qr-codes.mjs';
+import { CHECKLIST } from '../src/lib/dokumentgrafik.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'src', 'static', 'assets', 'downloads');
@@ -184,11 +186,38 @@ ${range(ROWS).map((i) => (z[i] ? `<tr><td>${z[i][0]}</td><td>${z[i][1]}</td><td>
 <div class="foot">${qr(kkUrl)}<div><b>Vorlage von Kabinenkasse · mp-digital-labs.de</b><br>Alle Beträge sind Beispiele. Legt sie im Team gemeinsam fest.</div></div></div>`
   ).join('');
 
+/* ---------- Checkliste PDF schwärzen ---------- */
+const checkliste =
+  base('Checkliste: geschwärzte Dokumente weitergeben', `
+@page{size:A4 portrait;margin:0}
+.page{width:210mm;height:297mm;padding:15mm 18mm 10mm}
+h1{font-size:23pt;color:#16305e;line-height:1.15}
+.sub{margin-top:2mm;font-size:10.5pt;line-height:1.45;color:#51607a;max-width:150mm}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:4mm 10mm;margin:7mm 0 6mm;font-size:8.5pt;color:#51607a}
+.f div{border-bottom:.3mm solid #7d8aa3;padding-bottom:5.5mm}
+.c th{font-size:8pt;font-weight:500;color:#51607a;padding-bottom:1.2mm;width:22mm}
+.c th:first-child{width:auto;text-align:left}
+.c .h td{padding:4mm 0 1.6mm;font-family:Sora;font-size:12pt;font-weight:500;color:#16305e;border-bottom:.5mm solid #16305e}
+.c .i td{height:9.4mm;border-bottom:.2mm solid #c3ccdc;font-size:10pt;line-height:1.35;padding:1.2mm 4mm 1.2mm 0}
+.c .i td+td{text-align:center;padding:0}
+.x{display:inline-block;width:4.6mm;height:4.6mm;border:.35mm solid #16305e;border-radius:.6mm;vertical-align:middle}
+.s{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:15mm;font-size:8.5pt;color:#51607a}.s div{border-top:.3mm solid #7d8aa3;padding-top:1.4mm}
+.foot{line-height:1.5}
+`) +
+  `<div class="page"><h1>Geschwärzte Dokumente weitergeben</h1>
+<p class="sub">Zwölf Punkte für jede Datei, die Ihr Haus verlässt. Bearbeitung und Kontrolle übernehmen am besten zwei verschiedene Personen.</p>
+<div class="f"><div>Dokument oder Vorgang</div><div>Empfänger</div></div>
+<table class="c"><thead><tr><th></th><th>Bearbeitung</th><th>Kontrolle</th></tr></thead><tbody>
+${CHECKLIST.map(([t, items]) => `<tr class="h"><td colspan="3">${t}</td></tr>${items.map((i) => `<tr class="i"><td>${i}</td><td><span class="x"></span></td><td><span class="x"></span></td></tr>`).join('')}`).join('')}</tbody></table>
+<div class="s"><div>Bearbeitet: Datum, Name</div><div>Kontrolliert: Datum, Name</div></div>
+<div class="foot"><div><b>mp-digital-labs.de/ratgeber/pdf-schwaerzen</b><br>Technische Arbeitshilfe von MP Digital Labs, Stand Dezember 2026. Sie ersetzt keine rechtliche Beurteilung im Einzelfall.</div></div></div>`;
+
 /* ---------- Ausgabe ---------- */
 const jobs = [
+  ['checkliste-pdf-schwaerzen.pdf', checkliste],
   [`belegungsplan-ferienwohnung-${YEAR}.pdf`, plan],
   ['strafenkatalog-mannschaftskasse.pdf', katalog],
-];
+].filter(([name]) => !process.env.VORLAGEN_ONLY || name.includes(process.env.VORLAGEN_ONLY));
 const tmp = mkdtempSync(path.join(tmpdir(), 'mpdl-vorlagen-'));
 try {
   for (const [name, html] of jobs) {
@@ -200,6 +229,9 @@ try {
         '--virtual-time-budget=2000', '--no-pdf-header-footer', `--print-to-pdf=${path.join(out, name)}`, pathToFileURL(page).href],
       { stdio: 'ignore', timeout: 60000 }
     );
+    // Browserkennung in den Dokumenteigenschaften durch gleich langen Text ersetzen (Dateiaufbau bleibt gültig)
+    const pdf = readFileSync(path.join(out, name), 'latin1');
+    writeFileSync(path.join(out, name), pdf.replace(/\/Creator \((Mozilla.*)\)(?=\s)/, (m, s) => `/Creator (${'MP Digital Labs'.padEnd(s.length)})`), 'latin1');
     if (process.env.VORLAGEN_HTML) writeFileSync(path.join(process.env.VORLAGEN_HTML, name.replace('.pdf', '.html')), html);
     console.log('✓', name);
   }

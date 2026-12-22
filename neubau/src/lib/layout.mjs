@@ -28,7 +28,7 @@ function megaMenu() {
   return `<div class="mega" id="menu-apps" hidden>
     <div class="mega__inner">
       <div class="mega__apps">
-        ${[...live, game]
+        ${[...live, game, APPS.stampwright]
           .map(
             (a) => `<a class="mega__app" href="${a.path}">
               ${appIcon(a, 44)}
@@ -72,6 +72,7 @@ function header(path) {
         <li><a href="${APPS.fewocockpit.path}">${appIcon(APPS.fewocockpit, 36)}<span>${APPS.fewocockpit.name}</span></a></li>
         <li><a href="${APPS.kabinenkasse.path}">${appIcon(APPS.kabinenkasse, 36)}<span>${APPS.kabinenkasse.name}</span></a></li>
         <li><a href="${APPS.fuelandfortune.path}">${appIcon(APPS.fuelandfortune, 36)}<span>${APPS.fuelandfortune.short}</span></a></li>
+        <li><a href="${APPS.stampwright.path}">${appIcon(APPS.stampwright, 36)}<span>${APPS.stampwright.name} <small>in Vorbereitung</small></span></a></li>
         <li><a href="/apps/">${icon('layers')}<span>Alle Apps</span></a></li>
       </ul>
       <p class="mnav__label">Unternehmen</p>
@@ -120,6 +121,7 @@ function footer() {
           [APPS.fewocockpit.name, APPS.fewocockpit.path],
           [APPS.kabinenkasse.name, APPS.kabinenkasse.path],
           [APPS.fuelandfortune.short, APPS.fuelandfortune.path],
+          [`${APPS.stampwright.name} (in Vorbereitung)`, APPS.stampwright.path],
           ['Alle Apps', '/apps/'],
         ])}
         ${col('Unternehmen', [
