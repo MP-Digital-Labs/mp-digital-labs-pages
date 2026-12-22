@@ -18,6 +18,12 @@
       "sha256": "94d502437b980aedf87f855b5d814de0700e7468e0234c49c1dbe2bc8c80eff3",
       "quelle": "Eigene Aufnahme des Entwicklungsstands 046f9ba vom 22.12.2026, Ausschnitt 896,1026 bis 2056,1558",
       "quelleSha256": "98c06df5c2771ec68ca8795cea744b4958bd93f1eabe4c56e933c66699056d0f"
+    },
+    {
+      "datei": "Checkliste_Ansicht.png",
+      "sha256": "1ae4434b5dceec9647662029a9faa50843b91522c951c6fdadc29348bf90c286",
+      "quelle": "Oberer Teil der eigenen Druckvorlage assets/downloads/checkliste-pdf-schwaerzen.pdf",
+      "quelleSha256": "a26ef79323ccda9fe25a8e9ca5e590e8ce1917cd56f64855de6c0fac56a1f59c"
     }
   ]
 }

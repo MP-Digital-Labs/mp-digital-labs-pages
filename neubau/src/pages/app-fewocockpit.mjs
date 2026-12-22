@@ -1,6 +1,5 @@
 import { SITE, APPS } from '../lib/site.mjs';
-import { guidesFor } from '../lib/ratgeber.mjs';
-import { icon, btn, link, sectionHead, appIcon, appStatus, facts, faq, faqLd, featureGrid, breadcrumbs, playButton, ctaBand, shot, gallery, guideList, plans, proTag, mark } from '../lib/ui.mjs';
+import { icon, btn, link, sectionHead, appIcon, appStatus, facts, faq, faqLd, featureGrid, breadcrumbs, playButton, ctaBand, shot, gallery, plans, proTag, mark } from '../lib/ui.mjs';
 
 const app = APPS.fewocockpit;
 const crumbs = [['Start', '/'], ['Apps', '/apps/'], [app.name, app.path]];
@@ -63,6 +62,14 @@ export default {
   <div class="aura" aria-hidden="true"></div>
   <div class="wrap phero__inner">
     ${breadcrumbs(crumbs)}
+    <aside class="notice" aria-label="Neue Vorschriften 2027 für Ferienwohnungen">
+      ${icon('alert')}
+      <div>
+        <p class="notice__title">Neue Vorschriften 2027 für Ferienwohnungen</p>
+        <p>Bielefeld, Hürth und Lahr führen eine Übernachtungssteuer ein, einige Städte verlangen eine Registrierungsnummer im Inserat. Für die neue Steuer ist ${app.name} noch nicht ausgelegt.</p>
+      </div>
+      ${btn('/ratgeber/uebernachtungssteuer-ferienwohnung/', 'Zum Ratgeber', { variant: 'secondary', size: 'sm' })}
+    </aside>
     <div class="prodhero__grid">
       <div>
         <div class="prodhero__id">${appIcon(app, 72)}<div><span class="prodhero__cat">${app.category}</span>${appStatus(app)}</div></div>
@@ -140,18 +147,10 @@ export default {
   </div>
 </section>
 
-${guideList(guidesFor(app.key), {
-  index: '05',
-  label: 'Ratgeber',
-  id: 'ratgeber',
-  title: 'Neu ab 2027: Übernachtungssteuer.',
-  lead: 'Bielefeld und Hürth führen sie zum 1. Januar 2027 ein, auch für Ferienwohnungen. Unser Ratgeber zeigt Fristen und Rechenbeispiele. Dazu gibt es einen Belegungsplan 2027 zum Ausdrucken.',
-})}
-
 <section class="section section--alt" aria-labelledby="daten">
   <div class="wrap split">
     <div class="reveal">
-      ${sectionHead({ index: '06', label: 'Datenschutz', id: 'daten', title: 'Buchungs- und Gästedaten bleiben bei Ihnen.', cls: 'shead--stack' })}
+      ${sectionHead({ index: '05', label: 'Datenschutz', id: 'daten', title: 'Buchungs- und Gästedaten bleiben bei Ihnen.', cls: 'shead--stack' })}
       <div class="body-copy">
         <p>${app.name} speichert alle Buchungs- und Gästedaten <strong>lokal auf Ihrem Gerät</strong>. Es gibt kein Konto, keine Werbung, kein Tracking und keinen eigenen Server von MP Digital Labs. Sicherungen speichern Sie selbst, wo Sie möchten.</p>
         <p>Internet braucht die App nur für den Kauf von Pro über Google Play und für den Abruf der Portal-Kalender. Die Google-Play-Bibliothek kann dabei technische Diagnosedaten an Google übertragen, keine Buchungs- oder Gästedaten.</p>

@@ -98,6 +98,19 @@ export default {
   </div>
 </section>
 
+<section class="section swfree-section" aria-labelledby="ratgeber">
+  <div class="wrap">
+    <div class="swfree night">
+      <div class="swfree__copy">
+        <h2 id="ratgeber" class="shead__title">Kostenlos: Ratgeber und Checkliste zum Schwärzen.</h2>
+        <p>Der Ratgeber zeigt an einem Beispiel zum Ausprobieren, warum ein schwarzer Balken nicht genügt. Die Checkliste führt in zwölf Punkten bis zur Weitergabe, mit Feldern für Bearbeitung und Kontrolle.</p>
+        <div class="actions">${btn(guide.path, 'Ratgeber lesen')}${btn('/assets/downloads/checkliste-pdf-schwaerzen.pdf', 'Checkliste als PDF', { variant: 'secondary', iconName: 'doc' })}</div>
+      </div>
+      <a class="swfree__sheet" href="/assets/downloads/checkliste-pdf-schwaerzen.pdf" aria-label="Checkliste „Geschwärzte Dokumente weitergeben“ als PDF öffnen">${pic('sw-checkliste', 900, 760, 480, '')}</a>
+    </div>
+  </div>
+</section>
+
 <section class="section" aria-labelledby="arbeitsgaenge">
   <div class="wrap">
     <header class="shead"><div class="shead__main"><h2 id="arbeitsgaenge" class="shead__title">Drei Arbeitsgänge, die zusammengehören.</h2></div><p class="shead__lead">Bisher brauchen viele dafür mehrere Programme und eine Liste von Hand. Stampwright soll den Weg vom Original zur weitergabefertigen Mappe in einem Durchgang abbilden. Ihre Originale werden dabei nur gelesen, gearbeitet wird immer in Kopien.</p></header>
@@ -166,14 +179,6 @@ export default {
       subject: 'Stampwright: Anfrage',
       body: mailBody,
     })}
-  </div>
-</section>
-
-<section class="section" aria-labelledby="ratgeber">
-  <div class="wrap swguide">
-    <h2 id="ratgeber" class="shead__title">Geschwärzte Dateien prüfen können Sie schon heute.</h2>
-    <div><p>Unser Ratgeber zeigt an einem Beispiel zum Ausprobieren, warum ein schwarzer Balken nicht genügt, und führt in zwölf Punkten bis zur Weitergabe. Die Checkliste gibt es zum Ausdrucken.</p>
-    <div class="actions">${link(guide.path, 'PDF richtig schwärzen')}${link('/assets/downloads/checkliste-pdf-schwaerzen.pdf', 'Checkliste als PDF', 'tlink tlink--muted')}</div></div>
   </div>
 </section>
 `,
