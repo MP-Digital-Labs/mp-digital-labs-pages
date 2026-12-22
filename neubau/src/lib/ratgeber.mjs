@@ -17,7 +17,7 @@ import { readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { SITE, APPS, PRODUCTS, audienceOf } from './site.mjs';
-import { icon, esc, btn, appIcon, appStatus, breadcrumbs, playButton, faq, faqLd, guideCard, checklist, link } from './ui.mjs';
+import { icon, esc, btn, appIcon, appStatus, breadcrumbs, playButton, faq, faqLd, guideCard, checklist, link, titleCls } from './ui.mjs';
 import { TOOLS, toolBlock, DISCLAIMER } from './rechner.mjs';
 
 const srcDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -206,7 +206,7 @@ function page(g) {
   <div class="wrap phero__inner">
     ${breadcrumbs(crumbs)}
     ${g.stage ? '' : `<p class="eyebrow">${g.coll.label} · ${g.topic || app.category}</p>`}
-    <h1 id="page-title" class="phero__title" style="max-width:20em">${g.h1}</h1>
+    <h1 id="page-title" class="${titleCls(g.h1)}" style="max-width:20em">${g.h1}</h1>
     <p class="lead" style="max-width:40em">${g.lead}</p>
     ${
       isTool

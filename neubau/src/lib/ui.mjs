@@ -98,6 +98,9 @@ export function eyebrow(_index, label) {
   return `<p class="eyebrow">${label}</p>`;
 }
 
+/** Klasse der Hauptüberschrift; sehr lange Wörter laufen sonst auf schmalen Smartphones aus dem Bild. */
+export const titleCls = (h1) => `phero__title${/\p{L}{19,}/u.test(h1) ? ' phero__title--lang' : ''}`;
+
 export function proTag() {
   return '<span class="pro-tag">Pro</span>';
 }

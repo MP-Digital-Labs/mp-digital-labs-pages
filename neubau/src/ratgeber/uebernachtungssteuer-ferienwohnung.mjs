@@ -5,8 +5,8 @@
 // vom 19.12.2026 (§§ 6, 7, 12, 13, 15). Hürth: Satzung vom 29.09.2026 und FAQ der Stadt. Lahr: Satzung, öffentlich
 // bekannt gemacht am 04.11.2026. München: Satzung (ZeS, § 5a) und Infoblatt des Sozialreferats, Starttermin laut
 // Bundesnetzagentur geplant. Bei Änderungen nachziehen, vor allem München ab 20.01.2027.
-// App-Aussagen belegt durch Store-Text und App-Code FeWoCockpit 1.0.0: ein Kurtaxe-Satz je Unterkunft ohne Startdatum.
-// Bis eine Version mit Startdatum verfügbar ist, die App hier nicht für die Steuer empfehlen.
+// App-Aussagen belegt durch Store-Text und App-Code FeWoCockpit 1.0.1 (live seit 22.12.2026): feste Beträge mit Startdatum.
+// Nicht behaupten: prozentuale Abgaben, Steueranmeldung durch die App, „passend für jede Gemeinde“, unterstützte Städte.
 
 import { btn } from '../lib/ui.mjs';
 
@@ -189,10 +189,10 @@ export default {
     title: 'Lieber auf dem Smartphone? Belegungsplan mit FeWoCockpit',
     tocTitle: 'Belegungsplan auf dem Smartphone',
     kicker: 'Android-App von MP Digital Labs',
-    text: 'Mit FeWoCockpit führen Sie Belegungsplan, Buchungen und Zahlungen auf Ihrem Android-Gerät. <strong>Für die neue Übernachtungssteuer ist die App noch nicht ausgelegt:</strong> Das Feld „Kurtaxe“ kennt je Unterkunft nur einen festen Satz ohne Startdatum. Tragen Sie dort die Steuer ein, ändern sich auch die Beträge bereits gespeicherter Buchungen.',
+    text: 'Mit FeWoCockpit führen Sie Belegungsplan, Buchungen und Zahlungen auf Ihrem Android-Gerät. Ab Version 1.0.1 hinterlegen Sie den Satz Ihrer Gemeinde mit Startdatum, getrennt für Erwachsene und Kinder. Die App berechnet daraus den Betrag je Buchung. Für eine Unterkunft ist das kostenlos; die Quartalsauswertung gehört zu Pro.',
     free: ['eine Unterkunft mit vollständigem Belegungsplan', 'Buchungen, Gäste und Zahlungen an einem Ort', 'Buchungsbestätigung per WhatsApp, E-Mail oder SMS'],
-    pro: ['mehrere Unterkünfte in einem Kalender', 'Buchungen als CSV-Tabelle mit Nächten, Erwachsenen und Kindern'],
-    note: 'Unser Rat: Halten Sie die Steuer vorerst getrennt fest, zum Beispiel in der Buchungsliste unserer Druckvorlage. Befreiungen einzelner Gäste und eine Auswertung nach Quartalen bietet die App nicht, und die Steuererklärung geben Sie selbst ab.',
+    pro: ['mehrere Unterkünfte in einem Kalender', 'Quartalsauswertung mit Übernachtungen und Betrag, auch als CSV', 'Buchungen als CSV-Tabelle mit Nächten, Erwachsenen und Kindern'],
+    note: 'Welcher Satz gilt und wer befreit ist, steht in der Satzung Ihrer Stadt. Prozentuale Abgaben berechnet die App nicht, und die Steuererklärung geben Sie selbst ab.',
     cta: 'FeWoCockpit ist für eine Unterkunft kostenlos. Pro ist ein einmaliger Kauf, kein Abo.',
   },
   faq: [

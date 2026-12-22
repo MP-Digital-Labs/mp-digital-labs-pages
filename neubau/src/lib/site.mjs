@@ -231,20 +231,20 @@ export const APPS = {
     icon: '/assets/img/apps/fw-icon-192.webp',
     img: 'fw',
     storeName: 'FeWoCockpit: Belegungsplan',
-    // Store-Screenshots 1.0.0 aus dem öffentlichen Google-Play-Eintrag (de-DE, Stand 16. Dezember 2026),
-    // Reihenfolge wie im Eintrag; Format 1080 × 2340 (deshalb eigenes Seitenverhältnis)
+    // Store-Screenshots aus dem öffentlichen Google-Play-Eintrag (de-DE, Stand 22. Dezember 2026, Version 1.0.1);
+    // Bild 4 und 7 neu mit 1.0.1. Format 1080 × 2340 (deshalb eigenes Seitenverhältnis)
     screenshots: [
       'Wechseltage: wer abreist, wer ankommt, was offen ist',
       'Gäste und Stammgäste auf einen Blick',
       'Belegungsplan für alle Unterkünfte',
-      'Pro: einmal kaufen, kein Abo',
+      'Quartalsauswertung für die Kurtaxe (Pro)',
       'Portal-Kalender im Belegungsplan',
       'Buchung mit Preis, Zahlungen und Reinigung',
       'Einnahmen je Monat und Unterkunft',
     ],
     shotRatio: [480, 1040],
     status: 'live',
-    // Produktion seit 16.12.2026 (1.0.0, Code 1), 173 Länder
+    // Produktion seit 16.12.2026, aktuell 1.0.1 (Code 2) seit 22.12.2026, 173 Länder
     available: true,
     category: 'Vermietung & Ferienwohnung',
     tagline: 'Der Belegungsplan für private Vermieter.',
@@ -252,7 +252,7 @@ export const APPS = {
       'Belegungsplan, Buchungen, Gäste und Zahlungen für private Vermieter von Ferienwohnungen – lokal auf dem Gerät, ohne Konto und ohne Abo.',
     offer: { free: 'eine Unterkunft mit vollständigem Belegungskalender', pro: 'mehrere Unterkünfte, Portal-Kalender, Einnahmen und Exporte' },
     peek: ['fw-shot-3', 480, 941, '480 / 1040', 128, 0, 6],
-    // Geprüft am 16. Dezember 2026 gegen den veröffentlichten Google-Play-Eintrag 1.0.0 (de-DE),
+    // Geprüft am 22. Dezember 2026 gegen den veröffentlichten Google-Play-Eintrag 1.0.1 (de-DE); Preis und Umfang der kostenlosen Fassung:
     // App-Code (release/1.0.0: Ausgaben.unterkuenfteKostenlos = 1), Pro-Screenshot und Preisnachweis
     // (Releases\FeWoCockpit-DE\1.0.0+1\VEROEFFENTLICHUNG.md: 39,95 € in Deutschland).
     pricing: {
@@ -268,6 +268,7 @@ export const APPS = {
         'mehrere Unterkünfte in einem Kalender',
         'Portal-Kalender per iCal übernehmen (nur lesend)',
         'Einnahmen je Monat und Unterkunft, Auslastung, Kurtaxe',
+        'Quartalsauswertung für Kurtaxe oder Übernachtungssteuer, auch als CSV',
         'Reinigungsplanung mit Erledigt-Haken',
         'Exporte: Buchungen als CSV, Belegung als Kalenderdatei',
         'Saisonpreise für Ferien und Feiertage',

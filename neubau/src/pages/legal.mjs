@@ -4,7 +4,7 @@
 // werden nur in das neue Layout eingebettet. URLs bleiben exakt erhalten.
 
 import { APPS } from '../lib/site.mjs';
-import { icon, breadcrumbs, appIcon } from '../lib/ui.mjs';
+import { icon, breadcrumbs, appIcon, titleCls } from '../lib/ui.mjs';
 
 const DOCS = [
   { key: 'impressum', path: '/impressum/', title: 'Impressum', h1: 'Impressum', nav: 'Impressum', noindex: false,
@@ -113,7 +113,7 @@ const pages = DOCS.map((doc) => {
   <div class="wrap phero__inner">
     ${breadcrumbs(crumbs)}
     <p class="eyebrow">Rechtliches</p>
-    <h1 id="page-title" class="phero__title" style="max-width:16em">${doc.h1}</h1>
+    <h1 id="page-title" class="${titleCls(doc.h1)}" style="max-width:16em">${doc.h1}</h1>
   </div>
 </section>
 <section class="section section--alt" style="padding-top:clamp(2.5rem,4vw,4rem)">
