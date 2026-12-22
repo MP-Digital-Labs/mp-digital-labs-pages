@@ -280,7 +280,7 @@ export const APPS = {
     support: '/support/#kabinenkasse',
     play: 'https://play.google.com/store/apps/details?id=de.mpdigitallabs.kabinenkasse',
     utm: 'kk',
-    utmPeriod: '202701', // Produktseite geht erst 2027 online (z. B. kk_produktseite_202701)
+    utmPeriod: '202701', // Kampagnenzeitraum Januar 2027 (z. B. kk_produktseite_202701)
     packageId: 'de.mpdigitallabs.kabinenkasse',
     icon: '/assets/img/apps/kk-icon-192.webp',
     img: 'kk',

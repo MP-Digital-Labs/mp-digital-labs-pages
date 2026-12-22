@@ -2,7 +2,8 @@
 // Fachangaben zur Steuer: Beherbergungssteuersatzung II-14 und FAQ der Stadt Bielefeld (Serviceportal),
 // geprüft am 22.12.2026; Quartalsregel: FAQ Nr. 3.6. Zweckentfremdungssatzung: amtliche Bekanntmachung
 // vom 19.12.2026 (§§ 6, 7, 12, 13, 15). Hürth: Seite der Stadt. Bei Änderungen der Satzungen nachziehen.
-// App-Aussagen belegt durch Store-Text und App-Code FeWoCockpit 1.0.0 (Kurtaxe je Person und Nacht, CSV-Export).
+// App-Aussagen belegt durch Store-Text und App-Code FeWoCockpit 1.0.0: ein Kurtaxe-Satz je Unterkunft ohne Startdatum.
+// Bis eine Version mit Startdatum verfügbar ist, die App hier nicht für die Steuer empfehlen.
 
 import { btn } from '../lib/ui.mjs';
 
@@ -18,7 +19,7 @@ export default {
   icon: 'euro',
   title: 'Übernachtungssteuer für Ferienwohnungen: Das ist zu tun',
   description:
-    'Bettensteuer ab 2027 in Bielefeld: 3 € pro Person und Nacht. Was private Vermieter erfassen, bis wann sie melden und wie es ohne Zettel geht.',
+    'Bettensteuer ab 2027 in Bielefeld: 3 € pro Person und Nacht. Was private Vermieter erfassen und bis wann sie melden. Mit Belegungsplan 2027 zum Ausdrucken.',
   h1: 'Übernachtungssteuer für Ferienwohnungen: Was private Vermieter tun müssen',
   cardTitle: 'Übernachtungssteuer für Ferienwohnungen',
   lead: 'Viele Städte erheben eine Übernachtungssteuer, auch Bettensteuer oder Beherbergungssteuer genannt. In Bielefeld gilt sie ab dem 1. Januar 2027, und zwar nicht nur für Hotels, sondern auch für Ferienwohnungen und Privatzimmer. Hier lesen Sie, was Sie festhalten und bis wann Sie es melden.',
@@ -113,10 +114,10 @@ export default {
     title: 'Lieber auf dem Smartphone? Belegungsplan mit FeWoCockpit',
     tocTitle: 'Belegungsplan auf dem Smartphone',
     kicker: 'Android-App von MP Digital Labs',
-    text: 'Mit FeWoCockpit führen Sie den Belegungsplan auf Ihrem Android-Gerät. Den Betrag pro Person und Nacht hinterlegen Sie im Feld „Kurtaxe“, getrennt für Erwachsene und Kinder. Die App rechnet ihn bei jeder eingetragenen Buchung mit und weist ihn in der Buchungsbestätigung aus.',
-    free: ['eine Unterkunft mit vollständigem Belegungsplan', 'Betrag pro Person und Nacht automatisch im Preis', 'Buchungsbestätigung per WhatsApp, E-Mail oder SMS'],
-    pro: ['mehrere Unterkünfte in einem Kalender', 'Buchungen als CSV-Tabelle mit Nächten, Erwachsenen, Kindern und Betrag'],
-    note: 'Gut zu wissen: Der hinterlegte Betrag gilt für alle Buchungen einer Unterkunft, auch für Aufenthalte vor dem Start der Steuer. Nach Quartalen wertet die App nicht aus, und die Steuererklärung geben Sie selbst ab. Übernommene Portal-Termine enthalten weder Personenzahl noch Betrag; tragen Sie diese Aufenthalte als eigene Buchung ein.',
+    text: 'Mit FeWoCockpit führen Sie Belegungsplan, Buchungen und Zahlungen auf Ihrem Android-Gerät. <strong>Für die neue Übernachtungssteuer ist die App noch nicht ausgelegt:</strong> Das Feld „Kurtaxe“ kennt je Unterkunft nur einen festen Satz ohne Startdatum. Tragen Sie dort die Steuer ein, ändern sich auch die Beträge bereits gespeicherter Buchungen.',
+    free: ['eine Unterkunft mit vollständigem Belegungsplan', 'Buchungen, Gäste und Zahlungen an einem Ort', 'Buchungsbestätigung per WhatsApp, E-Mail oder SMS'],
+    pro: ['mehrere Unterkünfte in einem Kalender', 'Buchungen als CSV-Tabelle mit Nächten, Erwachsenen und Kindern'],
+    note: 'Unser Rat: Halten Sie die Steuer vorerst getrennt fest, zum Beispiel in der Buchungsliste unserer Druckvorlage. Befreiungen einzelner Gäste und eine Auswertung nach Quartalen bietet die App nicht, und die Steuererklärung geben Sie selbst ab.',
     cta: 'FeWoCockpit ist für eine Unterkunft kostenlos. Pro ist ein einmaliger Kauf, kein Abo.',
   },
   faq: [
