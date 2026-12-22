@@ -1,5 +1,6 @@
 import { SITE, APPS } from '../lib/site.mjs';
-import { icon, btn, link, sectionHead, appIcon, appStatus, facts, faq, faqLd, featureGrid, breadcrumbs, playButton, ctaBand, shot, gallery, plans, proTag, mark } from '../lib/ui.mjs';
+import { guidesFor } from '../lib/ratgeber.mjs';
+import { icon, btn, link, sectionHead, appIcon, appStatus, facts, faq, faqLd, featureGrid, breadcrumbs, playButton, ctaBand, shot, gallery, guideList, plans, proTag, mark } from '../lib/ui.mjs';
 
 const app = APPS.fewocockpit;
 const crumbs = [['Start', '/'], ['Apps', '/apps/'], [app.name, app.path]];
@@ -21,6 +22,7 @@ const faqs = [
   ['Brauche ich ein Konto oder Internet?', 'Ein Benutzerkonto ist nicht nötig. Internet brauchen Sie nur für den Kauf von Pro und für den Abruf der Portal-Kalender; alles andere funktioniert offline.'],
   ['Ist FeWoCockpit ein Channel-Manager?', 'Nein. FeWoCockpit übernimmt belegte Zeiträume und Sperren aus den iCal-Kalendern der Portale, schreibt aber nichts zurück und synchronisiert nicht in Echtzeit. Portale aktualisieren ihre Kalender mit Verzögerung; Doppelbuchungen lassen sich damit verringern, aber nicht ausschließen. Gastnamen und Preise liefern die Portale im Kalender meist nicht.'],
   ['Wie komme ich mit meinen Daten auf ein neues Gerät?', 'Über die Sicherung in der App: Sie speichern die Sicherungsdatei an einem Ort Ihrer Wahl und stellen sie auf dem neuen Gerät wieder her. Die automatische Android-Sicherung ist für FeWoCockpit ausgeschaltet. Pro stellen Sie über „Kauf wiederherstellen“ mit Ihrem Google-Konto wieder her.'],
+  ['Rechnet FeWoCockpit die Übernachtungssteuer aus?', 'Ja, als festen Betrag pro Person und Nacht. Sie tragen ihn bei der Unterkunft im Feld „Kurtaxe“ ein, getrennt für Erwachsene und Kinder; er gilt dann für alle Buchungen dieser Unterkunft. Die Meldung an die Stadt übernehmen Sie selbst. Mehr dazu im <a class="inline-link" href="/ratgeber/uebernachtungssteuer-ferienwohnung/">Ratgeber zur Übernachtungssteuer</a>.'],
   ['Ersetzt FeWoCockpit Buchhaltung, Rechnung oder Meldeschein?', 'Nein. FeWoCockpit ist Ihr Belegungsplan mit Buchungen und Zahlungen. Rechnungen, Buchhaltung und Meldescheine erledigen Sie weiterhin wie gewohnt.'],
   ['In welchen Sprachen gibt es die App?', 'Auf Deutsch, Englisch, Spanisch, Französisch, Italienisch, Polnisch, Portugiesisch, Türkisch und Arabisch – mit eigener Währung sowie passenden Zahlen- und Datumsformaten.'],
   ['Gibt es FeWoCockpit für das iPhone?', 'Nein. FeWoCockpit gibt es nur für Android, bei Google Play.'],
@@ -138,10 +140,18 @@ export default {
   </div>
 </section>
 
+${guideList(guidesFor(app.key), {
+  index: '05',
+  label: 'Ratgeber',
+  id: 'ratgeber',
+  title: 'Neu ab 2027: Übernachtungssteuer.',
+  lead: 'Bielefeld und Hürth führen sie zum 1. Januar 2027 ein, auch für Ferienwohnungen. Unser Ratgeber zeigt Fristen und Rechenbeispiele. Dazu gibt es einen Belegungsplan 2027 zum Ausdrucken.',
+})}
+
 <section class="section section--alt" aria-labelledby="daten">
   <div class="wrap split">
     <div class="reveal">
-      ${sectionHead({ index: '05', label: 'Datenschutz', id: 'daten', title: 'Buchungs- und Gästedaten bleiben bei Ihnen.', cls: 'shead--stack' })}
+      ${sectionHead({ index: '06', label: 'Datenschutz', id: 'daten', title: 'Buchungs- und Gästedaten bleiben bei Ihnen.', cls: 'shead--stack' })}
       <div class="body-copy">
         <p>${app.name} speichert alle Buchungs- und Gästedaten <strong>lokal auf Ihrem Gerät</strong>. Es gibt kein Konto, keine Werbung, kein Tracking und keinen eigenen Server von MP Digital Labs. Sicherungen speichern Sie selbst, wo Sie möchten.</p>
         <p>Internet braucht die App nur für den Kauf von Pro über Google Play und für den Abruf der Portal-Kalender. Die Google-Play-Bibliothek kann dabei technische Diagnosedaten an Google übertragen, keine Buchungs- oder Gästedaten.</p>

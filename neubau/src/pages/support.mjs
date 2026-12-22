@@ -6,6 +6,7 @@ const br = APPS.baurechner;
 const vm = APPS.verbrauchsmonitor;
 const ff = APPS.fuelandfortune;
 const fw = APPS.fewocockpit;
+const kk = APPS.kabinenkasse;
 
 const cards = [
   {
@@ -36,6 +37,15 @@ const cards = [
     ],
   },
   {
+    app: kk,
+    text: 'Fragen zu Strafenkatalog, Zahlungen, Erinnerungen, GiroCode, Pro oder Sicherung.',
+    faqs: [
+      ['Muss das Team die App installieren?', 'Nein. Nur der Kassenwart braucht Kabinenkasse. Erinnerungen verschicken Sie selbst, zum Beispiel per WhatsApp.'],
+      ['Wie stelle ich Pro nach einer Neuinstallation wieder her?', 'Über „Wiederherstellen“ in der App, mit dem Google-Konto, mit dem Sie Pro gekauft haben.'],
+      ['Wie gebe ich die Kasse weiter?', 'Über die Sicherung in der App. Sie speichern die Datei an einem Ort Ihrer Wahl; der neue Kassenwart stellt sie auf seinem Gerät wieder her. Pro bleibt an das Google-Konto des Käufers gebunden.'],
+    ],
+  },
+  {
     app: ff,
     text: 'Fragen zu Spielstand, Belohnungsvideos, Käufen oder Datenschutzeinstellungen.',
     faqs: [
@@ -54,7 +64,7 @@ const supportMail = (appName = '') => ({
 });
 
 const tips = [
-  ['phone', 'Welche App?', 'BauRechner DE, VerbrauchsMonitor DE, FeWoCockpit oder Fuel & Fortune – und wenn möglich die installierte Version.'],
+  ['phone', 'Welche App?', 'BauRechner DE, VerbrauchsMonitor DE, FeWoCockpit, Kabinenkasse oder Fuel & Fortune – und wenn möglich die installierte Version.'],
   ['flow', 'Was ist passiert?', 'Kurze Reihenfolge der Schritte: Was haben Sie gemacht, was erwartet und was ist stattdessen passiert?'],
   ['search', 'Welches Gerät?', 'Android-Version und Gerätemodell helfen bei Darstellungs- oder Systemproblemen.'],
 ];
@@ -62,7 +72,7 @@ const tips = [
 export default {
   path: '/support/',
   title: 'Support',
-  description: 'Hilfe, häufige Fragen, Datenschutz und direkter E-Mail-Kontakt für BauRechner DE, VerbrauchsMonitor DE, FeWoCockpit und Fuel & Fortune von MP Digital Labs.',
+  description: 'Hilfe, häufige Fragen und direkter Kontakt für BauRechner DE, VerbrauchsMonitor DE, FeWoCockpit, Kabinenkasse und Fuel & Fortune.',
   priority: 0.7,
   breadcrumbs: crumbs,
   jsonld: [
@@ -133,7 +143,7 @@ export default {
       ${sectionHead({ index: '02', label: 'Direkter Kontakt', id: 'anfrage', title: 'Problem nicht gefunden?', cls: 'shead--stack' })}
       <p class="lead" style="font-size:1.0625rem">Schreiben Sie kurz, um welche App es geht und was genau passiert. Wir antworten per E-Mail.</p>
       <div class="contact-list" style="margin-top:32px">
-        ${[br, vm, fw, ff]
+        ${[br, vm, fw, kk, ff]
           .map((a) => `<a class="contact-item" href="${mailto(SITE.email, supportMail(a.name))}">${appIcon(a, 44)}<div><span>E-Mail mit Vorlage</span><strong>Support ${a.name}</strong></div></a>`)
           .join('')}
       </div>
