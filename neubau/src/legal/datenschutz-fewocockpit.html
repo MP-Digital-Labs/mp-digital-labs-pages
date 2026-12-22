@@ -1,4 +1,4 @@
-<!-- Datenschutzerklärung FeWoCockpit 1.0.0 | Stand: 16. Dezember 2026 -->
+<!-- Datenschutzerklärung FeWoCockpit 1.0.0 und 1.0.1 | Stand: 22. Dezember 2026 -->
 <h2>1. Verantwortlicher</h2>
   <div class="card">
     <strong>MP Digital Labs</strong><br>
@@ -24,14 +24,18 @@
   <h2>3. Lokal gespeicherte Daten</h2>
   <p>Je nach Nutzung speichert die App ausschließlich auf dem Gerät:</p>
   <ul>
-    <li>Unterkünfte: Name, Preise je Nacht, Saisonpreise, Endreinigung, Kurtaxe-Sätze, Anreise- und Abreisezeiten,</li>
-    <li>Buchungen und Anfragen: Name des Gastes, optional Telefonnummer und E-Mail-Adresse, Anzahl Erwachsene und Kinder, Zeitraum, Herkunft (z. B. direkt, Telefon, Portal), Status, Preise, Nachlass, vereinbarte Anzahlung, Stornogebühr, Notizen,</li>
+    <li>Unterkünfte: Name, Preise je Nacht, Saisonpreise, Endreinigung, Sätze für Kurtaxe oder Übernachtungssteuer mit Startdatum, Höchstzahl der Nächte und Bezeichnung, Einstellung der Quartalsauswertung, Anreise- und Abreisezeiten,</li>
+    <li>Buchungen und Anfragen: Name des Gastes, optional Telefonnummer und E-Mail-Adresse, Anzahl Erwachsene und Kinder, Zeitraum, Herkunft (z. B. direkt, Telefon, Portal), Status, für jede Nacht der Preis und die Abgabesätze der Buchung, Endreinigung, Nachlass, vereinbarte Anzahlung, Stornogebühr, Notizen,</li>
     <li>Zahlungen und Rückerstattungen mit Datum, Betrag und Notiz,</li>
     <li>Reinigung: zuständige Person und Erledigt-Status,</li>
     <li>Einstellungen: Name des Vermieters, Bankverbindung und Schlusssatz für die Buchungsbestätigung, Sprache, Währung, Darstellung,</li>
     <li>Portal-Kalender: Bezeichnung und Adresse (Link) der verbundenen iCal-Kalender sowie die daraus übernommenen Zeiträume und Titel,</li>
     <li>lokaler Pro- bzw. Kaufstatus (siehe Abschnitt 7).</li>
   </ul>
+  <p>
+    Startdatum, Höchstzahl der Nächte und Bezeichnung der Abgabesätze, die Einstellung der Quartalsauswertung sowie
+    Preis und Abgabesätze je Nacht speichert die App ab Version 1.0.1.
+  </p>
   <p class="note">
     <strong>Hinweis für Gastgeber:</strong> Daten Ihrer Gäste sind personenbezogene Daten. Für ihre Erhebung und
     Verwendung sind Sie als Gastgeber selbst verantwortlich. FeWoCockpit überträgt diese Daten nicht an MP Digital Labs.
@@ -101,7 +105,9 @@
     Daten bleiben auf dem Gerät, bis Sie sie in der App löschen oder die App deinstallieren. Selbst angelegte
     Sicherungs- und Exportdateien bleiben davon unberührt; MP Digital Labs hat darauf keinen Zugriff und kann sie nicht
     löschen. Beschädigte Speicherstände legt die App auf dem Gerät beiseite, statt sie zu löschen; sie werden mit der
-    App entfernt.
+    App entfernt. Damit ein Fehler beim Speichern keine Daten kostet, behält die App zusätzlich den vorherigen Stand,
+    bis sie das nächste Mal speichert. Beim Update auf Version 1.0.1 sichert sie die bisherigen Daten auf dem Gerät und
+    entfernt diese Sicherung, sobald die Umstellung geprüft ist.
   </p>
 
   <h2>11. Weitergabe</h2>
@@ -148,7 +154,7 @@
 <hr>
 
 <h2 id="en">Privacy Policy (English)</h2>
-<p><em>FeWoCockpit – last updated 16 December 2026. In case of doubt, the German version applies.</em></p>
+<p><em>FeWoCockpit – last updated 22 December 2026. In case of doubt, the German version applies.</em></p>
 
 <h3>1. Controller</h3>
 <p>MP Digital Labs, owner: Manuel Petersson, Splittenbrede 53, 33613 Bielefeld, Germany –
@@ -165,14 +171,18 @@
 <h3>3. Data stored locally</h3>
 <p>Depending on use, the app stores only on the device:</p>
 <ul>
-  <li>properties: name, nightly and seasonal rates, cleaning fee, tourist-tax rates, check-in and check-out times,</li>
-  <li>bookings and enquiries: guest name, optionally phone number and email address, number of adults and children, dates, source (e.g. direct, phone, portal), status, prices, discount, agreed deposit, cancellation fee, notes,</li>
+  <li>properties: name, nightly and seasonal rates, cleaning fee, tourist or occupancy tax rates with start date, maximum number of nights and label, quarterly report setting, check-in and check-out times,</li>
+  <li>bookings and enquiries: guest name, optionally phone number and email address, number of adults and children, dates, source (e.g. direct, phone, portal), status, price and tax rates of the booking for each night, cleaning fee, discount, agreed deposit, cancellation fee, notes,</li>
   <li>payments and refunds with date, amount and note,</li>
   <li>cleaning: person responsible and completion status,</li>
   <li>settings: host name, bank details and closing line for the booking confirmation, language, currency, appearance,</li>
   <li>portal calendars: name and address (link) of connected iCal calendars and the periods and titles imported from them,</li>
   <li>local Pro/purchase status (section 7).</li>
 </ul>
+<p>
+  The app stores the start date, maximum number of nights and label of tax rates, the quarterly report setting, and the
+  price and tax rates for each night from version 1.0.1 onwards.
+</p>
 <p>
   <strong>Note for hosts:</strong> your guests' data is personal data. You are responsible for collecting and using it.
   FeWoCockpit does not send it to MP Digital Labs.
@@ -228,7 +238,9 @@
 <p>
   Data stays on the device until you delete it in the app or uninstall the app. Backup and export files you created
   yourself are not affected; MP Digital Labs cannot access or delete them. Damaged saved data is set aside on the device
-  instead of being deleted and is removed with the app.
+  instead of being deleted and is removed with the app. To avoid losing data if saving fails, the app also keeps the
+  previous state until it saves again. When updating to version 1.0.1, it backs up your existing data on the device and
+  removes this backup once the conversion has been verified.
 </p>
 
 <h3>11. Disclosure</h3>
