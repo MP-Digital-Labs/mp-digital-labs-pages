@@ -3,7 +3,7 @@ import { guidesFor } from '../lib/ratgeber.mjs';
 import { icon, btn, link, sectionHead, appIcon, appStatus, facts, faq, faqLd, featureGrid, steps, breadcrumbs, playButton, ctaBand, shot, gallery, guideList, plans, proTag, mark } from '../lib/ui.mjs';
 
 const app = APPS.kabinenkasse;
-const crumbs = [['Start', '/'], ['Apps', '/apps/'], [app.name, app.path]];
+const crumbs = [['Start', '/'], ['Produkte', '/apps/'], [app.name, app.path]];
 
 // Belegt durch den veröffentlichten Google-Play-Eintrag 1.0.0 (de-DE, Stand 22. Dezember 2026), die
 // Store-Screenshots und die Datenschutzerklärung Kabinenkasse (Stand 16. Dezember 2026).

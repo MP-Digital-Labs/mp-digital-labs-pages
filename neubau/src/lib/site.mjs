@@ -22,6 +22,8 @@ export const SITE = {
     countryCode: 'DE',
   },
   email: 'contact@mp-digital-labs.de',
+  // Geschäftliche Rufnummer, abgeglichen mit den Anbieterangaben bei Google Play (22.12.2026)
+  phone: { label: '+49 521 48899170', href: 'tel:+4952148899170' },
 };
 
 export const APPS = {
@@ -348,7 +350,7 @@ export const APPS = {
     status: 'qa',
     available: false,
     category: 'PDF-Software für Unternehmen',
-    tagline: 'PDF schwärzen und stempeln. In Vorbereitung.',
+    tagline: 'PDF schwärzen und stempeln. In Qualitätssicherung.',
     summary:
       'Windows-Programm zum Schwärzen von PDF-Dokumenten, für Anlagenstempel und Bates-Nummern, mit Verarbeitung auf dem eigenen Rechner. In der Qualitätssicherung, noch nicht erhältlich.',
     facts: [
@@ -383,7 +385,7 @@ export const playUrl = (app, anlass, period = app.utmPeriod || CAMPAIGN_PERIOD) 
     : app.play;
 
 export const NAV = [
-  { label: 'Apps', href: '/apps/', menu: true },
+  { label: 'Produkte', href: '/apps/', menu: true },
   { label: 'Ratgeber', href: '/ratgeber/' },
   { label: 'Arbeitsweise', href: '/arbeitsweise/' },
   { label: 'Studio', href: '/studio/' },

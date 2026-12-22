@@ -4,7 +4,7 @@ import { icon, btn, link, appIcon, appStatus, facts, faq, faqLd, breadcrumbs, ma
 import { redactedSheet, exhibitFigure, directorySheet } from '../lib/dokumentgrafik.mjs';
 
 const app = APPS.stampwright;
-const crumbs = [['Start', '/'], ['Apps', '/apps/'], [app.name, app.path]];
+const crumbs = [['Start', '/'], ['Produkte', '/apps/'], [app.name, app.path]];
 const guide = guidesFor(app.key).find((g) => g.slug === 'pdf-schwaerzen');
 
 // Vorankündigung. Funktionsangaben nach Programmhilfe und Oberfläche des Entwicklungsstands vom

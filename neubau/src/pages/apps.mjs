@@ -1,7 +1,7 @@
 import { APPS, PRICES_AS_OF, unavailableText } from '../lib/site.mjs';
 import { icon, btn, link, sectionHead, breadcrumbs, appCard, appIcon, appStatus, allApps, allGames, ctaBand } from '../lib/ui.mjs';
 
-const crumbs = [['Start', '/'], ['Apps', '/apps/']];
+const crumbs = [['Start', '/'], ['Produkte', '/apps/']];
 const br = APPS.baurechner;
 const vm = APPS.verbrauchsmonitor;
 const ff = APPS.fuelandfortune;
@@ -18,18 +18,18 @@ const principles = [
 
 export default {
   path: '/apps/',
-  title: 'Apps für Bau, Haushalt, Vermietung und Verein',
+  title: 'Produkte: Apps, Spiele und Windows-Software',
   description:
     br.available && vm.available
-      ? 'Alle Apps von MP Digital Labs im Überblick: BauRechner DE, VerbrauchsMonitor DE, FeWoCockpit, Kabinenkasse und Fuel & Fortune – kostenlos bei Google Play.'
+      ? 'Apps für Bau, Haushalt, Vermietung und Verein, dazu Fuel & Fortune – kostenlos bei Google Play. Stampwright für Windows ist in Qualitätssicherung.'
       : 'Alle Apps von MP Digital Labs im Überblick: BauRechner DE, VerbrauchsMonitor DE, FeWoCockpit, Kabinenkasse und Fuel & Fortune – mit kostenlosem Einstieg.',
   priority: 0.9,
   breadcrumbs: crumbs,
   jsonld: [
     {
       '@type': 'ItemList',
-      name: 'Apps von MP Digital Labs',
-      itemListElement: [br, vm, fw, kk, ff].map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://mp-digital-labs.de${a.path}`, name: a.name })),
+      name: 'Produkte von MP Digital Labs',
+      itemListElement: [br, vm, fw, kk, ff, sw].map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://mp-digital-labs.de${a.path}`, name: a.name })),
     },
   ],
   body: `
@@ -43,11 +43,11 @@ export default {
       [br, vm, fw, kk].every((a) => a.available)
         ? 'Alle vier Apps sind kostenlos bei Google Play erhältlich.'
         : [br, vm, fw, kk].map((a) => (a.available ? `${a.name} ist kostenlos bei Google Play erhältlich.` : unavailableText(a))).join(' ')
-    } Dazu kommt das Aufbauspiel ${ff.short}.</p>
+    } Dazu kommen das Aufbauspiel ${ff.short} und die Windows-Software ${sw.name}, derzeit in Qualitätssicherung.</p>
   </div>
 </section>
 
-<section class="section section--overlap" aria-label="Alle Apps">
+<section class="section section--overlap" aria-label="Android-Apps">
   <div class="wrap">
     <div class="agrid agrid--2">${allApps().map((a) => appCard(a, { headingLevel: 2 })).join('')}</div>
   </div>
@@ -135,7 +135,7 @@ export default {
 </section>
 
 ${ctaBand({
-  title: 'Fragen zu einer unserer Apps?',
+  title: 'Fragen zu einem unserer Produkte?',
   text: 'Im Support-Bereich finden Sie Antworten, Datenschutzinformationen und eine direkte Kontaktmöglichkeit.',
   actions: `${btn('/support/', 'Zum Support', { variant: 'primary', size: 'lg' })}${btn('/kontakt/', 'Kontakt', { variant: 'secondary', size: 'lg' })}`,
 })}

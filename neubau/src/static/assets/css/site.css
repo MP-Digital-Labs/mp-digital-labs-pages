@@ -894,6 +894,7 @@ html, body { overflow-x: clip; }
 .appline__item { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); transition: border-color 0.3s, box-shadow 0.4s var(--ease); }
 .appline__item:hover { border-color: var(--line-2); box-shadow: var(--shadow-2); }
 .appline__item h3 { font-size: 1.2rem; }
+.appline__cat { margin-bottom: 4px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
 .appline__item h3 a::after { content: ''; position: absolute; inset: 0; }
 .appline__item p { font-size: 0.92rem; color: var(--ink-2); }
 .appline__item > .ico { width: 20px; height: 20px; color: var(--ink-3); }
@@ -1340,7 +1341,7 @@ figure > figcaption { margin-top: 18px; font-size: 0.86rem; line-height: 1.55; c
   .shelf__group--1 .pcard { flex-direction: row; }
   .shelf__group--1 .pcard__body { flex: 1; align-content: center; }
   .shelf__group--1 .pcard__peek { flex: 1; height: auto; min-height: 132px; margin: 16px 16px 0 0; }
-  .shelf__group--1 .pcard__state { left: auto; width: calc(50% - 40px); right: 28px; }
+  .shelf__group--1 .pcard__state { left: auto; right: 24px; white-space: nowrap; font-size: 0.74rem; }
 }
 @media (max-width: 860px) {
   .hero__head { grid-template-columns: 1fr; }

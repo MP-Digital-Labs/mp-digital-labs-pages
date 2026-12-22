@@ -93,7 +93,7 @@ export default {
           (s, i) => `<li class="tl reveal" id="${s.id}">
         <span class="tl__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
         <div class="tl__body"><h3>${s.title}</h3><p>${s.text}</p></div>
-        <p class="tl__ex">${s.who ? appIcon(s.who, 36) : mark(36)}<span><strong>${s.who ? s.who.name : 'Beide Apps'}</strong>${s.example}</span></p>
+        <p class="tl__ex">${s.who ? appIcon(s.who, 36) : mark(36)}<span><strong>${s.who ? s.who.name : 'Zwei unserer Apps'}</strong>${s.example}</span></p>
       </li>`
         )
         .join('')}
@@ -126,7 +126,7 @@ export default {
 ${ctaBand({
   title: 'Rückmeldungen machen unsere Apps besser.',
   text: 'Sie nutzen BauRechner DE oder VerbrauchsMonitor DE und haben eine Idee oder einen Hinweis? Schreiben Sie uns.',
-  actions: `${btn('/kontakt/', 'Feedback senden', { variant: 'primary', size: 'lg' })}${btn('/apps/', 'Apps ansehen', { variant: 'secondary', size: 'lg' })}`,
+  actions: `${btn('/kontakt/', 'Feedback senden', { variant: 'primary', size: 'lg' })}${btn('/apps/', 'Produkte ansehen', { variant: 'secondary', size: 'lg' })}`,
 })}
 `,
 };

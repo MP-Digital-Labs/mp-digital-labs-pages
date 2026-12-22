@@ -3,7 +3,7 @@ import { guidesFor, calculatorsFor } from '../lib/ratgeber.mjs';
 import { icon, btn, link, sectionHead, appIcon, status, facts, faq, checklist, featureGrid, steps, breadcrumbs, playButton, ctaBand, numInput, shot, gallery, plans, mark, appStatus, availabilityNote, faqLd, guideList } from '../lib/ui.mjs';
 
 const app = APPS.baurechner;
-const crumbs = [['Start', '/'], ['Apps', '/apps/'], [app.name, app.path]];
+const crumbs = [['Start', '/'], ['Produkte', '/apps/'], [app.name, app.path]];
 
 const features = [
   ['folder', 'Projekte & Baustellen', 'Das Projekt als gemeinsame Arbeitsakte – mit Berechnungen, Material, Aufgaben, Notizen und Fotos. Beliebig viele Projekte mit Pro.'],

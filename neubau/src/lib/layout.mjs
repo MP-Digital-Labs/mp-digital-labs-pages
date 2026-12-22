@@ -45,8 +45,8 @@ function megaMenu() {
             : `Unsere aktuellen Apps für konkrete Aufgaben: ${live
                 .map((a) => (a.available ? `${a.name} kostenlos bei Google Play` : `${a.name} vorübergehend nicht erhältlich`))
                 .join(', ')}. Pro jeweils als Einmalkauf ohne Abo.`
-        } Dazu das Aufbauspiel ${game.short} – kostenlos, mit optionalen In-App-Käufen.</p>
-        <a class="tlink" href="/apps/">Alle Apps ansehen${icon('arrow')}</a>
+        } Dazu das Aufbauspiel ${game.short} – kostenlos, mit optionalen In-App-Käufen – und ${APPS.stampwright.name} für Windows, derzeit in Qualitätssicherung.</p>
+        <a class="tlink" href="/apps/">Alle Produkte ansehen${icon('arrow')}</a>
       </div>
     </div>
   </div>`;
@@ -65,15 +65,15 @@ function header(path) {
 
   const mobile = `<div class="mnav" id="mobile-nav" hidden>
     <nav class="mnav__inner" aria-label="Mobile Navigation">
-      <p class="mnav__label">Apps</p>
+      <p class="mnav__label">Produkte</p>
       <ul class="mnav__apps">
         <li><a href="${APPS.baurechner.path}">${appIcon(APPS.baurechner, 36)}<span>${APPS.baurechner.name}</span></a></li>
         <li><a href="${APPS.verbrauchsmonitor.path}">${appIcon(APPS.verbrauchsmonitor, 36)}<span>${APPS.verbrauchsmonitor.name}</span></a></li>
         <li><a href="${APPS.fewocockpit.path}">${appIcon(APPS.fewocockpit, 36)}<span>${APPS.fewocockpit.name}</span></a></li>
         <li><a href="${APPS.kabinenkasse.path}">${appIcon(APPS.kabinenkasse, 36)}<span>${APPS.kabinenkasse.name}</span></a></li>
         <li><a href="${APPS.fuelandfortune.path}">${appIcon(APPS.fuelandfortune, 36)}<span>${APPS.fuelandfortune.short}</span></a></li>
-        <li><a href="${APPS.stampwright.path}">${appIcon(APPS.stampwright, 36)}<span>${APPS.stampwright.name} <small>in Vorbereitung</small></span></a></li>
-        <li><a href="/apps/">${icon('layers')}<span>Alle Apps</span></a></li>
+        <li><a href="${APPS.stampwright.path}">${appIcon(APPS.stampwright, 36)}<span>${APPS.stampwright.name} <small>in Qualitätssicherung</small></span></a></li>
+        <li><a href="/apps/">${icon('layers')}<span>Alle Produkte</span></a></li>
       </ul>
       <p class="mnav__label">Unternehmen</p>
       <ul class="mnav__list">
@@ -121,7 +121,7 @@ function footer() {
           [APPS.fewocockpit.name, APPS.fewocockpit.path],
           [APPS.kabinenkasse.name, APPS.kabinenkasse.path],
           [APPS.fuelandfortune.short, APPS.fuelandfortune.path],
-          [`${APPS.stampwright.name} (in Vorbereitung)`, APPS.stampwright.path],
+          [`${APPS.stampwright.name} (in Qualitätssicherung)`, APPS.stampwright.path],
           ['Alle Produkte', '/apps/'],
         ])}
         ${col('Unternehmen', [
