@@ -237,7 +237,7 @@ export const APPS = {
       'Wechseltage: wer abreist, wer ankommt, was offen ist',
       'Gäste und Stammgäste auf einen Blick',
       'Belegungsplan für alle Unterkünfte',
-      'Pro: einmal kaufen, dauerhaft nutzen',
+      'Pro: einmal kaufen, kein Abo',
       'Portal-Kalender im Belegungsplan',
       'Buchung mit Preis, Zahlungen und Reinigung',
       'Einnahmen je Monat und Unterkunft',

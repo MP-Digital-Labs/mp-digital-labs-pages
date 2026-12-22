@@ -74,7 +74,7 @@ export default {
   <div class="aura" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero__head">
-      <h1 id="hero-title" class="display hero__title">Software mit klarem Zweck. <em class="shine">Für Baustelle, Haushalt, Vermietung und Verein.</em></h1>
+      <h1 id="hero-title" class="display hero__title">Software mit klarem Zweck. <em class="shine">Gebaut für den Alltag.</em></h1>
       <div class="hero__copy">
         <p class="lead">Wählen Sie aus, was zu Ihnen passt. Unsere Apps starten Sie kostenlos, Pro kaufen Sie bei Bedarf einmalig und ohne Abo.</p>
       </div>

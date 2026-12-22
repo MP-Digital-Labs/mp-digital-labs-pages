@@ -37,7 +37,7 @@ const faqs = [
   ['Funktioniert die App ohne Internet?', 'Die eigentliche Projektarbeit, Berechnungen und lokale Datenspeicherung funktionieren offline. Für Google-Play-Käufe und deren Prüfung kann eine Verbindung erforderlich sein.'],
   ['Was passiert mit meinen Baustellenfotos?', 'Ausgewählte Fotos werden lokal in den App-Bereich übernommen und nicht automatisch auf Server von MP Digital Labs hochgeladen.'],
   ['Was ist in der kostenlosen Version enthalten?', 'Ein aktives Projekt mit beliebig vielen Aufmaßen und darin Berechnungen, Material, Einkaufsliste und Kalkulation. Dazu alle 15 Rechner, „Ergebnis teilen“, Fotos, Aufgaben und Notizen sowie Datensicherung und Wiederherstellung. Vorhandene Projekte bleiben immer bearbeitbar.'],
-  ['Ist BauRechner Pro ein Abo?', `Nein. Pro ist ein einmaliger Kauf über Google Play (derzeit ${app.pricing.proPrice}). Einmal bestätigt, bleibt Pro auf dem Gerät aktiv – auch dauerhaft ohne Internet. Für ein neues Gerät stellen Sie den Kauf mit demselben Google-Konto wieder her.`],
+  ['Ist BauRechner Pro ein Abo?', `Nein. Pro ist ein einmaliger Kauf über Google Play (derzeit ${app.pricing.proPrice}). Einmal gekauft, bleibt Pro auf dem Gerät dauerhaft aktiv – auch ohne Internet. Für ein neues Gerät stellen Sie den Kauf mit demselben Google-Konto wieder her.`],
   ['Wo finde ich die Datenschutzerklärung?', `Die vollständige <a class="inline-link" href="${app.privacy}">Datenschutzerklärung für BauRechner DE</a> ist jederzeit online abrufbar.`],
 ];
 

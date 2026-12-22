@@ -296,7 +296,7 @@ export function plans(app) {
         <h3 class="plan__title">${app.short} Pro</h3>
         <p class="plan__price"><b>${app.pricing.proPrice}</b>${app.available ? 'einmalig als In-App-Kauf über Google Play' : 'einmalig als In-App-Kauf über Google Play – derzeit vorübergehend nicht erhältlich'}</p>
         ${checklist(app.pricing.pro)}
-        <p class="plan__note">Preis laut Google Play in Deutschland, Stand ${PRICES_AS_OF}. Die Abrechnung erfolgt über Google Play.</p>
+        <p class="plan__note">Preis laut Google Play in Deutschland, Stand ${PRICES_AS_OF}. Die Abrechnung erfolgt über Google Play. Der Kauf umfasst die aufgeführten Pro-Funktionen.</p>
         ${planBuy(app, 'Erst kostenlos laden, Pro dann in der App freischalten.')}
       </article>
     </div>

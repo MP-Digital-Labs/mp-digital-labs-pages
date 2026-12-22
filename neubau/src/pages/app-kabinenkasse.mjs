@@ -172,7 +172,7 @@ ${guideList(guidesFor(app.key), {
 
 ${ctaBand({
   title: 'Wer schuldet der Kasse noch was?',
-  text: 'Kabinenkasse ist kostenlos bei Google Play erhältlich, für eine Mannschaft dauerhaft. Pro gibt es bei Bedarf einmalig und ohne Abo.',
+  text: 'Kabinenkasse ist für eine Mannschaft kostenlos bei Google Play erhältlich. Pro gibt es bei Bedarf einmalig und ohne Abo.',
   actions: `${playButton(app, { size: 'lg', campaign: 'produktseite' })}${btn(app.support, 'Zum Support', { variant: 'secondary', size: 'lg' })}`,
 })}
 `,

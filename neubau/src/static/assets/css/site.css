@@ -1237,16 +1237,16 @@ figure > figcaption { margin-top: 18px; font-size: 0.86rem; line-height: 1.55; c
 .section > .wrap > .for-head { margin-top: 0; }
 .for { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .for li { display: grid; }
-.acta { display: grid; grid-template-columns: minmax(0, 1fr) 37%; grid-template-rows: auto 1fr auto; column-gap: 18px; overflow: hidden; padding: 20px 20px 0; border-radius: var(--r); background: linear-gradient(180deg, var(--tint-a), var(--tint-b)); box-shadow: 0 0 0 1px var(--line); transition: box-shadow 0.35s var(--ease), transform 0.35s var(--ease); }
+.acta { display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(0, 37%); grid-template-rows: auto 1fr auto; column-gap: 18px; overflow: hidden; padding: 20px 20px 0; border-radius: var(--r); background: linear-gradient(180deg, var(--tint-a), var(--tint-b)); box-shadow: 0 0 0 1px var(--line); transition: box-shadow 0.35s var(--ease), transform 0.35s var(--ease); }
 .acta:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--line-2), 0 26px 44px -28px rgba(4, 10, 24, 0.55); }
 .acta__body { display: contents; }
-.acta__for { grid-column: 1 / -1; font-family: var(--display); font-size: 1.3rem; font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; color: var(--ink); }
+.acta__for { contain: inline-size; grid-column: 1 / -1; font-family: var(--display); font-size: 1.3rem; font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; color: var(--ink); }
 .acta__task { grid-column: 1; margin-top: 6px; font-size: 0.95rem; line-height: 1.5; color: var(--ink-2); }
 .acta__app { grid-column: 1; display: flex; align-items: center; gap: 12px; padding: 20px 0; }
 .acta__app .appicon { flex: none; width: 40px; }
 .acta__app b { display: block; font-weight: 600; line-height: 1.3; color: var(--ink); }
 .acta__app small { display: block; margin-top: 2px; font-size: 0.84rem; line-height: 1.4; color: var(--ink-2); }
-.acta__app small strong { font-weight: 600; color: var(--ink); }
+.acta__app small strong { white-space: nowrap; font-weight: 600; color: var(--ink); }
 .acta .peek { grid-column: 2; grid-row: 2 / span 2; min-height: 136px; margin-top: 12px; }
 .home .topics { position: relative; margin-top: 20px; }
 .topics__head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 32px; }
@@ -1263,15 +1263,26 @@ figure > figcaption { margin-top: 18px; font-size: 0.86rem; line-height: 1.55; c
 .promises h3 { font-size: 1.15rem; line-height: 1.35; }
 .promises p { max-width: 32em; margin-top: 6px; color: var(--ink-2); }
 
+@media (max-width: 1279px) {
+  .acta { column-gap: 14px; }
+  .acta__app { gap: 10px; }
+  .acta__app .appicon { width: 36px; }
+  .acta .peek { align-self: end; min-height: 0; aspect-ratio: 5 / 6; }
+}
 @media (max-width: 1120px) { .for { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 860px) { .hero__head { grid-template-columns: 1fr; } }
 @media (max-width: 760px) {
   .for { grid-template-columns: 1fr; gap: 12px; }
-  .acta { grid-template-columns: minmax(0, 1fr) 26%; padding: 16px 16px 0; }
+  .acta { grid-template-columns: minmax(min-content, 1fr) minmax(0, 26%); padding: 16px 16px 0; }
   .acta__for { font-size: 1.15rem; }
   .acta__app { padding: 14px 0 16px; }
-  .acta .peek { align-self: end; min-height: 0; aspect-ratio: 5 / 6; }
   .promises { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 359px) {
+  .acta { column-gap: 8px; }
+  .acta__app { gap: 8px; }
+  .acta__app .appicon { width: 32px; }
+  .acta__app b { font-size: 0.92rem; }
 }
 
 /* ---------- Sprungleiste, Produktübersicht ---------- */

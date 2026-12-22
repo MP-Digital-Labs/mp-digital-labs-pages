@@ -142,7 +142,7 @@ export default {
       label: 'Kostenlos & Pro',
       id: 'preise',
       title: 'Eine Unterkunft kostenlos. Mehr mit Pro.',
-      lead: 'Für eine Unterkunft ist FeWoCockpit vollständig kostenlos. Pro schaltet mehrere Unterkünfte und alle Zusatzfunktionen dauerhaft frei – einmal bezahlen, kein Abo.',
+      lead: 'Für eine Unterkunft ist FeWoCockpit kostenlos. Pro schaltet mehrere Unterkünfte und die aufgeführten Zusatzfunktionen frei – einmal bezahlen, kein Abo.',
     })}
     ${plans(app)}
   </div>
@@ -167,7 +167,7 @@ export default {
 
 ${ctaBand({
   title: 'Den Belegungsplan immer dabei.',
-  text: 'FeWoCockpit ist kostenlos bei Google Play erhältlich – für eine Unterkunft dauerhaft, Pro bei Bedarf einmalig ohne Abo. Fragen beantworten wir gern im Support-Bereich.',
+  text: 'FeWoCockpit ist kostenlos bei Google Play erhältlich – für eine Unterkunft, Pro bei Bedarf einmalig ohne Abo. Fragen beantworten wir gern im Support-Bereich.',
   actions: `${playButton(app, { size: 'lg', campaign: 'produktseite' })}${btn(app.support, 'Zum Support', { variant: 'secondary', size: 'lg' })}`,
 })}
 `,

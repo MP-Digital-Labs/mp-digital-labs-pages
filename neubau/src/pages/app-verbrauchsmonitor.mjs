@@ -186,7 +186,7 @@ export default {
       label: 'Kostenlos & Pro',
       id: 'preise',
       title: 'Einfach starten, bei Bedarf erweitern.',
-      lead: 'Bis zu zwei Zähler verwalten Sie kostenlos. Pro schaltet unbegrenzt viele Zähler sowie Auswertungen und Kostenanalysen dauerhaft frei – als einmaliger Kauf ohne Abo.',
+      lead: 'Bis zu zwei Zähler verwalten Sie kostenlos. Pro schaltet unbegrenzt viele Zähler sowie Auswertungen und Kostenanalysen frei – als einmaliger Kauf ohne Abo.',
     })}
     ${plans(app)}
   </div>
