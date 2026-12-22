@@ -124,7 +124,9 @@ Navigation: Header mit Mega-Menü „Apps“, Arbeitsweise, Studio, Support und 
 ## 6. Inhaltliche Leitplanken
 
 - Ausschließlich belegte Fakten aus dem bisherigen Auftritt. Keine erfundenen Kunden, Bewertungen, Downloadzahlen oder Gründungsjahre.
-- Nicht veröffentlichte Apps (z. B. ScootKompass) werden nicht gezeigt.
+- Nicht veröffentlichte Apps (z. B. ScootKompass) werden nicht gezeigt. Einzige Ausnahme seit 22. Dezember 2026: die
+  Vorankündigung von Stampwright, überall als „In Qualitätssicherung“ bzw. „in Vorbereitung“ gekennzeichnet, ohne
+  Preis, Termin und Bezugslink (`status: 'qa'` in `src/lib/site.mjs`).
 - Ansprache durchgehend „Sie“. Die Datenschutzerklärungen der Apps bleiben wortgleich (dort „du“).
 - Rechtstexte sind **unverändert übernommen**. Der Wortvergleich mit den Originalen ist identisch.
 - Verwendet werden die aktuellen Daten aus der Impressum-Unterseite vom 12. Oktober 2026 mit USt-ID und `contact@mp-digital-labs.de`. Das ältere Overlay der alten Startseite ist veraltet.

@@ -1,5 +1,5 @@
 import { APPS, PRICES_AS_OF, unavailableText } from '../lib/site.mjs';
-import { icon, btn, sectionHead, breadcrumbs, appCard, allApps, allGames, ctaBand } from '../lib/ui.mjs';
+import { icon, btn, link, sectionHead, breadcrumbs, appCard, appIcon, appStatus, allApps, allGames, ctaBand } from '../lib/ui.mjs';
 
 const crumbs = [['Start', '/'], ['Apps', '/apps/']];
 const br = APPS.baurechner;
@@ -7,6 +7,7 @@ const vm = APPS.verbrauchsmonitor;
 const ff = APPS.fuelandfortune;
 const fw = APPS.fewocockpit;
 const kk = APPS.kabinenkasse;
+const sw = APPS.stampwright;
 const ok = (t) => `${icon('check')}${t}`;
 
 const principles = [
@@ -99,7 +100,18 @@ export default {
   </div>
 </section>
 
-<section class="section" aria-labelledby="prinzip">
+<section class="section" aria-labelledby="vorschau">
+  <div class="wrap">
+    <div class="upcoming theme-stampwright">
+      <div class="upcoming__id">${appIcon(sw, 72)}${appStatus(sw)}</div>
+      <div><h2 id="vorschau" class="shead__title">${sw.name}: PDF-Software für Unternehmen</h2>
+      <p>Ein Windows-Programm zum Schwärzen von PDF-Dokumenten, Stempeln von Anlagen und Nummerieren von Seiten, alles auf dem eigenen Rechner. Es ist in der Qualitätssicherung und noch nicht erhältlich.</p>
+      <div class="actions">${btn(sw.path, 'Stampwright kennenlernen')}${link('/ratgeber/pdf-schwaerzen/', 'Ratgeber: PDF richtig schwärzen')}</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--line" aria-labelledby="prinzip">
   <div class="wrap">
     ${sectionHead({
       index: '02',

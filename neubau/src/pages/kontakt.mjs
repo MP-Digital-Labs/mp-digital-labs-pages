@@ -1,4 +1,4 @@
-import { SITE } from '../lib/site.mjs';
+import { SITE, APPS } from '../lib/site.mjs';
 import { icon, breadcrumbs, eyebrow, mailto, mailCard } from '../lib/ui.mjs';
 
 const crumbs = [['Start', '/'], ['Kontakt', '/kontakt/']];
@@ -42,6 +42,7 @@ export default {
       </ul>
       <div class="contact-list" style="margin-top:36px">
         <div class="contact-item">${icon('pin')}<div><span>Standort</span><strong>${SITE.address.city}, ${SITE.address.country}</strong></div></div>
+        <a class="contact-item" href="${APPS.stampwright.contact}">${icon('doc')}<div><span>Interesse an Stampwright, PDF-Software für Unternehmen?</span><strong>Zur Anfrage</strong></div></a>
         <a class="contact-item" href="/support/">${icon('wrench')}<div><span>Hilfe zu einer App?</span><strong>Zum Support-Bereich</strong></div></a>
       </div>
     </div>

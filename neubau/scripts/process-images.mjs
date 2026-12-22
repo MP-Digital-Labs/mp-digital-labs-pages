@@ -96,6 +96,10 @@ for (const [name, id] of Object.entries(PLAY)) {
   sources[name] = file;
 }
 
+// Stampwright (Windows-Programm, nicht bei Google Play): lokale Bildoriginale, Nachweis in QUELLEN.json
+const LOCAL = { 'sw-icon': 'Stampwright_Icon-A_512.png', 'sw-dokumente': 'Stampwright_Dokumentliste_de_046f9ba.png', 'sw-sichtpruefung': 'Stampwright_Hinweis-Sichtpruefung_de_046f9ba.png' };
+for (const [name, file] of Object.entries(LOCAL)) sources[name] = path.join(root, 'brand-src', 'stampwright', file);
+
 // Ausgaben: [Name, Quelle, Operation, Zielgröße, Format, Qualität]
 const W = 'image/webp', P = 'image/png', J = 'image/jpeg';
 const jobs = [
@@ -122,6 +126,10 @@ for (const name of Object.keys(PLAY).filter((n) => n.includes('-shot-'))) {
   jobs.push({ out: `assets/img/apps/${name}-480.webp`, src: name, op: 'width', size: 480, type: W, q: 0.84 });
   jobs.push({ out: `assets/img/apps/${name}-941.webp`, src: name, op: "width", size: 941, type: W, q: 0.86 }); // Originalbreite
 }
+
+jobs.push({ out: 'assets/img/apps/sw-icon-192.webp', src: 'sw-icon', op: 'fit', size: 192, type: W, q: 0.9 });
+for (const [name, full, small] of [['sw-dokumente', 846, 480], ['sw-sichtpruefung', 1160, 640]])
+  for (const size of [full, small]) jobs.push({ out: `assets/img/apps/${name}-${size}.webp`, src: name, op: 'width', size, type: W, q: 0.9 });
 
 const run = ONLY ? jobs.filter((j) => j.src.startsWith(`${ONLY}-`)) : jobs;
 if (!run.length) throw new Error(`Keine Bilder für IMG_ONLY=${ONLY}`);

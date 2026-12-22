@@ -17,7 +17,7 @@ import { readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { SITE, APPS } from './site.mjs';
-import { icon, esc, appIcon, breadcrumbs, playButton, faq, faqLd, guideCard, checklist, link } from './ui.mjs';
+import { icon, esc, btn, appIcon, appStatus, breadcrumbs, playButton, faq, faqLd, guideCard, checklist, link } from './ui.mjs';
 import { TOOLS, toolBlock, DISCLAIMER } from './rechner.mjs';
 
 const srcDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -105,17 +105,18 @@ export const CALCULATORS = ALL.filter((g) => g.kind === 'rechner');
 export const guidesFor = (appKey) => GUIDES.filter((g) => g.app === appKey);
 export const calculatorsFor = (appKey) => CALCULATORS.filter((g) => g.app === appKey);
 
-// App-Kasten: belegte Kurzbeschreibung, Google-Play-Link mit Kampagnenkennung der Seite
+// App-Kasten: belegte Kurzbeschreibung, Google-Play-Link mit Kampagnenkennung der Seite.
+// Produkte ohne play-Link (Vorankündigung) erhalten stattdessen den Kontaktweg der Produktseite.
 function appBox(g, app) {
   const b = g.appBox || {};
   return `<div class="card gbox">
-  <p class="gbox__head">${appIcon(app, 48)}<span><strong>${app.name}</strong><small>${b.kicker || app.tagline}</small></span></p>
+  <p class="gbox__head">${appIcon(app, 48)}<span><strong>${app.name}</strong><small>${b.kicker || app.tagline}</small></span>${app.play ? '' : appStatus(app)}</p>
   ${b.text ? `<p>${b.text}</p>` : ''}
   ${b.free ? `<p class="gbox__label">Kostenlos</p>${checklist(b.free)}` : ''}
   ${b.pro ? `<p class="gbox__label">Pro – einmaliger Kauf, kein Abo</p>${checklist(b.pro)}` : ''}
   ${b.note ? `<p class="gbox__note">${b.note}</p>` : ''}
   ${b.cta ? `<p class="gbox__cta">${b.cta}</p>` : ''}
-  <div class="gbox__actions">${playButton(app, { campaign: g.campaign || g.coll.campaign, period: g.campaignPeriod })}${link(app.path, `Mehr über ${app.name}`)}</div>
+  <div class="gbox__actions">${app.play ? playButton(app, { campaign: g.campaign || g.coll.campaign, period: g.campaignPeriod }) : btn(app.contact, 'Interesse mitteilen')}${link(app.path, `Mehr über ${app.name}`)}</div>
 </div>`;
 }
 
@@ -153,7 +154,8 @@ function page(g) {
         .map(([label, href]) => `<a href="${href}" rel="noopener noreferrer">${label}</a>`)
         .join(' · ')}</p>`
     : '';
-  const mentions = { '@type': 'MobileApplication', name: app.name, url: `${SITE.url}${app.path}`, operatingSystem: 'Android' };
+  const mentions = { '@type': app.play ? 'MobileApplication' : 'SoftwareApplication', name: app.name, url: `${SITE.url}${app.path}`, operatingSystem: app.os || 'Android' };
+  const ogImage = g.ogImage || { src: `/assets/img/apps/${app.img}-feature.jpg`, w: 1024, h: 500, alt: `${app.name} – Vorstellungsgrafik` };
 
   const jsonld = [
     isTool
@@ -177,7 +179,7 @@ function page(g) {
           dateModified: g.updated,
           inLanguage: 'de-DE',
           mainEntityOfPage: `${SITE.url}${g.path}`,
-          image: `${SITE.url}/assets/img/apps/${app.img}-feature.jpg`,
+          image: `${SITE.url}${ogImage.src}`,
           author: { '@id': `${SITE.url}/#organization` },
           publisher: { '@id': `${SITE.url}/#organization` },
           about: g.about || undefined,
@@ -197,13 +199,13 @@ function page(g) {
     ogType: isTool ? 'website' : 'article',
     breadcrumbs: crumbs,
     scripts: isTool ? ['/assets/js/rechner.js'] : [],
-    ogImage: { src: `/assets/img/apps/${app.img}-feature.jpg`, w: 1024, h: 500, alt: `${app.name} – Vorstellungsgrafik` },
+    ogImage,
     jsonld,
     body: `
 <section class="phero phero--compact" aria-labelledby="page-title">
   <div class="wrap phero__inner">
     ${breadcrumbs(crumbs)}
-    <p class="eyebrow">${g.coll.label} · ${g.topic || app.category}</p>
+    ${g.stage ? '' : `<p class="eyebrow">${g.coll.label} · ${g.topic || app.category}</p>`}
     <h1 id="page-title" class="phero__title" style="max-width:20em">${g.h1}</h1>
     <p class="lead" style="max-width:40em">${g.lead}</p>
     ${
@@ -211,8 +213,10 @@ function page(g) {
         ? `<p class="gmeta">${icon('shield')}<span>Kostenlos, ohne Anmeldung, nichts wird gespeichert · rechnet wie ${app.name}</span></p>`
         : `<p class="gmeta">${icon('calendar')}<span>Stand: <time datetime="${g.updated}">${dateDe(g.updated)}</time> · Lesezeit etwa ${minutes} Min.</span></p>`
     }
+    ${g.heroActions ? `<div class="actions">${g.heroActions}</div>` : ''}
   </div>
 </section>
+${g.stage ? `<section class="section night stage" aria-labelledby="vergleich"><div class="wrap">${g.stage}</div></section>` : ''}
 ${isTool ? toolsSection(g) : ''}
 <section class="section${isTool ? '' : ' section--alt'}" style="padding-top:clamp(2.5rem,4vw,4rem)">
   <div class="wrap legal">
@@ -248,11 +252,11 @@ ${
 // Übersichtsseiten
 const INDEX = {
   ratgeber: {
-    title: 'Ratgeber: Verbrauch, Vermietung, Verein',
+    title: 'Ratgeber: Dokumente, Verbrauch, Vermietung, Verein',
     description:
-      'Praktische Ratgeber von MP Digital Labs: Zählerstände ablesen, Übernachtungssteuer für Ferienwohnungen, Strafenkatalog für die Mannschaftskasse.',
+      'Praktische Ratgeber: PDF richtig schwärzen, Zählerstände ablesen, Übernachtungssteuer für Ferienwohnungen, Strafenkatalog für die Mannschaftskasse.',
     h1: 'Wissen für den Alltag – kurz und verständlich.',
-    lead: 'Praktische Anleitungen rund um die Aufgaben, für die wir unsere Apps entwickeln: mit Checklisten, Rechenbeispielen und klaren Antworten.',
+    lead: 'Praktische Anleitungen rund um die Aufgaben, für die wir unsere Software entwickeln: mit Checklisten, Rechenbeispielen und klaren Antworten.',
     ld: (list) => ({ '@type': 'CollectionPage', name: 'Ratgeber', hasPart: list.map((g) => ({ '@type': 'Article', headline: g.h1, url: `${SITE.url}${g.path}` })) }),
   },
   rechner: {
@@ -305,7 +309,7 @@ ${groups
   <div class="wrap">
     <header class="shead">
       <div class="shead__main"><p class="eyebrow">${esc(app.category)}</p><h2 id="gruppe-${app.key}" class="shead__title">${app.name}</h2></div>
-      <p class="shead__lead">${cfg.appText?.[app.key] || app.summary}${cfg.campaign ? '' : ` ${link(app.path, 'Zur App')}`}</p>
+      <p class="shead__lead">${cfg.appText?.[app.key] || app.summary}${cfg.campaign ? '' : ` ${link(app.path, app.play ? 'Zur App' : `Zu ${app.name}`)}`}</p>
     </header>
     <div class="fgrid gguides">${l.map((g) => guideCard(g)).join('')}</div>
     ${cfg.campaign ? `<div class="actions" style="margin-top:32px">${playButton(app, { campaign: cfg.campaign })}${link(app.path, `Mehr über ${app.name}`)}</div>` : ''}

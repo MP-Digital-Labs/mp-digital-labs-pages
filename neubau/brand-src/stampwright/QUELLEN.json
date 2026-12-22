@@ -1,0 +1,23 @@
+{
+  "hinweis": "Bildoriginale zu Stampwright. Alle Namen und Dokumente in den Aufnahmen sind erfunden.",
+  "dateien": [
+    {
+      "datei": "Stampwright_Icon-A_512.png",
+      "sha256": "949d9d421fa7832c4f0e8afc5cb9b49e819979a42a051b6a9ce43017de621e9a",
+      "quelle": "Freigegebenes Programmsymbol Variante A (MP Digital Labs)",
+      "verwendung": "Website"
+    },
+    {
+      "datei": "Stampwright_Dokumentliste_de_046f9ba.png",
+      "sha256": "27b4468147953a80a41e4a182ff704a45aff8b2f8d4119f72e3b0df7783ef36b",
+      "quelle": "Eigene Aufnahme des Entwicklungsstands 046f9ba vom 22.12.2026, Ausschnitt 0,104 bis 846,592",
+      "quelleSha256": "98c06df5c2771ec68ca8795cea744b4958bd93f1eabe4c56e933c66699056d0f"
+    },
+    {
+      "datei": "Stampwright_Hinweis-Sichtpruefung_de_046f9ba.png",
+      "sha256": "94d502437b980aedf87f855b5d814de0700e7468e0234c49c1dbe2bc8c80eff3",
+      "quelle": "Eigene Aufnahme des Entwicklungsstands 046f9ba vom 22.12.2026, Ausschnitt 896,1026 bis 2056,1558",
+      "quelleSha256": "98c06df5c2771ec68ca8795cea744b4958bd93f1eabe4c56e933c66699056d0f"
+    }
+  ]
+}

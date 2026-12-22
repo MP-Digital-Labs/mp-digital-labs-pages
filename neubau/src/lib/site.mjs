@@ -1,7 +1,8 @@
 // Zentrale Unternehmens- und Produktdaten.
 // Alle Inhalte stammen aus dem bisherigen Webauftritt (Impressum, Produktseiten,
 // Datenschutzerklärungen, Google-Play-Einträge). Änderungen an Fakten bitte
-// ausschließlich hier pflegen. Öffentlich gezeigt werden nur veröffentlichte Apps.
+// ausschließlich hier pflegen. Öffentlich gezeigt werden nur veröffentlichte Apps; einzige Ausnahme ist
+// die als „In Qualitätssicherung“ gekennzeichnete Vorankündigung von Stampwright (GF-Auftrag 22.12.2026).
 
 export const SITE = {
   url: 'https://mp-digital-labs.de',
@@ -330,6 +331,32 @@ export const APPS = {
       ['Pro', 'einmalig 9,99 € · kein Abo'],
       ['Daten', 'lokal auf dem Gerät'],
       ['Konto', 'nicht erforderlich'],
+    ],
+  },
+  // Vorankündigung: Windows-Programm, in der Qualitätssicherung, noch nicht erhältlich. Kein play-Link, kein
+  // Preis, kein Termin. status 'qa' hält Stampwright aus Übersichten und Vergleichen der Apps heraus.
+  stampwright: {
+    key: 'stampwright',
+    kind: 'software',
+    name: 'Stampwright',
+    short: 'Stampwright',
+    path: '/apps/stampwright/',
+    contact: '/apps/stampwright/#kontakt',
+    os: 'Windows 10, Windows 11',
+    icon: '/assets/img/apps/sw-icon-192.webp',
+    img: 'sw',
+    status: 'qa',
+    available: false,
+    category: 'PDF-Software für Unternehmen',
+    tagline: 'PDF schwärzen und stempeln. In Vorbereitung.',
+    summary:
+      'Windows-Programm zum Schwärzen von PDF-Dokumenten, für Anlagenstempel und Bates-Nummern, mit Verarbeitung auf dem eigenen Rechner. In der Qualitätssicherung, noch nicht erhältlich.',
+    facts: [
+      ['Stand', 'in Qualitätssicherung'],
+      ['System', 'Windows 10 und 11'],
+      ['Dokumente', 'bleiben auf dem Rechner'],
+      ['Texterkennung', 'offline über Windows'],
+      ['Sprachen', 'Deutsch und Englisch'],
     ],
   },
 };

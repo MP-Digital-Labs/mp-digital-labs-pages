@@ -27,6 +27,9 @@ Wiederverwendbares System für Suchmaschinen-Einstiegsseiten. Jede App kann Ratg
 | `faq` | nein | `[[Frage, Antwort]]`; erzeugt den sichtbaren Fragenblock und `FAQPage` |
 | `sources` | nein | `[[Bezeichnung, URL]]`, für Fachangaben mit Quelle |
 | `sourcesAccessed` | nein | Abrufdatum der Quellen `JJJJ-MM-TT`, wird sichtbar angezeigt |
+| `heroActions` | nein | Schaltflächen im Seitenkopf (HTML aus `btn`) |
+| `stage` | nein | Große Grafik in voller Breite zwischen Kopf und Text; enthält ein `<h2 id="vergleich">`. Die Themenzeile über der Überschrift entfällt dann |
+| `ogImage` | nein | Eigenes Vorschaubild `{src, w, h, alt}` statt der Vorstellungsgrafik der App (`scripts/render-assets.mjs`) |
 | `related` | nein | slugs verwandter Ratgeber oder Rechner |
 | `campaign` | nein | eigener Kampagnen-Anlass statt `ratgeber`, z. B. `rechner_gas` bei einem Ratgeber mit Rechner |
 | `campaignPeriod` | nein | abweichender Zeitraum der Kampagnenkennung `JJJJMM` (Vorgabe: `CAMPAIGN_PERIOD` bzw. `utmPeriod` der App) |
