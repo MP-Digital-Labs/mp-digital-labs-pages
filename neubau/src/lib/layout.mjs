@@ -115,14 +115,14 @@ function footer() {
         <a class="ftr__mail" href="mailto:${SITE.email}">${icon('mail')}${SITE.email}</a>
       </div>
       <div class="ftr__cols">
-        ${col('Apps', [
+        ${col('Produkte', [
           [APPS.baurechner.name, APPS.baurechner.path],
           [APPS.verbrauchsmonitor.name, APPS.verbrauchsmonitor.path],
           [APPS.fewocockpit.name, APPS.fewocockpit.path],
           [APPS.kabinenkasse.name, APPS.kabinenkasse.path],
           [APPS.fuelandfortune.short, APPS.fuelandfortune.path],
           [`${APPS.stampwright.name} (in Vorbereitung)`, APPS.stampwright.path],
-          ['Alle Apps', '/apps/'],
+          ['Alle Produkte', '/apps/'],
         ])}
         ${col('Unternehmen', [
           ['Arbeitsweise', '/arbeitsweise/'],
@@ -133,15 +133,12 @@ function footer() {
           ['Support', '/support/'],
           ['Ratgeber', '/ratgeber/'],
           ['Online-Rechner', '/rechner/'],
-          ['Datenschutz BauRechner', APPS.baurechner.privacy],
-          ['Datenschutz VerbrauchsMonitor', APPS.verbrauchsmonitor.privacy],
-          ['Datenschutz FeWoCockpit', APPS.fewocockpit.privacy],
-          ['Datenschutz Kabinenkasse', APPS.kabinenkasse.privacy],
-          ['Datenschutz Fuel &amp; Fortune', APPS.fuelandfortune.privacy],
         ])}
         ${col('Rechtliches', [
           ['Impressum', '/impressum/'],
           ['Datenschutz', '/datenschutz.html'],
+          ['Datenschutz der Produkte', '/rechtliches/#produkte'],
+          ['Alle Rechtstexte', '/rechtliches/'],
         ])}
       </div>
     </div>
