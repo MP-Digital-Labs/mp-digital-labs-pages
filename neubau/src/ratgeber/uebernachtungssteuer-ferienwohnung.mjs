@@ -20,6 +20,12 @@ export default {
   campaignPeriod: '202701',
   topic: 'Ferienwohnung vermieten',
   icon: 'euro',
+  download: {
+    file: VORLAGE, image: 'belegungsplan', size: [720, 509],
+    title: 'Belegungsplan 2027',
+    text: 'Zwei Halbjahre mit Feiertagen und Kalenderwochen, dazu eine Buchungsliste mit Feldern für Personen, Nächte und Steuer.',
+    format: '3 Seiten, DIN A4 quer',
+  },
   title: 'Übernachtungssteuer und Registrierung für Ferienwohnungen',
   description:
     'Bettensteuer oder Registrierungsnummer? Was private Vermieter 2027 in Bielefeld, Hürth, Lahr und München beachten müssen. Mit Belegungsplan zum Ausdrucken.',

@@ -30,6 +30,12 @@ export default {
   cardTitle: 'PDF richtig schwärzen',
   topic: 'Dokumente',
   icon: 'doc',
+  download: {
+    file: '/assets/downloads/checkliste-pdf-schwaerzen.pdf', image: 'checkliste', size: [720, 1019],
+    title: 'Checkliste: geschwärzte Dokumente weitergeben',
+    text: 'Zwölf Prüfpunkte vom Vorbereiten bis zum Versand, mit Feldern für Bearbeitung und Kontrolle.',
+    format: '1 Seite, DIN A4',
+  },
   published: '2026-12-22',
   updated: '2026-12-22',
   about: { '@type': 'Thing', name: 'Schwärzen von PDF-Dokumenten' },

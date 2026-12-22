@@ -1,6 +1,6 @@
-import { SITE, APPS, PRICES_AS_OF, unavailableText } from '../lib/site.mjs';
+import { SITE, APPS, unavailableText } from '../lib/site.mjs';
 import { guidesFor, calculatorsFor } from '../lib/ratgeber.mjs';
-import { icon, btn, link, sectionHead, appIcon, status, facts, faq, checklist, featureGrid, steps, breadcrumbs, playButton, ctaBand, numInput, shot, gallery, plans, mark, appStatus, availabilityNote, faqLd, guideList } from '../lib/ui.mjs';
+import { icon, btn, link, sectionHead, appIcon, status, facts, faq, checklist, featureGrid, steps, breadcrumbs, playButton, ctaBand, numInput, shot, gallery, plans, qrHint, mark, appStatus, availabilityNote, faqLd, guideList } from '../lib/ui.mjs';
 
 const app = APPS.baurechner;
 const crumbs = [['Start', '/'], ['Produkte', '/apps/'], [app.name, app.path]];
@@ -113,6 +113,7 @@ export default {
         <p class="lead"><strong>${app.name}</strong> bündelt Aufmaß, Berechnungen, Material, Einkauf, Kalkulation und Projektdokumentation in einer App – für Handwerk, Renovierung und Bauprojekte.</p>
         ${availabilityNote(app, { style: 'margin-top:22px' })}
         <div class="actions">${app.available ? playButton(app, { size: 'lg', campaign: 'produktseite' }) : ''}${btn(app.support, 'Hilfe & Support', { variant: 'secondary', size: 'lg' })}</div>
+        ${qrHint(app)}
         <p class="maker">${mark(26)}<span>Eine App von <a href="/studio/">MP Digital Labs</a> aus Bielefeld</span></p>
       </div>
       <figure class="pshots">
@@ -197,7 +198,7 @@ export default {
         ? 'Die kostenlose Version enthält alle 15 Rechner und ein aktives Projekt mit beliebig vielen Aufmaßen, Materialplanung und Kalkulation. Pro ergänzt mehrere Projekte gleichzeitig, das Projekt-PDF für Kunden, Exporte und Budgetfunktionen – als einmaliger Kauf ohne Abo.'
         : `${unavailableText(app)} Zur Orientierung: Die kostenlose Version enthält alle 15 Rechner und ein aktives Projekt mit beliebig vielen Aufmaßen, Materialplanung und Kalkulation. Pro ergänzt mehrere Projekte gleichzeitig, das Projekt-PDF für Kunden, Exporte und Budgetfunktionen – als einmaliger Kauf ohne Abo.`,
     })}
-    ${plans(app, PRICES_AS_OF)}
+    ${plans(app)}
   </div>
 </section>
 

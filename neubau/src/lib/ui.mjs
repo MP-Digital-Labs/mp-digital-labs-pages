@@ -1,6 +1,7 @@
 // Wiederverwendbare UI-Bausteine. Alle Funktionen liefern HTML-Strings.
 
-import { APPS, unavailableText, playUrl } from './site.mjs';
+import { readFileSync } from 'node:fs';
+import { unavailableText, playUrl, PRICES_AS_OF } from './site.mjs';
 
 export const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -243,46 +244,63 @@ export function ctaBand({ title, text, actions = '', id, cls = '' }) {
   </section>`;
 }
 
-// App-Karte mit Original-Vorstellungsgrafik (Übersichten)
-export function appCard(app, { headingLevel = 3 } = {}) {
-  const h = `h${headingLevel}`;
-  return `<article class="acard acard--${app.key} reveal">
-    <div class="acard__media">${feature(app, { sizes: '(max-width: 760px) 100vw, 600px' })}</div>
-    <div class="acard__body">
-      <div class="acard__top">${appIcon(app, 56)}${appStatus(app)}</div>
-      <p class="acard__cat">${app.category}</p>
-      <${h} class="acard__title"><a href="${app.path}">${app.name}</a></${h}>
-      <p class="acard__text">${app.summary}</p>
-      ${app.available
-        ? `<p class="acard__price">${app.pricing ? `Kostenlos laden · <strong>Pro einmalig ${app.pricing.proPrice}</strong> · kein Abo` : app.priceNote}</p>`
-        : '<p class="acard__price"><strong>Wird derzeit überarbeitet</strong> · vorübergehend nicht bei Google Play erhältlich</p>'}
-      <div class="acard__links">${link(app.path, 'Mehr erfahren')}${app.available ? link(playUrl(app, 'website'), 'Google Play', 'tlink tlink--muted') : ''}</div>
-    </div>
-  </article>`;
+// Ausschnitt aus einem Original-Screenshot (Feld peek in site.mjs), reine Zierde neben dem Produktnamen
+export function peek(app, { lazy = true } = {}) {
+  const [name, small, large, ratio, width, x, y] = app.peek;
+  return `<span class="peek" aria-hidden="true"><img src="/assets/img/apps/${name}-${small}.webp" srcset="/assets/img/apps/${name}-${small}.webp ${small}w, /assets/img/apps/${name}-${large}.webp ${large}w" sizes="340px" alt=""${lazy ? ' loading="lazy"' : ''} decoding="async" style="aspect-ratio:${ratio};width:${width}%;transform:translate(-${x}%,-${y}%)"></span>`;
 }
 
-export const allApps = () => Object.values(APPS).filter((a) => a.status === 'live' && a.kind !== 'game');
+// Preis in einer Zeile; unveröffentlichte Produkte nennen ihren Stand
+export const priceLine = (app) =>
+  app.status === 'qa'
+    ? '<span class="state">In Qualitätssicherung</span>'
+    : !app.available
+      ? 'Vorübergehend nicht erhältlich'
+      : app.pricing
+        ? `Kostenlos · Pro <strong>${app.pricing.proPrice}</strong> einmalig`
+        : 'Kostenlos · In-App-Käufe optional';
 
-// Veröffentlichte Spiele (eigene Rubrik „Spiele“ in der App-Übersicht)
-export const allGames = () => Object.values(APPS).filter((a) => a.status === 'live' && a.kind === 'game');
+// QR-Code zum Google-Play-Eintrag. Erscheint nur an Geräten mit Maus und breitem Fenster (site.css).
+// Drei Bildpunkte je Modul, damit Handykameras ihn sicher vom Bildschirm lesen.
+function qrCode(app) {
+  const [, modules] = readFileSync(new URL(`../static/assets/img/qr/${app.utm}.svg`, import.meta.url), 'utf8').match(/viewBox="\S+ \S+ (\d+)/);
+  return `<img class="qr" src="/assets/img/qr/${app.utm}.svg" width="${modules * 3}" height="${modules * 3}" alt="QR-Code: ${esc(app.name)} bei Google Play" loading="lazy" decoding="async">`;
+}
+
+// Neben der Schaltfläche im Seitenkopf der Produktseiten
+export const qrHint = (app) =>
+  app.available ? `<div class="qrhint">${qrCode(app)}<p><strong>Am Computer?</strong>Code mit dem Smartphone scannen und direkt bei Google Play öffnen.</p></div>` : '';
+
+// Unter den Preiskarten
+export const qrBand = (app) =>
+  app.available
+    ? `<div class="qrband">${qrCode(app)}<div><h3>Vom Computer aufs Smartphone</h3><p>Code mit der Kamera des Android-Geräts scannen. Er öffnet ${esc(app.name)} bei Google Play, der Download ist kostenlos.</p></div></div>`
+    : '';
+
+// Schaltfläche am Fuß einer Preiskarte
+export const planBuy = (app, text) =>
+  app.available ? `<div class="plan__buy">${playButton(app, { campaign: 'preis' })}<p>${text}</p></div>` : '';
 
 // Kostenlos & Pro – Inhalte aus APPS[x].pricing (geprüft gegen Google Play und App)
-export function plans(app, asOf) {
+export function plans(app) {
   return `<div class="compare">
       <article class="plan reveal">
         <p class="plan__label">Kostenlos</p>
         <h3 class="plan__title">${app.name}</h3>
         <p class="plan__price"><b>0 €</b>${app.available ? 'Kostenlos bei Google Play – ohne Konto' : 'Kostenlose Version, ohne Konto – derzeit vorübergehend nicht erhältlich'}</p>
         ${checklist(app.pricing.free)}
+        ${planBuy(app, 'Pro ist dafür nicht nötig.')}
       </article>
       <article class="plan plan--pro night reveal" style="--d:1">
         <p class="plan__label">Einmaliger Kauf · kein Abo</p>
         <h3 class="plan__title">${app.short} Pro</h3>
         <p class="plan__price"><b>${app.pricing.proPrice}</b>${app.available ? 'einmalig als In-App-Kauf über Google Play' : 'einmalig als In-App-Kauf über Google Play – derzeit vorübergehend nicht erhältlich'}</p>
         ${checklist(app.pricing.pro)}
-        <p class="plan__note">Preis laut Google Play, Stand ${asOf}. Die Abrechnung erfolgt über Google Play.</p>
+        <p class="plan__note">Preis laut Google Play in Deutschland, Stand ${PRICES_AS_OF}. Die Abrechnung erfolgt über Google Play.</p>
+        ${planBuy(app, 'Erst kostenlos laden, Pro dann in der App freischalten.')}
       </article>
-    </div>`;
+    </div>
+    ${qrBand(app)}`;
 }
 
 // Zahleneingabe mit optionalem Schieberegler (Mini-Demos)
@@ -343,6 +361,7 @@ export function guideCard(g, { headingLevel = 3 } = {}) {
   const h = `h${headingLevel}`;
   return `<a class="fcard gcard reveal" href="${g.path}">
     <span class="fcard__ico">${icon(g.icon || 'doc')}</span>
+    ${g.audience ? `<span class="gcard__for">${g.audience}</span>` : ''}
     <${h} class="fcard__title">${g.cardTitle || g.h1}</${h}>
     <p>${g.teaser}</p>
     <span class="gcard__more">${g.more || 'Ratgeber lesen'}${icon('arrow')}</span>

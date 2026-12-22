@@ -1,6 +1,6 @@
 // Seitengerüst: <head>, Header mit Navigation, Footer und strukturierte Daten.
 
-import { SITE, APPS, NAV } from './site.mjs';
+import { SITE, AUDIENCES, NAV } from './site.mjs';
 import { esc, icon, brand, logo, appIcon } from './ui.mjs';
 
 const abs = (p) => SITE.url + p;
@@ -22,35 +22,15 @@ export const orgLd = {
   },
 };
 
-function megaMenu() {
-  const live = [APPS.baurechner, APPS.verbrauchsmonitor, APPS.fewocockpit, APPS.kabinenkasse];
-  const game = APPS.fuelandfortune;
-  return `<div class="mega" id="menu-apps" hidden>
-    <div class="mega__inner">
-      <div class="mega__apps">
-        ${[...live, game, APPS.stampwright]
-          .map(
-            (a) => `<a class="mega__app" href="${a.path}">
-              ${appIcon(a, 44)}
-              <span><strong>${a.name}</strong><small>${a.tagline}</small></span>
-            </a>`
-          )
-          .join('')}
-      </div>
-      <div class="mega__aside">
-        <p class="mega__label">Produktportfolio</p>
-        <p>${
-          live.every((a) => a.available)
-            ? 'Unsere aktuellen Apps für konkrete Aufgaben – kostenlos bei Google Play, Pro als Einmalkauf ohne Abo.'
-            : `Unsere aktuellen Apps für konkrete Aufgaben: ${live
-                .map((a) => (a.available ? `${a.name} kostenlos bei Google Play` : `${a.name} vorübergehend nicht erhältlich`))
-                .join(', ')}. Pro jeweils als Einmalkauf ohne Abo.`
-        } Dazu das Aufbauspiel ${game.short} – kostenlos, mit optionalen In-App-Käufen – und ${APPS.stampwright.name} für Windows, derzeit in Qualitätssicherung.</p>
-        <a class="tlink" href="/apps/">Alle Produkte ansehen${icon('arrow')}</a>
-      </div>
+// Alle Produkte mit ihrer Zielgruppe, Reihenfolge aus AUDIENCES
+const menuItems = AUDIENCES.flatMap((aud) => aud.products.map((app) => ({ app, note: `Für ${aud.label}${app.status === 'qa' ? ', in Qualitätssicherung' : ''}` })));
+
+const megaMenu = () => `<div class="mega" id="menu-apps" hidden>
+    <div class="mega__apps">
+      ${menuItems.map(({ app, note }) => `<a class="mega__app" href="${app.path}">${appIcon(app, 44)}<span><strong>${esc(app.name)}</strong><small>${note}</small></span></a>`).join('')}
     </div>
+    <a class="mega__all" href="/apps/"><span>Alle Produkte und Preise</span>${icon('arrow')}</a>
   </div>`;
-}
 
 function header(path) {
   const current = (href) => (path === href || (href !== '/' && path.startsWith(href)) ? ' aria-current="page"' : '');
@@ -60,28 +40,18 @@ function header(path) {
           <button class="nav__link nav__toggle" type="button" aria-expanded="false" aria-controls="menu-apps"${path.startsWith('/apps/') ? ' data-active' : ''}>${n.label}${icon('chevron')}</button>
           ${megaMenu()}
         </li>`
-      : `<li class="nav__item"><a class="nav__link" href="${n.href}"${current(n.href)}>${n.label}</a></li>`
+      : `<li class="nav__item"><a class="nav__link" href="${n.href}"${current(n.href) || (n.also ? current(n.also) : '')}>${n.label}</a></li>`
   ).join('');
 
   const mobile = `<div class="mnav" id="mobile-nav" hidden>
     <nav class="mnav__inner" aria-label="Mobile Navigation">
       <p class="mnav__label">Produkte</p>
       <ul class="mnav__apps">
-        <li><a href="${APPS.baurechner.path}">${appIcon(APPS.baurechner, 36)}<span>${APPS.baurechner.name}</span></a></li>
-        <li><a href="${APPS.verbrauchsmonitor.path}">${appIcon(APPS.verbrauchsmonitor, 36)}<span>${APPS.verbrauchsmonitor.name}</span></a></li>
-        <li><a href="${APPS.fewocockpit.path}">${appIcon(APPS.fewocockpit, 36)}<span>${APPS.fewocockpit.name}</span></a></li>
-        <li><a href="${APPS.kabinenkasse.path}">${appIcon(APPS.kabinenkasse, 36)}<span>${APPS.kabinenkasse.name}</span></a></li>
-        <li><a href="${APPS.fuelandfortune.path}">${appIcon(APPS.fuelandfortune, 36)}<span>${APPS.fuelandfortune.short}</span></a></li>
-        <li><a href="${APPS.stampwright.path}">${appIcon(APPS.stampwright, 36)}<span>${APPS.stampwright.name} <small>in Qualitätssicherung</small></span></a></li>
-        <li><a href="/apps/">${icon('layers')}<span>Alle Produkte</span></a></li>
+        ${menuItems.map(({ app, note }) => `<li><a href="${app.path}">${appIcon(app, 40)}<span>${esc(app.short)}<small>${note}</small></span></a></li>`).join('')}
+        <li><a href="/apps/">${icon('layers')}<span>Alle Produkte und Preise</span></a></li>
       </ul>
-      <p class="mnav__label">Unternehmen</p>
       <ul class="mnav__list">
-        <li><a href="/ratgeber/"${current('/ratgeber/')}>Ratgeber</a></li>
-        <li><a href="/arbeitsweise/"${current('/arbeitsweise/')}>Arbeitsweise</a></li>
-        <li><a href="/studio/"${current('/studio/')}>Studio</a></li>
-        <li><a href="/support/"${current('/support/')}>Support</a></li>
-        <li><a href="/kontakt/"${current('/kontakt/')}>Kontakt</a></li>
+        ${NAV.filter((n) => !n.menu).map((n) => `<li><a href="${n.href}"${current(n.href)}>${n.label}</a></li>`).join('')}
       </ul>
       <a class="btn btn--primary btn--block" href="/kontakt/"><span>Kontakt aufnehmen</span>${icon('arrow')}</a>
     </nav>
@@ -116,23 +86,19 @@ function footer() {
       </div>
       <div class="ftr__cols">
         ${col('Produkte', [
-          [APPS.baurechner.name, APPS.baurechner.path],
-          [APPS.verbrauchsmonitor.name, APPS.verbrauchsmonitor.path],
-          [APPS.fewocockpit.name, APPS.fewocockpit.path],
-          [APPS.kabinenkasse.name, APPS.kabinenkasse.path],
-          [APPS.fuelandfortune.short, APPS.fuelandfortune.path],
-          [`${APPS.stampwright.name} (in Qualitätssicherung)`, APPS.stampwright.path],
-          ['Alle Produkte', '/apps/'],
+          ...menuItems.map(({ app }) => [esc(app.short) + (app.status === 'qa' ? ' (in Qualitätssicherung)' : ''), app.path]),
+          ['Alle Produkte und Preise', '/apps/'],
+        ])}
+        ${col('Wissen und Hilfe', [
+          ['Ratgeber', '/ratgeber/'],
+          ['PDF-Vorlagen', '/ratgeber/#vorlagen'],
+          ['Online-Rechner', '/rechner/'],
+          ['Support', '/support/'],
         ])}
         ${col('Unternehmen', [
+          ['Über uns', '/studio/'],
           ['Arbeitsweise', '/arbeitsweise/'],
-          ['Studio', '/studio/'],
           ['Kontakt', '/kontakt/'],
-        ])}
-        ${col('Hilfe', [
-          ['Support', '/support/'],
-          ['Ratgeber', '/ratgeber/'],
-          ['Online-Rechner', '/rechner/'],
         ])}
         ${col('Rechtliches', [
           ['Impressum', '/impressum/'],

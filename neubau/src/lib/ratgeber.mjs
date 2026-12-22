@@ -16,7 +16,7 @@
 import { readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { SITE, APPS } from './site.mjs';
+import { SITE, APPS, PRODUCTS, audienceOf } from './site.mjs';
 import { icon, esc, btn, appIcon, appStatus, breadcrumbs, playButton, faq, faqLd, guideCard, checklist, link } from './ui.mjs';
 import { TOOLS, toolBlock, DISCLAIMER } from './rechner.mjs';
 
@@ -85,7 +85,7 @@ for (const [key, coll] of Object.entries(COLLECTIONS)) {
     const g = (await import(pathToFileURL(path.join(dir, f)).href)).default;
     validate(g, f, coll);
     if (ALL.some((x) => x.slug === g.slug)) throw new Error(`slug doppelt: ${g.slug}`);
-    ALL.push({ ...g, kind: key, coll, path: `${coll.base}${g.slug}/`, more: coll.more });
+    ALL.push({ ...g, kind: key, coll, path: `${coll.base}${g.slug}/`, more: coll.more, audience: key === 'ratgeber' ? `Für ${audienceOf(APPS[g.app]).label}` : '' });
   }
 }
 // Reihenfolge: optionales Feld order (kleiner zuerst), sonst nach slug
@@ -252,11 +252,11 @@ ${
 // Übersichtsseiten
 const INDEX = {
   ratgeber: {
-    title: 'Ratgeber: Dokumente, Verbrauch, Vermietung, Verein',
+    title: 'Ratgeber und kostenlose PDF-Vorlagen',
     description:
-      'Praktische Ratgeber: PDF richtig schwärzen, Zählerstände ablesen, Übernachtungssteuer für Ferienwohnungen, Strafenkatalog für die Mannschaftskasse.',
-    h1: 'Wissen für den Alltag – kurz und verständlich.',
-    lead: 'Praktische Anleitungen rund um die Aufgaben, für die wir unsere Software entwickeln: mit Checklisten, Rechenbeispielen und klaren Antworten.',
+      'Kostenlose PDF-Vorlagen: Belegungsplan 2027, Strafenkatalog und Checkliste zum Schwärzen. Dazu Ratgeber zu Zählerstand, Gasverbrauch und Vermietung.',
+    h1: 'Ratgeber und Vorlagen zum Ausdrucken.',
+    lead: 'Vorlagen, Anleitungen und Rechner für Verbrauch, Vermietung, Verein, Bau und Dokumente. Alles kostenlos und ohne Anmeldung.',
     ld: (list) => ({ '@type': 'CollectionPage', name: 'Ratgeber', hasPart: list.map((g) => ({ '@type': 'Article', headline: g.h1, url: `${SITE.url}${g.path}` })) }),
   },
   rechner: {
@@ -322,5 +322,62 @@ ${groups
   };
 }
 
-export const guidePages = () => [indexPage('ratgeber'), ...GUIDES.map(page)];
+// Ratgeberübersicht: erst die Druckvorlagen (Feld download der Ratgeber), dann die Ratgeber, dann die Rechner.
+// Neue Vorlagen, Ratgeber und Rechner erscheinen automatisch.
+const downloadCard = (g) => `<article class="dl">
+        <a class="dl__sheet${g.download.size[0] > g.download.size[1] ? ' dl__sheet--wide' : ''}" href="${g.download.file}" tabindex="-1" aria-hidden="true"><img src="/assets/img/vorlagen/${g.download.image}-720.webp" width="${g.download.size[0]}" height="${g.download.size[1]}" alt="" loading="lazy" decoding="async"></a>
+        <div class="dl__copy">
+          <h3>${g.download.title}</h3>
+          <p>${g.download.text}</p>
+          <p class="dl__meta">${g.audience} · PDF, ${g.download.format}</p>
+          <div class="actions">${btn(g.download.file, 'PDF öffnen', { size: 'sm', iconName: 'doc' })}${link(g.path, 'Zum Ratgeber')}</div>
+        </div>
+      </article>`;
+
+function guideIndex() {
+  const coll = COLLECTIONS.ratgeber;
+  const cfg = INDEX.ratgeber;
+  const crumbs = [['Start', '/'], ['Ratgeber &amp; Vorlagen', coll.base]];
+  // Reihenfolge der Zielgruppen wie auf der Startseite
+  const list = [...GUIDES].sort((a, b) => PRODUCTS.indexOf(APPS[a.app]) - PRODUCTS.indexOf(APPS[b.app]) || (a.order ?? 99) - (b.order ?? 99));
+  return {
+    path: coll.base,
+    title: cfg.title,
+    description: cfg.description,
+    priority: 0.8,
+    lastmod: list.map((g) => g.updated).sort().pop(),
+    breadcrumbs: [['Start', '/'], ['Ratgeber & Vorlagen', coll.base]],
+    jsonld: [{ ...cfg.ld(list), url: `${SITE.url}${coll.base}`, inLanguage: 'de-DE' }],
+    body: `
+<section class="phero phero--compact" aria-labelledby="page-title">
+  <div class="wrap phero__inner">
+    ${breadcrumbs(crumbs)}
+    <h1 id="page-title" class="phero__title">${cfg.h1}</h1>
+    <p class="lead" style="max-width:40em">${cfg.lead}</p>
+    <nav class="jump" aria-label="Inhalt dieser Seite"><ul><li><a href="#vorlagen">PDF-Vorlagen</a></li><li><a href="#ratgeber">Ratgeber</a></li><li><a href="#rechner">Online-Rechner</a></li></ul></nav>
+  </div>
+</section>
+<section class="section section--alt" aria-labelledby="vorlagen">
+  <div class="wrap">
+    <h2 id="vorlagen" class="shead__title">Kostenlose PDF-Vorlagen</h2>
+    <div class="dls">${list.filter((g) => g.download).map(downloadCard).join('')}</div>
+  </div>
+</section>
+<section class="section" aria-labelledby="ratgeber">
+  <div class="wrap">
+    <h2 id="ratgeber" class="shead__title">Ratgeber</h2>
+    <div class="fgrid gguides">${list.map((g) => guideCard(g)).join('')}</div>
+  </div>
+</section>
+<section class="section section--alt" aria-labelledby="rechner">
+  <div class="wrap calcs">
+    <div><h2 id="rechner" class="shead__title">Online-Rechner für Bau und Renovierung</h2><p>Direkt im Browser rechnen, nichts wird gespeichert.</p>${link('/rechner/', 'Alle Rechner ansehen')}</div>
+    <ul>${CALCULATORS.map((g) => `<li><a href="${g.path}">${icon(g.icon || 'calc')}<span><strong>${g.cardTitle || g.h1}</strong><small>${g.teaser}</small></span>${icon('arrow')}</a></li>`).join('')}</ul>
+  </div>
+</section>
+`,
+  };
+}
+
+export const guidePages = () => [guideIndex(), ...GUIDES.map(page)];
 export const calculatorPages = () => [indexPage('rechner'), ...CALCULATORS.map(page)];

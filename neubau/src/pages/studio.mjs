@@ -1,121 +1,117 @@
-import { SITE, APPS, unavailableText } from '../lib/site.mjs';
-import { icon, btn, sectionHead, breadcrumbs, ctaBand, logo, eyebrow, appIcon } from '../lib/ui.mjs';
+import { SITE, AUDIENCES, PRODUCTS, productKind } from '../lib/site.mjs';
+import { icon, esc, btn, link, breadcrumbs, ctaBand, logo, appIcon } from '../lib/ui.mjs';
 
-const crumbs = [['Start', '/'], ['Studio', '/studio/']];
+// Unternehmensvorstellung. Die Adresse /studio/ bleibt aus Gründen der Auffindbarkeit bestehen.
+// Nur belegte Angaben: Impressum, Produktseiten, Datenschutzerklärungen. Keine Kundenstimmen, Zahlen oder
+// Lebenslaufangaben ohne Freigabe der GF.
+const crumbs = [['Start', '/'], ['Über uns', '/studio/']];
 
-const values = [
-  ['Zweck vor Umfang', 'Jedes Produkt bekommt einen klaren Zweck und einen bewusst abgegrenzten Funktionsumfang. Was nicht gebraucht wird, wird nicht gebaut.'],
-  ['Privacy by Design', 'Datenschutz ist von Anfang an mitgedacht – unabhängig von der eingesetzten Technologie. Unsere aktuellen Apps speichern Daten lokal, benötigen kein Konto und verzichten auf eigenes Tracking.'],
-  ['Ehrliche Produkte', 'Schätzungen werden als Schätzungen ausgewiesen, Preise sind klar und nachvollziehbar. Bei unseren aktuellen Apps bleibt die kostenlose Version nutzbar, Pro gibt es als Einmalkauf ohne Abo.'],
-  ['Langfristig wartbar', 'Schlanke Produkte sind stabiler und lassen sich zuverlässig weiterentwickeln. Qualität entsteht durch Verzicht auf Unnötiges.'],
+const count = (n, one, many) => `${['kein', 'ein', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'][n] || n} ${n === 1 ? one : many}`;
+const by = (kind) => PRODUCTS.filter((a) => a.kind === kind);
+
+// Persönliche Worte des Inhabers (Entwurf vom 22.12.2026, nur mit bestätigtem Wortlaut veröffentlichen).
+// Ein Porträtfoto kann später in der linken Spalte ergänzt werden.
+const greeting = [
+  'MP Digital Labs ist mein Unternehmen. Hier entstehen Programme für Aufgaben, die sonst auf Zetteln oder in Tabellen landen: ein Aufmaß, ein Zählerstand, eine Buchung, ein offener Betrag in der Mannschaftskasse.',
+  'Mir ist wichtig, dass Sie vor dem Download wissen, was ein Programm kann, was es kostet und wo seine Grenzen liegen. Fehlt Ihnen etwas oder funktioniert etwas nicht wie erwartet, schreiben Sie mir.',
 ];
 
-// Portfolio in der Reihenfolge der Startseite; vorübergehend nicht erhältliche Apps werden genannt
-const portfolio = [
-  [APPS.baurechner, 'br'],
-  [APPS.verbrauchsmonitor, 'vm'],
-  [APPS.fewocockpit, 'fw'],
-  [APPS.kabinenkasse, 'kk'],
-  [APPS.fuelandfortune, 'ff'],
-  [APPS.stampwright, 'sw'],
+// Grundsätze, belegt durch Produktseiten und Datenschutzerklärungen
+const commitments = [
+  ['Preise stehen vor dem Download fest', 'Bei unseren vier Apps sehen Sie auf der Website, was kostenlos ist und was Pro einmalig kostet. Ein Abo gibt es nicht.', '/apps/', 'Produkte und Preise'],
+  ['Ihre Daten bleiben bei Ihnen', 'Die vier Apps speichern Projekte, Zählerstände, Buchungen und Kassendaten auf Ihrem Gerät, ohne Benutzerkonto. Was beim Kauf oder Abruf übertragen wird, steht in der Datenschutzerklärung des Produkts.', '/rechtliches/', 'Datenschutz je Produkt'],
+  ['Grenzen stehen auf der Produktseite', 'VerbrauchsMonitor kennzeichnet Schätzungen als Schätzungen. FeWoCockpit ist kein Channel-Manager. Bei Stampwright bleibt die eigene Sichtprüfung nötig. Das sagen wir vor dem Kauf, nicht danach.', '', ''],
+  ['Sie erreichen uns direkt', `Ihre Nachricht geht ohne Formulardienst an uns und wird persönlich beantwortet. Telefonisch erreichen Sie uns unter <a class="inline-link nowrap" href="${SITE.phone.href}">${SITE.phone.label}</a>.`, '/kontakt/', 'Kontakt'],
 ];
-function portfolioLead() {
-  const paused = portfolio.map(([a]) => a).filter((a) => a !== APPS.stampwright && !a.available);
-  const play = paused.length
-    ? paused.map((a) => unavailableText(a)).join(' ')
-    : 'Vier Android-Apps und ein Aufbauspiel sind bei Google Play erhältlich.';
-  return `${play} Stampwright für Windows ist in der Qualitätssicherung und noch nicht erhältlich.`;
-}
 
-const keyfacts = [
-  ['user', `Inhabergeführt von ${SITE.owner}`],
-  ['pin', `Sitz in ${SITE.address.city}`],
-  ['layers', 'Ausschließlich eigene Softwareprodukte'],
-  ['play', 'Aktueller Vertrieb über Google Play'],
-  ['doc', 'Einzelunternehmen'],
+const method = [
+  ['Beobachten', 'Jedes Produkt beginnt bei einer konkreten Aufgabe aus dem Alltag, nicht bei einer Technologie.'],
+  ['Reduzieren', 'Wir grenzen den Funktionsumfang bewusst ab, damit die Bedienung ohne Einarbeitung verständlich bleibt.'],
+  ['Pflegen', 'Nach der Veröffentlichung geht die Arbeit weiter: Rückmeldungen auswerten, verbessern, stabil halten.'],
+];
+
+const company = [
+  ['Inhaber', SITE.owner],
+  ['Rechtsform', 'Einzelunternehmen'],
+  ['Sitz', `${SITE.address.city}, ${SITE.address.country}`],
+  ['Angebot', 'Ausschließlich eigene Softwareprodukte'],
+  ['Vertrieb', 'Google Play'],
+  ['Telefon', `<a href="${SITE.phone.href}">${SITE.phone.label}</a>`],
+  ['E-Mail', `<a href="mailto:${SITE.email}">${SITE.email}</a>`],
 ];
 
 export default {
   path: '/studio/',
-  title: 'Über uns – Softwarestudio aus Bielefeld',
+  title: 'Über uns',
   description:
-    'MP Digital Labs ist das inhabergeführte Softwarestudio von Manuel Petersson in Bielefeld. Wir entwickeln eigene Softwareprodukte mit klarem Nutzen.',
+    'MP Digital Labs ist das inhabergeführte Softwareunternehmen von Manuel Petersson in Bielefeld: eigene Produkte, klare Preise, persönliche Antworten.',
   priority: 0.7,
   breadcrumbs: crumbs,
+  jsonld: [{ '@type': 'AboutPage', name: 'Über uns – MP Digital Labs', url: `${SITE.url}/studio/`, inLanguage: 'de-DE', mainEntity: { '@id': `${SITE.url}/#organization` } }],
   body: `
 <section class="phero" aria-labelledby="page-title">
   <div class="wrap phero__inner">
     ${breadcrumbs(crumbs)}
     <div class="phero__split">
       <div>
-        <p class="eyebrow">Studio</p>
-        <h1 id="page-title" class="phero__title">Software mit klarem Zweck – entwickelt in Bielefeld.</h1>
-        <p class="lead">MP Digital Labs ist das unabhängige, inhabergeführte Softwarestudio von ${SITE.owner}. Wir entwickeln und vertreiben ausschließlich eigene Softwareprodukte – mit dem Anspruch, dass sie im Alltag verständlich, zuverlässig und dauerhaft nutzbar sind. Technologie, Plattform und Preismodell richten sich nach der Aufgabe des jeweiligen Produkts.</p>
+        <h1 id="page-title" class="phero__title">Eigene Software aus Bielefeld, persönlich verantwortet.</h1>
+        <p class="lead">MP Digital Labs ist das inhabergeführte Softwareunternehmen von ${SITE.owner}. Wir entwickeln und vertreiben ausschließlich eigene Produkte: ${count(by(undefined).length, 'Android-App', 'Android-Apps')}, ${count(by('game').length, 'Aufbauspiel', 'Spiele')} und ${count(by('software').length, 'Windows-Programm', 'Windows-Programme')} in der Qualitätssicherung.</p>
       </div>
       <div class="brandstage"><div class="rings" aria-hidden="true"></div>${logo(300, 'logo--xl', { lazy: false })}</div>
     </div>
   </div>
 </section>
 
-<section class="section" aria-labelledby="produkte">
-  <div class="wrap">
-    ${sectionHead({
-      label: 'Aktuelles Portfolio',
-      id: 'produkte',
-      title: 'Apps, ein Spiel und Windows-Software.',
-      lead: portfolioLead(),
-    })}
-    <div class="appline">
-      ${portfolio
-        .map(
-          ([a, tone], i) => `<article class="appline__item reveal" style="--d:${i}">
-        ${appIcon(a, 60)}
-        <div><p class="appline__cat" style="color:var(--${tone})">${a.category.replace('&', '&amp;')}</p><h3><a href="${a.path}">${a.name.replace('&', '&amp;')}</a></h3><p>${a.tagline}</p></div>
-        ${icon('arrow')}
-      </article>`
-        )
-        .join('')}
-    </div>
-  </div>
-</section>
-
-<section class="section section--alt" aria-labelledby="werte">
+<section class="section section--alt" aria-labelledby="inhaber">
   <div class="wrap lay-aside">
-    ${sectionHead({
-      label: 'Haltung',
-      id: 'werte',
-      title: 'Wofür wir stehen.',
-      lead: 'Digitale Produkte sollen Probleme lösen – nicht neue schaffen. Diese vier Grundsätze leiten jede Entscheidung.',
-      cls: 'shead--stack lay-aside__head',
-    })}
-    <ol class="vlist">
-      ${values
-        .map(
-          ([t, d], i) => `<li class="reveal"><span>${String(i + 1).padStart(2, '0')}</span><div><h3>${t}</h3><p>${d}</p></div></li>`
-        )
-        .join('')}
-    </ol>
+    <h2 id="inhaber" class="shead__title">Guten Tag, ich bin ${SITE.owner}.</h2>
+    <div class="greeting">
+      ${greeting.map((p) => `<p>${p}</p>`).join('')}
+      <p class="greeting__sign"><strong>${SITE.owner}</strong>Inhaber von MP Digital Labs</p>
+    </div>
   </div>
 </section>
 
-<section class="section night" aria-labelledby="leitsatz">
-  <div class="aura" aria-hidden="true"></div>
-  <div class="wrap split split--center">
-    <div class="reveal">
-      ${eyebrow('', 'Unser Anspruch')}
-      <h2 id="leitsatz" class="motto">Ideas drive<br><span class="shine">progress.</span></h2>
+<section class="section" aria-labelledby="zusagen">
+  <div class="wrap lay-aside">
+    <div class="lay-aside__head"><h2 id="zusagen" class="shead__title">Worauf Sie sich verlassen können.</h2><p class="shead__lead" style="margin-top:18px">Vier Grundsätze, nach denen wir arbeiten.</p></div>
+    <ul class="vlist vlist--plain">
+      ${commitments.map(([t, d, href, label]) => `<li><h3>${t}</h3><p>${d}</p>${href ? link(href, label) : ''}</li>`).join('')}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="produkte">
+  <div class="wrap">
+    <h2 id="produkte" class="shead__title">Woran wir arbeiten.</h2>
+    <div class="appline">
+      ${AUDIENCES.flatMap((aud) => aud.products.map((a) => `<article class="appline__item">
+        ${appIcon(a, 60)}
+        <div><h3><a href="${a.path}">${esc(a.name)}</a></h3><p>${productKind(a)} für ${aud.label}${a.status === 'qa' ? ', in Qualitätssicherung' : ''}</p></div>
+        ${icon('arrow')}
+      </article>`)).join('')}
     </div>
-    <div class="reveal" style="--d:1">
-      <p class="lead">Gute Produkte entstehen dort, wo klare Ideen, konsequente Entwicklung und echter Nutzwert zusammenkommen. Deshalb bleiben wir bewusst bei dem, was wir selbst verantworten können: unseren eigenen Produkten.</p>
-      <ul class="facts-inline" aria-label="Eckdaten">${keyfacts.map(([ic, t]) => `<li>${icon(ic)}${t}</li>`).join('')}</ul>
-    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="arbeitsweise">
+  <div class="wrap">
+    <div class="for-head"><h2 id="arbeitsweise" class="shead__title">So entsteht ein Produkt.</h2>${link('/arbeitsweise/', 'Arbeitsweise mit Beispielen')}</div>
+    <ol class="trio">${method.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="unternehmen">
+  <div class="wrap lay-aside">
+    <div><h2 id="unternehmen" class="shead__title">Das Unternehmen auf einen Blick.</h2><p style="margin-top:18px">${link('/impressum/', 'Vollständiges Impressum')}</p></div>
+    <dl class="company">${company.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
   </div>
 </section>
 
 ${ctaBand({
   title: 'Lernen wir uns kennen.',
-  text: 'Ob Frage, Idee oder Feedback zu unseren Apps – wir freuen uns über Ihre Nachricht.',
-  actions: `${btn('/kontakt/', 'Kontakt aufnehmen', { variant: 'primary', size: 'lg' })}${btn('/arbeitsweise/', 'Unsere Arbeitsweise', { variant: 'secondary', size: 'lg' })}`,
+  text: 'Ob Frage, Idee oder Hinweis zu einem Produkt: Wir freuen uns über Ihre Nachricht.',
+  actions: btn('/kontakt/', 'Kontakt aufnehmen', { variant: 'primary', size: 'lg' }),
 })}
 `,
 };

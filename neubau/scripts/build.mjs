@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { layout } from '../src/lib/layout.mjs';
-import { SITE } from '../src/lib/site.mjs';
+import { SITE, PRODUCTS, qrUrl } from '../src/lib/site.mjs';
 import { runTests } from '../test/rechner.test.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -94,6 +94,13 @@ for (const p of pages) {
   for (const m of p.html.matchAll(/\shref="#([^"]+)"/g)) {
     if (!idsByFile.get(p.file).has(m[1])) problems.push(`${p.path}: Anker fehlt → #${m[1]}`);
   }
+}
+
+// QR-Codes müssen auf den Google-Play-Eintrag ihres Produkts zeigen
+for (const app of PRODUCTS.filter((a) => a.available)) {
+  const file = path.join(dist, 'assets', 'img', 'qr', `${app.utm}.svg`);
+  const target = existsSync(file) ? (await readFile(file, 'utf8')).match(/<desc>(.*?)<\/desc>/)?.[1].replaceAll('&amp;', '&') : 'fehlt';
+  if (target !== qrUrl(app)) problems.push(`QR-Code ${app.utm}.svg: erwartet ${qrUrl(app)}, gefunden ${target}`);
 }
 
 // Bestehende URLs der bisherigen Website müssen weiterhin existieren
