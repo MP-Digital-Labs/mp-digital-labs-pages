@@ -19,6 +19,7 @@ const uses = [
 
 const limits = [
   ['Die Sichtprüfung bleibt', 'Suche und Texterkennung können Stellen übersehen. Jede Ausgabe gehört vor der Weitergabe durchgesehen, Scans und Bilder ganz besonders.'],
+  ['Suchbegriffe ohne Akzentzeichen davor', 'Beginnt ein Suchbegriff selbst mit einem einzelnen Akzentzeichen, etwa „´Ünal´“, kann die Suche ihn in einzelnen Schriften wie Cambria übersehen. Geben Sie den Begriff ohne dieses Zeichen ein, also „Ünal“.'],
   ['Geschützte Dateien', 'PDF-Dateien mit Kennwortschutz werden übersprungen und in der Liste entsprechend gemeldet.'],
   ['Digitale Signaturen', 'Eine Kopie mit Schwärzung oder Stempel ist eine neue Datei. Die Signatur des Originals gilt für sie nicht mehr.'],
   ['Rechtliche Bewertung', 'Was geschwärzt werden muss, entscheiden Sie. Das Programm kann diese Frage nicht beantworten.'],
