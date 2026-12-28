@@ -11,8 +11,7 @@ const crumbs = [['Start', '/'], ['Produkte', '/apps/'], [app.name, app.path]];
 const tablet = (nr, alt, { sizes, lazy = true, cls = '' } = {}) =>
   `<img class="tabshot ${cls}" src="/assets/img/apps/fw-tab-${nr}-1600.webp" srcset="/assets/img/apps/fw-tab-${nr}-800.webp 800w, /assets/img/apps/fw-tab-${nr}-1600.webp 1600w" sizes="${sizes}" width="1600" height="900" alt="${alt}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
 
-// OFFEN vor Veröffentlichung: Beide Videos nennen am Ende die alte Grenze (fünf laufende Buchungen) und müssen ersetzt werden.
-// Videos aus dem Werbemittelpaket 1.1.0 (16:9, auf 1280 × 720 verkleinert): laden erst beim Abspielen
+// Videos aus dem Werbemittelpaket 1.1.1 (16:9, auf 1280 × 720 verkleinert): laden erst beim Abspielen
 const video = (nr, file, label, caption) => `<figure class="vclip">
       <video controls playsinline preload="none" width="1280" height="720" poster="/assets/img/apps/fw-video-${nr}-1280.webp" aria-label="${label}">
         <source src="/assets/video/${file}" type="video/mp4">
