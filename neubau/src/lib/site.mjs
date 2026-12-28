@@ -183,8 +183,15 @@ export const APPS = {
       'Tägliche Missionen und Tagesgeschenk',
     ],
     status: 'live',
-    // Produktion seit 03.12.2026 (1.0.0, Code 39); aktuell 1.0.1 (Code 40), veröffentlicht 03.12.2026
-    available: true,
+    // Produktion seit 03.12.2026 (1.0.0, Code 39), zuletzt 1.0.1 (Code 40). Seit 26.12.2026 auf Wunsch der GF bis zum
+    // Relaunch nicht bei Google Play. Zum Relaunch auf true stellen: Links, QR-Codes und Texte sind dann wieder da.
+    available: false,
+    // Hinweistext der GF vom 28.12.2026, wortgleich; erscheint nur bei available: false
+    pause: {
+      title: 'Fuel & Fortune wird größer!',
+      text: 'Eine neue Spielgeneration mit komplett überarbeiteter 3D-Welt, lebendiger Wirtschaftssimulation und umfangreichen Erweiterungsmöglichkeiten befindet sich in Entwicklung.',
+      state: 'Die bisherige Version ist vorübergehend nicht verfügbar.',
+    },
     category: 'Spiel · Simulation',
     tagline: 'Von der ersten Zapfsäule zum Tankstellen-Imperium.',
     summary:
