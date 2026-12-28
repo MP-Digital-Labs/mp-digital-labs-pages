@@ -170,7 +170,7 @@ export function gallery(app) {
         .join('')}
     </ul>
     <div class="gallery__bar">
-      <p class="gallery__src">${icon('play', 'ico--fill')}Originalbilder aus dem Google-Play-Eintrag · ${app.screenshots.length} Screenshots</p>
+      <p class="gallery__src">${icon('play', 'ico--fill')}${app.shotSource || 'Originalbilder aus dem Google-Play-Eintrag'} · ${app.screenshots.length} Screenshots</p>
       <div class="gallery__nav">
         <button class="gallery__arrow" type="button" data-dir="-1" aria-label="Vorherige Screenshots">${icon('arrow', 'ico--flip')}</button>
         <button class="gallery__arrow" type="button" data-dir="1" aria-label="Weitere Screenshots">${icon('arrow')}</button>

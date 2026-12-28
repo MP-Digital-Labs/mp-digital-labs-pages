@@ -238,41 +238,43 @@ export const APPS = {
     icon: '/assets/img/apps/fw-icon-192.webp',
     img: 'fw',
     storeName: 'FeWoCockpit: Belegungsplan',
-    // Store-Screenshots aus dem öffentlichen Google-Play-Eintrag (de-DE, Stand 22. Dezember 2026, Version 1.0.1);
-    // Bild 4 und 7 neu mit 1.0.1. Format 1080 × 2340 (deshalb eigenes Seitenverhältnis)
+    // Ansichten der Version 1.1.0, dieselben Bilder wie im Google-Play-Eintrag (de-DE, 28. Dezember 2026), 1440 × 2560
     screenshots: [
-      'Wechseltage: wer abreist, wer ankommt, was offen ist',
-      'Gäste und Stammgäste auf einen Blick',
       'Belegungsplan für alle Unterkünfte',
+      'Buchung mit Preis, Zahlungen und Rechnung',
+      'Rechnung als PDF mit eigenem Logo (Pro)',
+      'Wechseltage: wer abreist, wer ankommt, was offen ist',
+      'Einnahmen je Monat und Unterkunft (Pro)',
       'Quartalsauswertung für die Kurtaxe (Pro)',
-      'Portal-Kalender im Belegungsplan',
-      'Buchung mit Preis, Zahlungen und Reinigung',
-      'Einnahmen je Monat und Unterkunft',
+      'Portal-Kalender im Belegungsplan (Pro)',
+      'Gäste und Stammgäste auf einen Blick',
     ],
-    shotRatio: [480, 1040],
+    shotSource: 'Echte Ansichten der App mit erfundenen Beispieldaten',
     status: 'live',
-    // Produktion seit 16.12.2026, aktuell 1.0.1 (Code 2) seit 22.12.2026, 173 Länder
+    // Produktion seit 16.12.2026 (1.0.0), aktuell 1.1.0 (Code 3) seit 28.12.2026, 173 Länder
     available: true,
     category: 'Vermietung & Ferienwohnung',
     tagline: 'Der Belegungsplan für private Vermieter.',
     summary:
-      'Belegungsplan, Buchungen, Gäste und Zahlungen für private Vermieter von Ferienwohnungen – lokal auf dem Gerät, ohne Konto und ohne Abo.',
-    offer: { free: 'eine Unterkunft mit vollständigem Belegungskalender', pro: 'mehrere Unterkünfte, Portal-Kalender, Einnahmen und Exporte' },
-    peek: ['fw-shot-3', 480, 941, '480 / 1040', 128, 0, 6],
-    // Geprüft am 22. Dezember 2026 gegen den veröffentlichten Google-Play-Eintrag 1.0.1 (de-DE); Preis und Umfang der kostenlosen Fassung:
-    // App-Code (release/1.0.0: Ausgaben.unterkuenfteKostenlos = 1), Pro-Screenshot und Preisnachweis
-    // (Releases\FeWoCockpit-DE\1.0.0+1\VEROEFFENTLICHUNG.md: 39,95 € in Deutschland).
+      'Belegungsplan, Buchungen, Gäste, Zahlungen und Rechnungen für private Vermieter von Ferienwohnungen, auf Smartphone und Tablet. Lokal auf dem Gerät, ohne Konto und ohne Abo.',
+    offer: { free: 'eine Unterkunft mit bis zu fünf laufenden Buchungen', pro: 'unbegrenzt viele Buchungen, mehrere Unterkünfte, Portal-Kalender, Rechnungen und Einnahmen' },
+    peek: ['fw-shot-1', 480, 941, '480 / 853', 128, 0, 0],
+    // Geprüft am 28. Dezember 2026: Umfang nach App-Code (87f9576) und Store-Texten 1.1.0, Preis nach dem öffentlichen
+    // Google-Play-Eintrag (de-DE)
     pricing: {
-      proPrice: '39,95 €',
+      proPrice: '69,99 €',
       free: [
         'eine Unterkunft mit vollständigem Belegungskalender',
+        'bis zu fünf laufende Buchungen; vergangene und stornierte zählen nicht mit',
         'Wechseltage mit An- und Abreisen',
         'Buchungen, Gäste, Anzahlungen und Zahlungen',
         'Buchungsbestätigung per WhatsApp, E-Mail oder SMS',
         'Sicherung an einem selbst gewählten Ort',
       ],
       pro: [
+        'unbegrenzt viele Buchungen',
         'mehrere Unterkünfte in einem Kalender',
+        'Rechnungen als PDF mit fortlaufender Nummer, Storno und eigenem Briefkopf (Vermietung in Deutschland, in Euro)',
         'Portal-Kalender per iCal übernehmen (nur lesend)',
         'Einnahmen je Monat und Unterkunft, Auslastung, Kurtaxe',
         'Quartalsauswertung für Kurtaxe oder Übernachtungssteuer, auch als CSV',
@@ -282,9 +284,9 @@ export const APPS = {
       ],
     },
     facts: [
-      ['Plattform', 'Android · Google Play'],
-      ['Download', 'kostenlos für eine Unterkunft'],
-      ['Pro', 'einmalig 39,95 € · kein Abo'],
+      ['Plattform', 'Android · Smartphone und Tablet'],
+      ['Download', 'kostenlos für eine Unterkunft mit bis zu fünf laufenden Buchungen'],
+      ['Pro', 'einmal 69,99 €, dauerhaft nutzen · kein Abo'],
       ['Daten', 'lokal auf dem Gerät'],
       ['Konto', 'nicht erforderlich'],
     ],
@@ -402,7 +404,7 @@ export const unavailableText = (app) =>
   `${app.name} wird derzeit überarbeitet und ist vorübergehend nicht bei Google Play erhältlich.`;
 
 // Preisangaben laut Google Play (Abrechnung über Google, Stand siehe PRICES_AS_OF)
-export const PRICES_AS_OF = 'Dezember 2026'; // 22.12.2026: alle vier Pro-Preise gegen Google Play (de-DE) abgeglichen
+export const PRICES_AS_OF = 'Dezember 2026'; // 22.12.2026: alle vier Pro-Preise gegen Google Play (de-DE) abgeglichen, FeWoCockpit erneut am 28.12.2026
 
 // Google-Play-Links mit Kampagnenkennung (UTM-Konzept MA-16 vom 04.12.2026):
 // referrer=utm_source=website&utm_medium=web&utm_campaign=<produkt>_<anlass>_<jjjjmm>, URL-codiert.

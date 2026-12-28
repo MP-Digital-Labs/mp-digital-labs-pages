@@ -55,17 +55,25 @@ const PLAY = {
   'ff-shot-3': null,
   'ff-shot-4': null,
   'ff-shot-5': null,
-  // FeWoCockpit: Belegungsplan 1.0.0 (Stand 16. Dezember 2026): Store-Grafiken des öffentlichen
-  // Google-Play-Eintrags (de-DE), Reihenfolge der Screenshots wie im Eintrag
+  // FeWoCockpit: Belegungsplan 1.1.0: Symbol und Vorstellungsgrafik aus dem öffentlichen Google-Play-Eintrag.
+  // Screenshots (Smartphone fw-shot, Tablet fw-tab) und Standbilder der Videos (fw-video) liegen als unveränderte
+  // Originale in .cache/play/. Abgleich mit den freigegebenen Store-Bildern 1.1.0 (SHA-256): 28. Dezember 2026.
   'fw-icon': 'pcsb/AEecphbAU5oy3fW2ZSiapiHVnRkDi_36ZEktPt2J7uEQzjQzNeDmTE5rjx_ZVaL1ZA0fbtixZXeEWKXJx2XkpjUlRmF6q4nZmg',
   'fw-feature': 'pcsb/AEecphZ3sM1ebBueih0A9_hlF25kZxcjDFM9ub_JnVRCXoebrrxZF2g0n49o2R9bVF-SkFrwoeIXNOc_EAeT0ZcHQm5NXLsc4A',
-  'fw-shot-1': 'pcsb/AEecphYjfZ7kJfgXeRS_Le3KUbqMlKX5rZJ20jSxMzRTkYJyjy2LsLsrhzh5ZGldPJBQRMXCUEqUFC5AAEKcVQ-mZbHTCqWg3ZEi',
-  'fw-shot-2': 'pcsb/AEecphZYvsestjDim4zqTnvb0RZPHMLVRUoo85V5-my1aUSZMiQ1EiPe4dRxcfYFgDvQzfw6SttLjm5psgSZ9n0DWm8V0Fzjpm1T',
-  'fw-shot-3': 'pcsb/AEecphZzHkI_WHEt1_lE4jkVH3hlmHBfz9aI6DQnDLGVvL4dWkjLELZl0nSj8ra5ZZ_GTjeX-GolnYKtsSFuLhLr4A8AtwETk8w',
-  'fw-shot-4': null, // 1.0.1: freigegebenes Store-Original, lokal in .cache/play/
-  'fw-shot-5': 'pcsb/AEecphaNgeryGUCHzSIY6MyjF0AlSk_rzyWsBdikdCnzHlo_kNRrJn6wwnK3aIpuUmsSgWYOscrukpVIcfjUf9XDMMqza8FFJJo',
-  'fw-shot-6': 'pcsb/AEecphYznCNdF2utBnt2A3yLPloaYGWsbxP3rTpmPGuuii8sYvF92wP0lYjB2oRx_7ezSSALr78FrC1cREfYtnMBcgXdwu-hbBcU',
-  'fw-shot-7': null, // 1.0.1: freigegebenes Store-Original, lokal in .cache/play/
+  'fw-shot-1': null,
+  'fw-shot-2': null,
+  'fw-shot-3': null,
+  'fw-shot-4': null,
+  'fw-shot-5': null,
+  'fw-shot-6': null,
+  'fw-shot-7': null,
+  'fw-shot-8': null,
+  'fw-tab-1': null,
+  'fw-tab-2': null,
+  'fw-tab-3': null,
+  'fw-video-1': null,
+  'fw-video-2': null,
+  'fw-og': null, // Werbebild 01 (16:9) aus dem Werbemittelpaket 1.1.0, Vorschaubild für geteilte Links
   // Kabinenkasse: Mannschaftskasse 1.0.0 (Stand 22. Dezember 2026): Store-Grafiken des öffentlichen
   // Google-Play-Eintrags (de-DE), Reihenfolge der Screenshots wie im Eintrag
   'kk-icon': 'pcsb/AEecphZLhtA4SD52sQmtANSMEUa812ZX4JljvNESAupSH_Wcf4H5wV2HAO-POLzlyZtsESqmKEPcsjQnDefExSj2c0Mjoej5UCU',
@@ -126,6 +134,12 @@ for (const name of Object.keys(PLAY).filter((n) => n.includes('-shot-'))) {
   jobs.push({ out: `assets/img/apps/${name}-480.webp`, src: name, op: 'width', size: 480, type: W, q: 0.84 });
   jobs.push({ out: `assets/img/apps/${name}-941.webp`, src: name, op: "width", size: 941, type: W, q: 0.86 }); // Originalbreite
 }
+
+// Querformate von FeWoCockpit: Tablet-Screenshots (2560 × 1440) und Standbilder der Videos (1920 × 1080)
+for (const name of Object.keys(PLAY).filter((n) => n.startsWith('fw-tab-')))
+  for (const size of [800, 1600]) jobs.push({ out: `assets/img/apps/${name}-${size}.webp`, src: name, op: 'width', size, type: W, q: 0.88 });
+for (const name of Object.keys(PLAY).filter((n) => n.startsWith('fw-video-'))) jobs.push({ out: `assets/img/apps/${name}-1280.webp`, src: name, op: 'width', size: 1280, type: W, q: 0.84 });
+jobs.push({ out: 'assets/img/apps/fw-og.jpg', src: 'fw-og', op: 'width', size: 1280, type: J, q: 0.88 });
 
 jobs.push({ out: 'assets/img/apps/sw-icon-192.webp', src: 'sw-icon', op: 'fit', size: 192, type: W, q: 0.9 });
 for (const [name, full, small] of [['sw-dokumente', 846, 480], ['sw-sichtpruefung', 1160, 640], ['sw-checkliste', 900, 480]])
