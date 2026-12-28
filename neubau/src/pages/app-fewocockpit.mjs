@@ -11,6 +11,7 @@ const crumbs = [['Start', '/'], ['Produkte', '/apps/'], [app.name, app.path]];
 const tablet = (nr, alt, { sizes, lazy = true, cls = '' } = {}) =>
   `<img class="tabshot ${cls}" src="/assets/img/apps/fw-tab-${nr}-1600.webp" srcset="/assets/img/apps/fw-tab-${nr}-800.webp 800w, /assets/img/apps/fw-tab-${nr}-1600.webp 1600w" sizes="${sizes}" width="1600" height="900" alt="${alt}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
 
+// OFFEN vor Veröffentlichung: Beide Videos nennen am Ende die alte Grenze (fünf laufende Buchungen) und müssen ersetzt werden.
 // Videos aus dem Werbemittelpaket 1.1.0 (16:9, auf 1280 × 720 verkleinert): laden erst beim Abspielen
 const video = (nr, file, label, caption) => `<figure class="vclip">
       <video controls playsinline preload="none" width="1280" height="720" poster="/assets/img/apps/fw-video-${nr}-1280.webp" aria-label="${label}">
@@ -30,8 +31,9 @@ const features = [
 ];
 
 const faqs = [
-  ['Was ist kostenlos, was enthält Pro?', `Kostenlos verwalten Sie eine Unterkunft mit bis zu fünf laufenden Buchungen. Belegungskalender, Wechseltage, Gäste, Zahlungen, Buchungsbestätigung und Sicherung sind dabei. Pro hebt die Grenze auf und schaltet mehrere Unterkünfte, Rechnungen, Portal-Kalender, Einnahmen, Quartalsauswertung, Reinigungsplanung, Exporte und Saisonpreise frei. Pro kostet einmalig ${app.pricing.proPrice}, es gibt kein Abo.`],
-  ['Was zählt als laufende Buchung?', 'Jede Anfrage und jede feste Buchung, deren Abreise noch bevorsteht. Vergangene und stornierte Buchungen zählen nicht mit. Sind fünf erreicht, legen Sie eine weitere an, sobald ein Aufenthalt vorbei ist, eine Buchung storniert wird oder Sie Pro freischalten. Ihre vorhandenen Buchungen, Zahlungen, Buchungsbestätigungen und die Sicherung nutzen Sie ohne Einschränkung weiter.'],
+  ['Was ist kostenlos, was enthält Pro?', `Kostenlos verwalten Sie eine Unterkunft mit insgesamt zwei Buchungen. Belegungskalender, Wechseltage, Gäste, Zahlungen, Buchungsbestätigung und Sicherung sind dabei. Pro hebt die Grenze auf und schaltet mehrere Unterkünfte, Rechnungen, Portal-Kalender, Einnahmen, Quartalsauswertung, Reinigungsplanung, Exporte und Saisonpreise frei. Pro kostet einmalig ${app.pricing.proPrice}, es gibt kein Abo.`],
+  ['Wie viele Buchungen sind kostenlos?', 'Zwei insgesamt, für eine Unterkunft. Vergangene, stornierte und gelöschte Buchungen zählen mit, es wird also kein Platz wieder frei. Ab der dritten Buchung brauchen Sie Pro. Ihre gespeicherten Buchungen, Gäste und Zahlungen bleiben auch ohne Pro erhalten.'],
+  // OFFEN vor Veröffentlichung: Regel für Bestandsnutzer in 1.1.1 bestätigen lassen, auch für Nutzer, die mit 1.1.0 begonnen haben
   ['Ich nutze FeWoCockpit schon länger. Gilt die Grenze auch für mich?', 'Nein, wenn auf Ihrem Gerät beim Update auf Version 1.1.0 schon Daten in FeWoCockpit gespeichert sind. Dann behalten Sie in der kostenlosen Version unbegrenzt viele Buchungen für eine Unterkunft. Nach einem Gerätewechsel oder einer Neuinstallation gilt das, sobald Sie Ihre Datensicherung einspielen. Mit Pro gibt es ohnehin keine Grenze.'],
   ['Ist Pro ein Abo?', `Nein. Pro ist ein Lifetime-Kauf: Sie zahlen einmal über Google Play und nutzen die Pro-Funktionen dauerhaft, ohne Verlängerung und ohne laufende Kosten. In Deutschland kostet Pro ${app.pricing.proPrice}; in anderen Ländern zeigt Google Play vor dem Kauf den Preis in Ihrer Währung. Der Kauf ist an Ihr Google-Play-Konto gebunden und gilt auf Ihren Geräten mit demselben Konto.`],
   ['Läuft FeWoCockpit auf dem Tablet?', 'Ja, auf Android-Tablets mit eigener Ansicht: Im Querformat stehen Kalender und Buchung nebeneinander. Sie ist auch in der kostenlosen Version enthalten. Smartphone und Tablet gleicht die App nicht automatisch ab, weil Ihre Daten nur auf dem Gerät liegen. Auf ein anderes Gerät übertragen Sie sie mit der Sicherung.'],
@@ -93,7 +95,7 @@ export default {
         <div class="prodhero__id">${appIcon(app, 72)}<div><span class="prodhero__cat">${app.category}</span>${appStatus(app)}</div></div>
         <h1 id="page-title" class="phero__title">Der Belegungsplan für Ihre Ferienwohnung.</h1>
         <p class="lead"><strong>${app.name}</strong> zeigt privaten Vermietern Buchungen, Gäste, Zahlungen und alle Wechseltage auf einen Blick, auf dem Smartphone und auf dem Tablet. Rechnungen erstellen Sie mit Pro direkt aus der Buchung.</p>
-        <p class="offerline">Kostenlos für eine Unterkunft mit bis zu fünf laufenden Buchungen. <strong>Pro einmalig ${app.pricing.proPrice}, kein Abo.</strong></p>
+        <p class="offerline">Kostenlos für eine Unterkunft mit insgesamt zwei Buchungen. <strong>Pro einmalig ${app.pricing.proPrice}, kein Abo.</strong></p>
         <p class="note" style="margin-top:22px">${icon('shield')}<span><strong>Ihre Daten bleiben bei Ihnen:</strong> Buchungs- und Gästedaten liegen nur auf Ihrem Gerät – kein Konto, keine Werbung, kein Tracking, keine Cloud.</span></p>
         <div class="actions">${playButton(app, { size: 'lg', campaign: 'produktseite' })}${btn(app.support, 'Hilfe & Support', { variant: 'secondary', size: 'lg' })}</div>
         ${qrHint(app)}
@@ -212,7 +214,7 @@ export default {
 
 ${ctaBand({
   title: 'Den Belegungsplan immer dabei.',
-  text: `FeWoCockpit laden Sie kostenlos bei Google Play, für eine Unterkunft mit bis zu fünf laufenden Buchungen. Pro kaufen Sie bei Bedarf einmalig für ${app.pricing.proPrice}, ohne Abo. Fragen beantworten wir gern im Support-Bereich.`,
+  text: `FeWoCockpit laden Sie kostenlos bei Google Play, für eine Unterkunft mit insgesamt zwei Buchungen. Pro kaufen Sie bei Bedarf einmalig für ${app.pricing.proPrice}, ohne Abo. Fragen beantworten wir gern im Support-Bereich.`,
   actions: `${playButton(app, { size: 'lg', campaign: 'produktseite' })}${btn(app.support, 'Zum Support', { variant: 'secondary', size: 'lg' })}`,
 })}
 `,

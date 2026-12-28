@@ -31,7 +31,7 @@ const cards = [
     app: fw,
     text: 'Fragen zu Belegungsplan, Buchungen, Zahlungen, Portal-Kalendern, Pro oder Sicherung.',
     faqs: [
-      ['Warum kann ich keine weitere Buchung anlegen?', 'In der kostenlosen Version sind bis zu fünf laufende Buchungen möglich. Laufend sind Anfragen und feste Buchungen, deren Abreise noch bevorsteht. Eine neue Buchung legen Sie an, sobald ein Aufenthalt vorbei ist, eine Buchung storniert wird oder Sie Pro freischalten. Alle vorhandenen Daten bleiben nutzbar.'],
+      ['Warum kann ich keine weitere Buchung anlegen?', 'In der kostenlosen Version sind insgesamt zwei Buchungen möglich. Vergangene, stornierte und gelöschte Buchungen zählen mit. Ab der dritten Buchung brauchen Sie Pro, einen einmaligen Kauf ohne Abo. Ihre gespeicherten Daten bleiben erhalten.'],
       ['Warum fehlen Portal-Buchungen im Belegungsplan?', 'Portale wie Airbnb oder Booking.com aktualisieren ihre iCal-Kalender mit Verzögerung. FeWoCockpit ruft sie beim Öffnen der App und auf Knopfdruck ab; den Stand des letzten Abrufs zeigt der Belegungsplan an. Die Portal-Kalender sind Teil von Pro.'],
       ['Wie stelle ich Pro nach einer Neuinstallation wieder her?', 'Über „Kauf wiederherstellen“ auf der Pro-Seite der App, mit dem Google-Konto, mit dem Sie Pro gekauft haben.'],
       ['Wie sichere ich meine Daten?', 'Über die Sicherung in der App. Den Speicherort wählen Sie selbst über die Dateiauswahl des Systems; die automatische Android-Sicherung ist für FeWoCockpit ausgeschaltet.'],

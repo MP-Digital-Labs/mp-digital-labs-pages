@@ -257,15 +257,16 @@ export const APPS = {
     tagline: 'Der Belegungsplan für private Vermieter.',
     summary:
       'Belegungsplan, Buchungen, Gäste, Zahlungen und Rechnungen für private Vermieter von Ferienwohnungen, auf Smartphone und Tablet. Lokal auf dem Gerät, ohne Konto und ohne Abo.',
-    offer: { free: 'eine Unterkunft mit bis zu fünf laufenden Buchungen', pro: 'unbegrenzt viele Buchungen, mehrere Unterkünfte, Portal-Kalender, Rechnungen und Einnahmen' },
+    offer: { free: 'eine Unterkunft mit insgesamt zwei Buchungen', pro: 'unbegrenzt viele Buchungen, mehrere Unterkünfte, Portal-Kalender, Rechnungen und Einnahmen' },
     peek: ['fw-shot-1', 480, 941, '480 / 853', 128, 0, 0],
-    // Geprüft am 28. Dezember 2026: Umfang nach App-Code (87f9576) und Store-Texten 1.1.0, Preis nach dem öffentlichen
+    // ENTWURF für 1.1.1: Gratisgrenze zwei Buchungen insgesamt (GF 28.12.2026). Erst veröffentlichen, wenn 1.1.1 öffentlich ist.
+    // Geprüft am 28. Dezember 2026 für 1.1.0: Umfang nach App-Code (87f9576) und Store-Texten 1.1.0, Preis nach dem öffentlichen
     // Google-Play-Eintrag (de-DE)
     pricing: {
       proPrice: '69,99 €',
       free: [
         'eine Unterkunft mit vollständigem Belegungskalender',
-        'bis zu fünf laufende Buchungen; vergangene und stornierte zählen nicht mit',
+        'insgesamt zwei Buchungen; vergangene, stornierte und gelöschte zählen mit',
         'Wechseltage mit An- und Abreisen',
         'Buchungen, Gäste, Anzahlungen und Zahlungen',
         'Buchungsbestätigung per WhatsApp, E-Mail oder SMS',
@@ -285,7 +286,7 @@ export const APPS = {
     },
     facts: [
       ['Plattform', 'Android · Smartphone und Tablet'],
-      ['Download', 'kostenlos für eine Unterkunft mit bis zu fünf laufenden Buchungen'],
+      ['Download', 'kostenlos für eine Unterkunft mit insgesamt zwei Buchungen'],
       ['Pro', 'einmal 69,99 €, dauerhaft nutzen · kein Abo'],
       ['Daten', 'lokal auf dem Gerät'],
       ['Konto', 'nicht erforderlich'],
