@@ -4,8 +4,8 @@ import { icon, btn, link, sectionHead, appIcon, appStatus, facts, faq, faqLd, fe
 const app = APPS.fewocockpit;
 const crumbs = [['Start', '/'], ['Produkte', '/apps/'], [app.name, app.path]];
 
-// Belegt durch App-Code 1.1.0+3 (87f9576), Store-Texte 1.1.0 (live seit 28. Dezember 2026) und die
-// Datenschutzerklärung FeWoCockpit (Stand 27. Dezember 2026).
+// Belegt durch App-Code 1.1.1+4 (054caf8), Store-Texte 1.1.1 (live seit 29. Dezember 2026) und die
+// Datenschutzerklärung FeWoCockpit (Stand 28. Dezember 2026).
 
 // Tablet-Ansicht im Querformat (2560 × 1440), Original wie im Google-Play-Eintrag 1.1.0
 const tablet = (nr, alt, { sizes, lazy = true, cls = '' } = {}) =>

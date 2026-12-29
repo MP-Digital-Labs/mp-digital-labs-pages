@@ -5,7 +5,7 @@
 // vom 19.12.2026 (§§ 6, 7, 12, 13, 15). Hürth: Satzung vom 29.09.2026 und FAQ der Stadt. Lahr: Satzung, öffentlich
 // bekannt gemacht am 04.11.2026. München: Satzung (ZeS, § 5a) und Infoblatt des Sozialreferats, Starttermin laut
 // Bundesnetzagentur geplant. Bei Änderungen nachziehen, vor allem München ab 20.01.2027.
-// App-Aussagen belegt durch Store-Text und App-Code FeWoCockpit 1.1.0 (live seit 28.12.2026): feste Beträge mit Startdatum.
+// App-Aussagen belegt durch Store-Text und App-Code FeWoCockpit 1.1.1 (live seit 29.12.2026): feste Beträge mit Startdatum.
 // Nicht behaupten: prozentuale Abgaben, Steueranmeldung durch die App, „passend für jede Gemeinde“, unterstützte Städte.
 
 import { btn } from '../lib/ui.mjs';
