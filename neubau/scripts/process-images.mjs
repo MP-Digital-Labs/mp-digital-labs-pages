@@ -1,11 +1,10 @@
-// Erzeugt alle Rasterbilder der Website aus Originalquellen:
-//  1. offizielle Produktbilder aus den öffentlichen Google-Play-Einträgen
+// Erzeugt die Produktbilder der Website aus Originalquellen: offizielle Produktbilder aus den öffentlichen Google-Play-Einträgen
 //     (Download in Originalauflösung über „=s0“, Zwischenspeicher .cache/play/)
-//  2. das offizielle, kreisförmige MP-Digital-Labs-Logo (brand-src/)
+// Logo, Icons und Vorschaubilder für geteilte Links erzeugt scripts/render-assets.mjs.
 // Skalierung und Kodierung übernimmt ein lokal installierter Chrome/Edge (Canvas),
 // es werden keine Bildinhalte verändert – nur zugeschnitten und skaliert.
 //
-// Aufruf: node scripts/process-images.mjs   (nur bei neuen Store-Bildern oder Logo-Änderung)
+// Aufruf: node scripts/process-images.mjs   (nur bei neuen Store-Bildern)
 
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
@@ -87,10 +86,10 @@ const PLAY = {
 };
 
 // Optional nur die Bilder eines Produkts erzeugen (z. B. IMG_ONLY=fw), damit vorhandene
-// Bilder nicht neu kodiert werden; Logo und Favicon bleiben dann unverändert.
+// Bilder nicht neu kodiert werden.
 const ONLY = process.env.IMG_ONLY || '';
 
-const sources = { logo: path.join(root, 'brand-src', 'mpdl-logo-original.webp') };
+const sources = {};
 for (const [name, id] of Object.entries(PLAY)) {
   if (ONLY && !name.startsWith(`${ONLY}-`)) continue; // Originale anderer Produkte werden dann nicht gebraucht
   const file = path.join(cache, `${name}.png`);
@@ -111,18 +110,6 @@ for (const [name, file] of Object.entries(LOCAL)) sources[name] = path.join(root
 // Ausgaben: [Name, Quelle, Operation, Zielgröße, Format, Qualität]
 const W = 'image/webp', P = 'image/png', J = 'image/jpeg';
 const jobs = [
-  // Offizielles Logo – Original-Kreis, Ecken transparent
-  { out: 'assets/img/brand/mpdl-logo-640.webp', src: 'logo', op: 'circle', size: 640, type: W, q: 0.9 },
-  { out: 'assets/img/brand/mpdl-logo-320.webp', src: 'logo', op: 'circle', size: 320, type: W, q: 0.9 },
-  { out: 'assets/img/logo-512.png', src: 'logo', op: 'circle', size: 512, type: P },
-  // Kompakte Variante für kleine Größen: Original-Ring + Original-Monogramm, ohne Schriftzeilen
-  { out: 'assets/img/brand/mpdl-mark-160.webp', src: 'logo', op: 'mark', size: 160, type: W, q: 0.92 },
-  { out: 'assets/img/brand/mpdl-mark-96.webp', src: 'logo', op: 'mark', size: 96, type: W, q: 0.92 },
-  { out: 'assets/img/icon-192.png', src: 'logo', op: 'mark', size: 192, type: P },
-  { out: 'assets/img/icon-512.png', src: 'logo', op: 'mark', size: 512, type: P },
-  { out: 'assets/img/apple-touch-icon.png', src: 'logo', op: 'mark-square', size: 180, type: P },
-  { out: '.favicon-32.png', src: 'logo', op: 'mark', size: 32, type: P },
-  { out: '.favicon-48.png', src: 'logo', op: 'mark', size: 48, type: P },
 ];
 for (const k of ['br', 'vm', 'ff', 'fw', 'kk']) {
   jobs.push({ out: `assets/img/apps/${k}-icon-192.webp`, src: `${k}-icon`, op: 'fit', size: 192, type: W, q: 0.9 });
@@ -161,84 +148,19 @@ function scaled(img, w, h, sx = 0, sy = 0, sw = img.naturalWidth || img.width, s
   const [f, fx] = canvas(w, h); fx.drawImage(c, 0, 0, w, h); return f;
 }
 
-// Geometrie des Original-Logos ermitteln (Ring, Hintergrund, Monogramm)
-function analyse(img) {
-  const N = img.naturalWidth, [c, x] = canvas(N, N); x.drawImage(img, 0, 0);
-  const d = x.getImageData(0, 0, N, N).data, px = (X, Y) => { const i = (Y * N + X) * 4; return [d[i], d[i + 1], d[i + 2]]; };
-  // Außenkante des blauen Rings in vier Richtungen → exakter Mittelpunkt und Radius
-  const blue = (p) => p[2] > 70 && p[2] > p[0] + 35;
-  const H = N / 2;
-  let L = 0; while (L < H && !blue(px(L, H))) L++;
-  let Rr = N - 1; while (Rr > H && !blue(px(Rr, H))) Rr--;
-  let T = 0; while (T < H && !blue(px(H, T))) T++;
-  let B = N - 1; while (B > H && !blue(px(H, B))) B--;
-  const cx = (L + Rr) / 2, cy = (T + B) / 2;
-  const ringOuter = Math.min(Rr - L, B - T) / 2 - 1;
-  let ringInner = 0;
-  for (let X = Math.round(cx + ringOuter); X > cx; X--) { const [r, g, b] = px(X, Math.round(cy)); if (!(b > 45 && b > r + 20)) { ringInner = X - cx; break; } }
-  // Hintergrundfarbe: Mittel aus Punkten zwischen Ring und Inhalt
-  let acc = [0, 0, 0], n = 0;
-  for (let a = 0; a < 360; a += 15) { const R = ringInner * 0.9, X = Math.round(cx + R * Math.cos(a * Math.PI / 180)), Y = Math.round(cy + R * Math.sin(a * Math.PI / 180)); const p = px(X, Y); acc = acc.map((v, i) => v + p[i]); n++; }
-  const bg = acc.map((v) => Math.round(v / n));
-  // Monogramm: helle/blaue Pixel in der oberen Hälfte bis zum Beginn der Schriftzeile
-  let minX = N, minY = N, maxX = 0, maxY = 0;
-  const lum = (p) => Math.max(p[0], p[1], p[2]) - Math.max(bg[0], bg[1], bg[2]);
-  const inside = (X, Y) => Math.hypot(X - cx, Y - cy) < ringInner - 30; // Ring ausschließen
-  const rowHas = (Y) => { for (let X = Math.round(cx - ringInner * 0.85); X < cx + ringInner * 0.85; X += 2) if (inside(X, Y) && lum(px(X, Y)) > 70) return true; return false; };
-  let Y0 = Math.round(cy - ringInner * 0.8); while (Y0 < cy && !rowHas(Y0)) Y0++;
-  let Y1 = Y0; while (Y1 < N && rowHas(Y1)) Y1++; // erster durchgehender Block = Monogramm
-  for (let Y = Y0; Y < Y1; Y++) for (let X = Math.round(cx - ringInner * 0.85); X < cx + ringInner * 0.85; X++) if (inside(X, Y) && lum(px(X, Y)) > 70) { if (X < minX) minX = X; if (X > maxX) maxX = X; }
-  minY = Y0; maxY = Y1;
-  // Hintergrund direkt um das Monogramm (für eine nahtlose Fläche)
-  let a2 = [0, 0, 0], n2 = 0;
-  for (let X = minX - 60; X <= maxX + 60; X += 6) for (const Y of [minY - 50, maxY + 30]) { const p = px(X, Y); a2 = a2.map((v, i) => v + p[i]); n2++; }
-  const monoBg = a2.map((v) => Math.round(v / n2));
-  return { N, cx, cy, ringOuter, ringInner, bg: monoBg, ringBg: bg, mono: [minX, minY, maxX - minX, maxY - minY] };
-}
-
 (async () => {
-  const imgs = {}; let geo;
+  const imgs = {};
   for (const j of jobs) {
     const img = imgs[j.src] ||= await load(j.src);
     let c;
     if (j.op === 'width') {
       const h = Math.round(img.naturalHeight * j.size / img.naturalWidth); c = scaled(img, j.size, h);
-    } else if (j.op === 'fit') {
-      c = scaled(img, j.size, j.size);
-    } else if (j.op === 'circle') {
-      geo ||= analyse(img);
-      const R = geo.ringOuter + 5, s = scaled(img, j.size, j.size, geo.cx - R, geo.cy - R, 2 * R, 2 * R);
-      const [o, x] = canvas(j.size, j.size); x.beginPath(); x.arc(j.size / 2, j.size / 2, j.size / 2, 0, Math.PI * 2); x.clip(); x.drawImage(s, 0, 0); c = o;
     } else {
-      // „mark“: Original-Ring und Original-Monogramm, Schriftzeilen entfernt
-      geo ||= analyse(img);
-      const N = geo.N, R = geo.ringOuter + 5;
-      const [m, mx] = canvas(N, N);
-      mx.save(); mx.beginPath(); mx.arc(geo.cx, geo.cy, R, 0, Math.PI * 2); mx.clip(); mx.drawImage(img, 0, 0); mx.restore();
-      mx.fillStyle = 'rgb(' + geo.bg.join(',') + ')'; mx.beginPath(); mx.arc(geo.cx, geo.cy, geo.ringInner - 2, 0, Math.PI * 2); mx.fill();
-      const [x0, y0, w0, h0] = geo.mono, pad = 40, scale = (geo.ringInner * 1.36) / (w0 + 2 * pad);
-      const dw = (w0 + 2 * pad) * scale, dh = (h0 + 2 * pad) * scale;
-      // Der Hintergrund des Originals ist einfarbig – das Monogramm wird unverändert übernommen
-      const [t, tx] = canvas(Math.round(dw), Math.round(dh));
-      tx.drawImage(img, x0 - pad, y0 - pad, w0 + 2 * pad, h0 + 2 * pad, 0, 0, t.width, t.height);
-      // nur der Randbereich (außerhalb des Monogramms) wird weich ausgeblendet
-      const f = pad * scale, [mk, mkx] = canvas(t.width, t.height);
-      mkx.filter = 'blur(' + (f / 3) + 'px)'; mkx.fillStyle = '#000'; mkx.fillRect(f * 0.6, f * 0.6, t.width - f * 1.2, t.height - f * 1.2);
-      tx.globalCompositeOperation = 'destination-in'; tx.drawImage(mk, 0, 0);
-      mx.save(); mx.beginPath(); mx.arc(geo.cx, geo.cy, geo.ringInner - 2, 0, Math.PI * 2); mx.clip();
-      mx.drawImage(t, geo.cx - dw / 2, geo.cy - dh / 2 + h0 * scale * 0.02); mx.restore();
-      if (j.op === 'mark-square') {
-        const [q, qx] = canvas(j.size, j.size); qx.fillStyle = 'rgb(' + geo.bg.join(',') + ')'; qx.fillRect(0, 0, j.size, j.size);
-        const inner = Math.round(j.size * 0.86), s = scaled(m, inner, inner, geo.cx - R, geo.cy - R, 2 * R, 2 * R);
-        qx.save(); qx.beginPath(); qx.arc(j.size / 2, j.size / 2, inner / 2, 0, Math.PI * 2); qx.clip(); qx.drawImage(s, (j.size - inner) / 2, (j.size - inner) / 2); qx.restore(); c = q;
-      } else {
-        const s = scaled(m, j.size, j.size, geo.cx - R, geo.cy - R, 2 * R, 2 * R);
-        const [o, x] = canvas(j.size, j.size); x.beginPath(); x.arc(j.size / 2, j.size / 2, j.size / 2, 0, Math.PI * 2); x.clip(); x.drawImage(s, 0, 0); c = o;
-      }
+      c = scaled(img, j.size, j.size);
     }
     await send({ out: j.out, data: c.toDataURL(j.type, j.q), w: c.width, h: c.height });
   }
-  await send({ done: true, geo });
+  await send({ done: true });
 })().catch((e) => send({ error: String(e && e.stack || e) }));
 </script>`;
 
@@ -270,9 +192,9 @@ const done = new Promise((resolve, reject) => {
         res.end('ok');
         const r = JSON.parse(body);
         if (r.error) { server.close(); reject(new Error(r.error)); return; }
-        if (r.done) { server.close(); resolve(r.geo); return; }
+        if (r.done) { server.close(); resolve(); return; }
         const buf = Buffer.from(r.data.split(',')[1], 'base64');
-        const target = r.out.startsWith('.') ? path.join(tmp, r.out) : path.join(out, r.out);
+        const target = path.join(out, r.out);
         mkdirSync(path.dirname(target), { recursive: true });
         writeFileSync(target, buf);
         console.log(`✓ ${r.out.padEnd(44)} ${r.w}×${r.h}  ${(buf.length / 1024).toFixed(1)} KB`);
@@ -287,24 +209,7 @@ const done = new Promise((resolve, reject) => {
 });
 
 try {
-  const geo = await done;
-  if (ONLY) {
-    console.log(`Nur ${ONLY}-Bilder erzeugt; Logo und Favicon unverändert.`);
-  } else {
-  console.log('Logo-Geometrie:', JSON.stringify(geo));
-  // favicon.ico mit 32×32 und 48×48 (PNG-kodiert)
-  const imgs = [32, 48].map((s) => [s, readFileSync(path.join(tmp, `.favicon-${s}.png`))]);
-  const head = Buffer.alloc(6 + 16 * imgs.length);
-  head.writeUInt16LE(0, 0); head.writeUInt16LE(1, 2); head.writeUInt16LE(imgs.length, 4);
-  let offset = head.length;
-  imgs.forEach(([s, png], i) => {
-    const o = 6 + i * 16;
-    head.writeUInt8(s, o); head.writeUInt8(s, o + 1); head.writeUInt16LE(1, o + 4); head.writeUInt16LE(32, o + 6);
-    head.writeUInt32LE(png.length, o + 8); head.writeUInt32LE(offset, o + 12); offset += png.length;
-  });
-  writeFileSync(path.join(out, 'favicon.ico'), Buffer.concat([head, ...imgs.map(([, p]) => p)]));
-  console.log('✓ favicon.ico (32, 48)');
-  }
+  await done;
 } finally {
   child?.kill();
   setTimeout(() => rmSync(tmp, { recursive: true, force: true }), 500);

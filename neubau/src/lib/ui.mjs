@@ -56,23 +56,6 @@ export function icon(name, cls = '') {
   return `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[name] || ''}</svg>`;
 }
 
-// Offizielles MP-Digital-Labs-Logo (Kreisform). „mark“ ist die aus dem Original
-// abgeleitete Kompaktversion für kleine Größen (Ring + Monogramm, ohne Schriftzeilen).
-const LOGO = '/assets/img/brand/';
-
-export function logo(size = 160, cls = '', { lazy = true } = {}) {
-  const src = size > 160 ? 'mpdl-logo-640.webp' : 'mpdl-logo-320.webp';
-  return `<img class="logo ${cls}" src="${LOGO}${src}" srcset="${LOGO}mpdl-logo-320.webp 320w, ${LOGO}mpdl-logo-640.webp 640w" sizes="${size}px" width="${size}" height="${size}" alt="MP Digital Labs – Ideas drive progress"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
-}
-
-export function mark(size = 40, cls = '', alt = '') {
-  return `<img class="mark ${cls}" src="${LOGO}${size > 48 ? 'mpdl-mark-160.webp' : 'mpdl-mark-96.webp'}" srcset="${LOGO}mpdl-mark-96.webp 96w, ${LOGO}mpdl-mark-160.webp 160w" sizes="${size}px" width="${size}" height="${size}" alt="${alt}" decoding="async">`;
-}
-
-export function brand() {
-  return `<a class="brand" href="/" aria-label="MP Digital Labs – zur Startseite">${mark(52, 'brand__mark')}<span class="brand__word"><b>MP</b> Digital Labs</span></a>`;
-}
-
 const isExternal = (href) => /^https?:\/\//.test(href);
 
 export function btn(href, label, { variant = 'primary', size = '', iconName, cls = '' } = {}) {

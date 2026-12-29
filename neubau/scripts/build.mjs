@@ -26,7 +26,7 @@ await cp(path.join(src, 'static'), dist, { recursive: true });
 
 // Cache-Busting über Inhalts-Hash von CSS und JS
 const hash = createHash('sha1');
-for (const f of ['assets/css/site.css', 'assets/js/site.js', 'assets/js/rechner.js']) hash.update(await readFile(path.join(dist, f)));
+for (const f of ['css/rahmen.css', 'css/marke.css', 'css/inhalt.css', 'css/dokument.css', 'js/rahmen.js', 'js/marke.js', 'js/site.js', 'js/rechner.js'].map((x) => `assets/${x}`)) hash.update(await readFile(path.join(dist, f)));
 const assetVersion = hash.digest('hex').slice(0, 10);
 
 const ctx = {

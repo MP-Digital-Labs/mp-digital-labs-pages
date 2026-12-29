@@ -39,7 +39,7 @@ export default {
   published: '2026-12-22',
   updated: '2026-12-22',
   about: { '@type': 'Thing', name: 'Schwärzen von PDF-Dokumenten' },
-  ogImage: { src: '/assets/img/og-pdf-schwaerzen.png', w: 1200, h: 630, alt: 'Zwei gleiche Briefe mit schwarzen Balken: einmal überdeckt, einmal entfernt' },
+  ogImage: { src: '/assets/img/og/pdf-schwaerzen.jpg', w: 1200, h: 630, alt: 'PDF richtig schwärzen: Personalbogen mit geschwärzten Angaben' },
   heroActions: `${btn('#checkliste', 'Zur Checkliste', { size: 'lg' })}${btn('/assets/downloads/checkliste-pdf-schwaerzen.pdf', 'Checkliste als PDF', { variant: 'secondary', size: 'lg', iconName: 'doc' })}`,
   stage: compareFigure({
     head: '<div class="stage__head"><h2 id="vergleich">Beide Briefe sehen gleich aus. <br>Einer verrät alles.</h2><p>Markieren Sie den Text im Blatt „Nur überdeckt“ und kopieren Sie ihn, oder heben Sie die Balken an.</p></div>',

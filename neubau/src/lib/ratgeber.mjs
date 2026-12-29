@@ -155,7 +155,7 @@ function page(g) {
         .join(' · ')}</p>`
     : '';
   const mentions = { '@type': app.play ? 'MobileApplication' : 'SoftwareApplication', name: app.name, url: `${SITE.url}${app.path}`, operatingSystem: app.os || 'Android' };
-  const ogImage = g.ogImage || { src: `/assets/img/apps/${app.img}-feature.jpg`, w: 1024, h: 500, alt: `${app.name} – Vorstellungsgrafik` };
+  const ogImage = g.ogImage || { src: `/assets/img/og/${app.key}.jpg`, w: 1200, h: 630, alt: `${app.name} von MP Digital Labs` };
 
   const jsonld = [
     isTool

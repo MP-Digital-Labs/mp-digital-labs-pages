@@ -1,7 +1,8 @@
 // Seitengerüst: <head>, Header mit Navigation, Footer und strukturierte Daten.
 
-import { SITE, AUDIENCES, NAV } from './site.mjs';
-import { esc, icon, brand, logo, appIcon } from './ui.mjs';
+import { SITE, APPS } from './site.mjs';
+import { esc } from './ui.mjs';
+import { logo } from './logo.mjs';
 
 const abs = (p) => SITE.url + p;
 
@@ -22,100 +23,84 @@ export const orgLd = {
   },
 };
 
-// Alle Produkte mit ihrer Zielgruppe, Reihenfolge aus AUDIENCES
-const menuItems = AUDIENCES.flatMap((aud) => aud.products.map((app) => ({ app, note: `Für ${aud.label}${app.status === 'qa' ? ', in Qualitätssicherung' : ''}` })));
+// Bereiche der Website: Businesssoftware, Alltagsanwendungen, Spiele
+export const BEREICHE = [
+  { id: 'business', label: 'Business', cls: 'b', apps: [APPS.fewocockpit, APPS.baurechner, APPS.stampwright] },
+  { id: 'alltag', label: 'Alltag', cls: 'a', apps: [APPS.verbrauchsmonitor, APPS.kabinenkasse] },
+  { id: 'spiele', label: 'Spiele', cls: 's', apps: [APPS.fuelandfortune] },
+];
+const KURZ = {
+  fewocockpit: 'Ferienwohnungen vermieten',
+  baurechner: 'Aufmaß, Material, Kalkulation',
+  stampwright: 'PDF schwärzen, in Qualitätssicherung',
+  verbrauchsmonitor: 'Strom, Gas, Wasser, Wärme',
+  kabinenkasse: 'Mannschaftskasse führen',
+  fuelandfortune: 'Neue Version in Entwicklung',
+};
+const LINKS = [
+  ['Business', '/apps/#business'],
+  ['Alltag', '/apps/#alltag'],
+  ['Spiele', '/apps/#spiele'],
+  ['Preise', '/apps/#preise'],
+  ['Ratgeber', '/ratgeber/'],
+  ['Support', '/support/'],
+  ['Über uns', '/studio/'],
+];
+const bereichVon = (path) => {
+  const b = BEREICHE.find((x) => x.apps.some((a) => a.path === path));
+  if (b) return b.label;
+  if (path.startsWith('/ratgeber/') || path.startsWith('/rechner/')) return 'Ratgeber';
+  if (path === '/support/') return 'Support';
+  if (path === '/studio/' || path === '/arbeitsweise/') return 'Über uns';
+  return '';
+};
 
-const megaMenu = () => `<div class="mega" id="menu-apps" hidden>
-    <div class="mega__apps">
-      ${menuItems.map(({ app, note }) => `<a class="mega__app" href="${app.path}">${appIcon(app, 44)}<span><strong>${esc(app.name)}</strong><small>${note}</small></span></a>`).join('')}
-    </div>
-    <a class="mega__all" href="/apps/"><span>Alle Produkte und Preise</span>${icon('arrow')}</a>
-  </div>`;
+const strich = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="${d}"/></svg>`;
 
 function header(path) {
-  const current = (href) => (path === href || (href !== '/' && path.startsWith(href)) ? ' aria-current="page"' : '');
-  const items = NAV.map((n) =>
-    n.menu
-      ? `<li class="nav__item nav__item--menu" data-menu>
-          <button class="nav__link nav__toggle" type="button" aria-expanded="false" aria-controls="menu-apps"${path.startsWith('/apps/') ? ' data-active' : ''}>${n.label}${icon('chevron')}</button>
-          ${megaMenu()}
-        </li>`
-      : `<li class="nav__item"><a class="nav__link" href="${n.href}"${current(n.href) || (n.also ? current(n.also) : '')}>${n.label}</a></li>`
-  ).join('');
-
-  const mobile = `<div class="mnav" id="mobile-nav" hidden>
-    <nav class="mnav__inner" aria-label="Mobile Navigation">
-      <p class="mnav__label">Produkte</p>
-      <ul class="mnav__apps">
-        ${menuItems.map(({ app, note }) => `<li><a href="${app.path}">${appIcon(app, 40)}<span>${esc(app.short)}<small>${note}</small></span></a></li>`).join('')}
-        <li><a href="/apps/">${icon('layers')}<span>Alle Produkte und Preise</span></a></li>
-      </ul>
-      <ul class="mnav__list">
-        ${NAV.filter((n) => !n.menu).map((n) => `<li><a href="${n.href}"${current(n.href)}>${n.label}</a></li>`).join('')}
-      </ul>
-      <a class="btn btn--primary btn--block" href="/kontakt/"><span>Kontakt aufnehmen</span>${icon('arrow')}</a>
-    </nav>
-  </div>`;
-
+  const cur = bereichVon(path);
+  const seite = (h) => (h === path ? ' aria-current="page"' : '');
   return `<a class="skip" href="#main">Zum Inhalt springen</a>
-<header class="hdr" data-hdr>
-  <div class="wrap hdr__row">
-    ${brand()}
-    <nav class="nav" aria-label="Hauptnavigation"><ul class="nav__list">${items}</ul></nav>
-    <div class="hdr__actions">
-      <a class="btn btn--secondary btn--sm hdr__cta" href="/kontakt/"${current('/kontakt/')}><span>Kontakt</span></a>
-      <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menü öffnen"><span></span><span></span></button>
-    </div>
+<header class="hd">
+  <div class="hd__w">
+    <a class="hd__b" href="/" aria-label="MP Digital Labs, zur Startseite">${logo('text', 'hell')}</a>
+    <nav class="hd__n" aria-label="Hauptmenü">${LINKS.map(([l, h]) => `<a href="${h}"${h === path ? ' aria-current="page"' : l === cur ? ' aria-current="true"' : ''}>${l}</a>`).join('')}</nav>
+    <a class="hd__k" href="/kontakt/"${seite('/kontakt/')}>Kontakt</a>
+    <button class="hd__m" type="button" aria-expanded="false" aria-controls="menue"><span class="auf">${strich('M3 7h18M3 13h18M3 19h18')}Menü</span><span class="zu">${strich('M5 5l14 14M19 5L5 19')}Schließen</span></button>
   </div>
-  ${mobile}
+  <nav class="mn" id="menue" aria-label="Menü" hidden>
+    <div class="mn__gs">${BEREICHE.map((b) => `<div class="mn__g mn__g--${b.cls}"><h2>${b.label}</h2><ul class="mn__p">${b.apps
+      .map((a) => `<li><a href="${a.path}"${seite(a.path)}><img src="${a.icon}" width="44" height="44" alt="" loading="lazy"><span>${esc(a.short === 'Fuel & Fortune' ? a.short : a.name)}<small>${KURZ[a.key]}</small></span></a></li>`)
+      .join('')}</ul></div>`).join('')}</div>
+    <ul class="mn__l">${[['Alle Produkte und Preise', '/apps/'], ['Ratgeber und Vorlagen', '/ratgeber/'], ['Online-Rechner', '/rechner/'], ['Support', '/support/'], ['Über uns', '/studio/']]
+      .map(([l, h]) => `<li><a href="${h}"${seite(h)}>${l}</a></li>`).join('')}</ul>
+    <div class="mn__k"><a href="/kontakt/">Kontakt aufnehmen</a><a href="${SITE.phone.href}">${SITE.phone.label}</a></div>
+  </nav>
 </header>`;
 }
 
 function footer() {
-  const col = (title, links) =>
-    `<div class="ftr__col"><p class="ftr__title">${title}</p><ul>${links
-      .map(([l, h]) => `<li><a href="${h}">${l}</a></li>`)
-      .join('')}</ul></div>`;
-  return `<footer class="ftr night">
-  <div class="wrap">
-    <div class="ftr__top">
-      <div class="ftr__brand">
-        ${logo(132, 'ftr__logo')}
-        <p>Unabhängiges Softwarestudio aus Bielefeld. Wir entwickeln und vertreiben eigene Softwareprodukte mit klarem Zweck.</p>
-        <a class="ftr__mail" href="mailto:${SITE.email}">${icon('mail')}${SITE.email}</a>
-      </div>
-      <div class="ftr__cols">
-        ${col('Produkte', [
-          ...menuItems.map(({ app }) => [esc(app.short) + (app.status === 'qa' ? ' (in Qualitätssicherung)' : ''), app.path]),
-          ['Alle Produkte und Preise', '/apps/'],
-        ])}
-        ${col('Wissen und Hilfe', [
-          ['Ratgeber', '/ratgeber/'],
-          ['PDF-Vorlagen', '/ratgeber/#vorlagen'],
-          ['Online-Rechner', '/rechner/'],
-          ['Support', '/support/'],
-        ])}
-        ${col('Unternehmen', [
-          ['Über uns', '/studio/'],
-          ['Arbeitsweise', '/arbeitsweise/'],
-          ['Kontakt', '/kontakt/'],
-        ])}
-        ${col('Rechtliches', [
-          ['Impressum', '/impressum/'],
-          ['Datenschutz', '/datenschutz.html'],
-          ['Datenschutz der Produkte', '/rechtliches/#produkte'],
-          ['Alle Rechtstexte', '/rechtliches/'],
-        ])}
-      </div>
-    </div>
-    <div class="ftr__bottom">
-      <p>© ${SITE.year} ${SITE.name} · ${SITE.owner} · ${SITE.address.city}</p>
-      <p class="ftr__note">${icon('shield')}Keine Cookies. Kein Tracking. Schriften lokal gehostet.</p>
-    </div>
-    <p class="ftr__slogan" aria-hidden="true">Ideas drive progress.</p>
+  const col = (title, links) => `<div><h2>${title}</h2><ul>${links.map(([l, h]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul></div>`;
+  const apps = (...k) => k.map((x) => [esc(APPS[x].key === 'fuelandfortune' ? APPS[x].short : APPS[x].name), APPS[x].path]);
+  return `<footer class="ft"><div class="ft__w">
+  <div class="ft__g">
+    <div><a class="ft__m" href="/" aria-label="MP Digital Labs, zur Startseite">${logo('text', 'dunkel')}</a></div>
+    ${col('Business', apps('fewocockpit', 'baurechner', 'stampwright'))}
+    ${col('Alltag und Spiele', apps('verbrauchsmonitor', 'kabinenkasse', 'fuelandfortune'))}
+    ${col('Wissen und Hilfe', [['Ratgeber', '/ratgeber/'], ['PDF-Vorlagen', '/ratgeber/#vorlagen'], ['Online-Rechner', '/rechner/'], ['Support', '/support/']])}
+    ${col('Unternehmen', [['Über uns', '/studio/'], ['Arbeitsweise', '/arbeitsweise/'], ['Kontakt', '/kontakt/']])}
+    ${col('Rechtliches', [['Impressum', '/impressum/'], ['Datenschutz', '/datenschutz.html'], ['Datenschutz der Produkte', '/rechtliches/#produkte'], ['Alle Rechtstexte', '/rechtliches/']])}
   </div>
-</footer>`;
+  <div class="ft__b"><span>© ${SITE.year} ${SITE.name}, ${SITE.owner}, ${SITE.address.city}</span><span>Keine Cookies. Kein Tracking.</span></div>
+</div></footer>`;
 }
+
+
+// Zwei Seitenarten: 'marke' (Startseite, Produkte) und 'inhalt' (Ratgeber, Rechner, Support, Unternehmen, Rechtstexte)
+const STILE = {
+  marke: { css: ['rahmen', 'marke'], js: ['rahmen', 'marke'] },
+  inhalt: { css: ['rahmen', 'inhalt'], js: ['rahmen', 'site'] },
+};
 
 export function layout({
   path,
@@ -132,6 +117,9 @@ export function layout({
   bodyClass = '',
   ogImage = null,
   scripts = [],
+  stil = 'inhalt',
+  css = [],
+  js = [],
 }) {
   // fullTitle: vollständiger Seitentitel ohne Zusatz „– MP Digital Labs“ (für Suchbegriffe im Titel)
   const fullTitle = fullTitleOverride || (path === '/' ? title : `${title} – ${SITE.name}`);
@@ -161,27 +149,26 @@ export function layout({
 <meta name="description" content="${esc(description)}">
 ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow">'}
 <link rel="canonical" href="${canonical}">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#060a12">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="${ogType}">
 <meta property="og:locale" content="${SITE.locale}">
 <meta property="og:site_name" content="${SITE.name}">
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${SITE.url}${ogImage?.src ?? '/assets/img/og-image.png'}">
+<meta property="og:image" content="${SITE.url}${ogImage?.src ?? '/assets/img/og/start.jpg'}">
 <meta property="og:image:width" content="${ogImage?.w ?? 1200}">
 <meta property="og:image:height" content="${ogImage?.h ?? 630}">
-<meta property="og:image:alt" content="${esc(ogImage?.alt ?? 'MP Digital Labs – Software mit klarem Zweck')}">
+<meta property="og:image:alt" content="${esc(ogImage?.alt ?? 'MP Digital Labs – Software und Spiele aus eigener Entwicklung')}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
-<link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=2027" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/img/icon-192.png?v=2027" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=2027">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/assets/fonts/Sora-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/Inter-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css${v}">
-<script src="/assets/js/site.js${v}" defer></script>
+<link rel="preload" href="/assets/fonts/SchibstedGrotesk-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+${[...STILE[stil].css, ...css].map((n) => `<link rel="stylesheet" href="/assets/css/${n}.css${v}">`).join('\n')}
+${[...STILE[stil].js, ...js].map((n) => `<script src="/assets/js/${n}.js${v}" defer></script>`).join('\n')}
 ${scripts.map((src) => `<script type="module" src="${src}${v}"></script>
 `).join('')}<script type="application/ld+json">${ld}</script>
 </head>
