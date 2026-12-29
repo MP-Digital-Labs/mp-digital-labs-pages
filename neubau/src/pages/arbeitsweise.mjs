@@ -1,5 +1,5 @@
 import { APPS } from '../lib/site.mjs';
-import { icon, btn, sectionHead, breadcrumbs, ctaBand, appIcon, mark } from '../lib/ui.mjs';
+import { icon, btn, sectionHead, breadcrumbs, ctaBand, appIcon } from '../lib/ui.mjs';
 
 const crumbs = [['Start', '/'], ['Über uns', '/studio/'], ['Arbeitsweise', '/arbeitsweise/']];
 const br = APPS.baurechner;
@@ -93,7 +93,7 @@ export default {
           (s, i) => `<li class="tl reveal" id="${s.id}">
         <span class="tl__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
         <div class="tl__body"><h3>${s.title}</h3><p>${s.text}</p></div>
-        <p class="tl__ex">${s.who ? appIcon(s.who, 36) : mark(36)}<span><strong>${s.who ? s.who.name : 'Zwei unserer Apps'}</strong>${s.example}</span></p>
+        <p class="tl__ex">${s.who ? appIcon(s.who, 36) : '<img class="appicon" src="/assets/img/icon-192.png" width="36" height="36" alt="" loading="lazy">'}<span><strong>${s.who ? s.who.name : 'Zwei unserer Apps'}</strong>${s.example}</span></p>
       </li>`
         )
         .join('')}

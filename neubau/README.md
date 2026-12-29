@@ -19,28 +19,31 @@ npm run preview      # baut nach dist/ und startet http://localhost:4173
 | `npm run build` | Build nach `dist/` inkl. Prüfung aller internen Links, Anker und Bestands-URLs |
 | `npm run serve` | Vorschau-Server für `dist/` (verhält sich wie GitHub Pages) |
 | `npm run preview` | beides nacheinander |
-| `npm run images` | lädt die Originalbilder aus Google Play und erzeugt alle Logo- und App-Bildvarianten, Favicon und Touch-Icon (benötigt lokal Chrome/Edge) |
-| `npm run assets` | rendert das OG-Bild neu (benötigt lokal Chrome/Edge) |
+| `npm run images` | lädt die Originalbilder aus Google Play und erzeugt die App-Bildvarianten (benötigt lokal Chrome/Edge) |
+| `npm run assets` | rendert Favicon, Website-Symbole und die Vorschaubilder für geteilte Links neu (benötigt lokal Chrome/Edge) |
 
 ## Struktur
 
 ```
 neubau/
 ├── KONZEPT.md             Gesamtkonzept, Designsystem, IA, SEO, Barrierefreiheit
-├── brand-src/            offizielles Firmenlogo (Original)
+├── brand-src/            bisheriges Firmenlogo (Original); das Logo 2027 steht als Vektor in src/lib/logo.json
 ├── scripts/
 │   ├── build.mjs          Static-Site-Generator + Link-Checker + Sitemap
 │   ├── serve.mjs          lokaler Vorschau-Server
-│   ├── process-images.mjs Store-Bilder + Logo-Varianten (Originalquellen)
-│   └── render-assets.mjs  OG-Bild per Headless-Browser
+│   ├── process-images.mjs Store-Bilder (Originalquellen)
+│   └── render-assets.mjs  Symbole und Vorschaubilder per Headless-Browser
 └── src/
     ├── lib/
     │   ├── site.mjs       ★ Firmen- und Produktdaten (einzige Quelle)
     │   ├── layout.mjs     <head>, Header/Navigation, Footer, JSON-LD
-    │   └── ui.mjs         Komponenten (Buttons, Karten, FAQ, E-Mail-Karte …)
+    │   ├── marke.mjs      Bausteine des Designs 2027 (Bühnen, Geräterahmen, Bilder)
+    │   ├── logo.mjs       Unternehmenslogo 2027 (Pfade in logo.json)
+    │   └── ui.mjs         Komponenten der Inhaltsseiten (Buttons, FAQ, E-Mail-Karte …)
+    ├── seiten/            Inhalte von Startseite, Produktübersicht und Produktseiten
     ├── pages/             eine Datei pro Seite bzw. Seitengruppe
     ├── legal/             Rechtstexte (Website-Datenschutz am 2.11.2026 angepasst, Rest unverändert)
-    └── static/            CSS, JS, Schriften, Bilder, CNAME, robots.txt, Favicons
+    └── static/            CSS (rahmen, marke, inhalt, dokument), JS, Schriften, Bilder, CNAME, robots.txt, Favicons
 ```
 
 ## Inhalte pflegen

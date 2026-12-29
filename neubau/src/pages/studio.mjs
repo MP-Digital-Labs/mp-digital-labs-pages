@@ -1,5 +1,6 @@
 import { SITE, AUDIENCES, PRODUCTS, productKind } from '../lib/site.mjs';
-import { icon, esc, btn, link, breadcrumbs, ctaBand, logo, appIcon } from '../lib/ui.mjs';
+import { icon, esc, btn, link, breadcrumbs, ctaBand, appIcon } from '../lib/ui.mjs';
+import { logo } from '../lib/logo.mjs';
 
 // Unternehmensvorstellung. Die Adresse /studio/ bleibt aus Gründen der Auffindbarkeit bestehen.
 // Nur belegte Angaben: Impressum, Produktseiten, Datenschutzerklärungen. Keine Kundenstimmen, Zahlen oder
@@ -57,7 +58,7 @@ export default {
         <h1 id="page-title" class="phero__title">Eigene Software aus Bielefeld, persönlich verantwortet.</h1>
         <p class="lead">MP Digital Labs ist das inhabergeführte Softwareunternehmen von ${SITE.owner}. Wir entwickeln und vertreiben ausschließlich eigene Produkte: ${count(by(undefined).length, 'Android-App', 'Android-Apps')}, ${count(by('game').length, 'Aufbauspiel', 'Spiele')} und ${count(by('software').length, 'Windows-Programm', 'Windows-Programme')} in der Qualitätssicherung.</p>
       </div>
-      <div class="brandstage"><div class="rings" aria-hidden="true"></div>${logo(300, 'logo--xl', { lazy: false })}</div>
+      <div class="brandstage">${logo('zeichen', 'hell')}</div>
     </div>
   </div>
 </section>

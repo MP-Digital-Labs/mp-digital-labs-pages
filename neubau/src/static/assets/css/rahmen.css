@@ -1,0 +1,74 @@
+/* MP Digital Labs – Rahmen aller Seiten: Farben, Kopfzeile, Menü am Smartphone, Fußzeile.
+   Der Auftritt ist bewusst hell; Produktfarben sind kräftige, flache Flächen. */
+/* Schibsted Grotesk, SIL Open Font License 1.1; Lizenztext: /assets/fonts/OFL-SchibstedGrotesk.txt */
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:swap;src:url(../fonts/SchibstedGrotesk-Variable-latin.woff2) format('woff2')}
+:root{--paper:#fff;--silver:#EEF1F4;--line:#D3D9E0;--ink:#0A101C;--ink2:#465061;--blue:#0B62E6;--blue-d:#084DB8;
+--fw:#FFC23C;--fw-navy:#1B2A4A;--br:#F47A3A;--vm:#63D3CF;--kk:#1F3BEF;--kk-y:#F8C62B;--sw:#C7D4E6;--ff:#0D3D44;
+--m:72px;--w:1296px;--kopf:76px;--schrift:'Schibsted Grotesk','Segoe UI',system-ui,sans-serif}
+@media(max-width:1180px){:root{--m:40px}}
+@media(max-width:700px){:root{--m:20px;--kopf:64px}}
+html{scroll-padding-top:calc(var(--kopf) + 20px)}
+html:has(body.pp){scroll-padding-top:88px}
+html,body{overflow-x:clip}
+html:has(body.is-locked),body.is-locked{overflow:hidden}
+[hidden]{display:none!important}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.skip{position:fixed;left:16px;top:12px;z-index:300;padding:12px 20px;background:var(--ink);color:#fff;font:600 17px/24px var(--schrift);transform:translateY(-200%)}
+.skip:focus{transform:none}
+main:focus{outline:none}
+
+.hd{position:sticky;top:0;z-index:40;background:#fff;color:var(--ink);font:500 16px/24px var(--schrift)}
+.pp .hd{position:static}
+.hd__w,.ft__w{box-sizing:border-box;max-width:calc(var(--w) + 2*var(--m));margin:0 auto;padding:0 var(--m)}
+.hd__w{display:flex;align-items:center;gap:40px;height:var(--kopf)}
+.hd a,.mn a,.ft a{color:inherit;text-decoration:none}
+.hd__b{display:flex;align-items:center;gap:14px;font-size:19px;font-weight:700;letter-spacing:-.015em;white-space:nowrap}
+.hd__b svg{display:block;flex:none;width:auto;height:34px}
+.hd__n{display:flex;gap:30px;margin-left:auto}
+.hd__n a{padding:10px 0;border-bottom:3px solid transparent}
+.hd__n a:hover,.hd__n a[aria-current]{border-color:var(--blue)}
+.hd__k,.hd__m{display:inline-flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;height:44px;padding:0 18px;border:0;background:var(--ink);color:#fff!important;font:600 16px/24px var(--schrift);white-space:nowrap;cursor:pointer;transition:background .18s}
+.hd__k:hover{background:#26303F}
+.hd__m{display:none;margin-left:auto;padding:0 16px;border:2px solid var(--ink);background:#fff;color:var(--ink)!important}
+.hd__m svg{flex:none;width:18px;height:18px}
+.hd__m .zu,.hd__m[aria-expanded=true] .auf{display:none}.hd__m[aria-expanded=true] .zu{display:contents}.hd__m .auf{display:contents}
+.hd__m[aria-expanded=true]{background:var(--ink);color:#fff!important}
+@media(max-width:1180px){.hd__n,.hd__k{display:none}.hd__m{display:inline-flex}}
+@media(max-width:700px){.hd__w{gap:12px}.hd__b svg{height:29px}}
+@media(max-width:345px){.hd__m{padding:0 12px;gap:8px}.hd__b svg{height:25px}}
+
+/* Menü am Smartphone und Tablet */
+.hd.is-open{position:fixed;inset:0;z-index:100;overflow-y:auto;overscroll-behavior:contain}
+.hd.is-open .hd__w{position:sticky;top:0;z-index:2;background:#fff}
+.mn{border-top:1px solid var(--line)}
+.mn ul{margin:0;padding:0;list-style:none}
+.mn__g{position:relative;padding:20px var(--m) 14px}
+.mn__g--b{background:var(--fw)}.mn__g--a{background:var(--vm)}.mn__g--s{background:var(--ff);color:#fff}
+.mn__g h2{margin:0 0 6px;font:700 28px/32px var(--schrift);letter-spacing:-.03em;color:inherit}
+.mn__p a{padding:6px 0;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;min-height:60px;font-weight:700;font-size:18px;line-height:22px;letter-spacing:-.01em}
+.mn__p img{display:block;width:44px;height:44px;border-radius:10px}
+.mn__p small{display:block;font-weight:500;font-size:15px;line-height:20px;letter-spacing:0}
+.mn .mn__l{padding:10px var(--m) 0}
+.mn__l a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:20px;line-height:26px;letter-spacing:-.015em}
+.mn__l a[aria-current]{color:var(--blue)}
+.mn__k{display:grid;gap:12px;padding:24px var(--m) 40px}
+.mn__k a{display:flex;align-items:center;justify-content:center;height:56px;background:var(--blue);color:#fff;font-weight:600;font-size:17px}
+.mn__k a+a{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+@media(min-width:701px){.mn__gs{display:grid;grid-template-columns:repeat(3,1fr)}.mn__g{min-height:220px;padding:28px 24px 24px}.mn__g:first-child{padding-left:var(--m)}.mn__k{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:no-preference){.mn{animation:mn .22s cubic-bezier(.2,.8,.2,1)}@keyframes mn{from{opacity:0;transform:translateY(-8px)}}}
+
+.ft{background:var(--ink);color:#fff;padding:80px 0 40px;font:400 16px/24px var(--schrift)}
+.ft ul{margin:0;padding:0;list-style:none}
+.ft__g{display:grid;grid-template-columns:repeat(5,1fr);gap:48px 32px}.ft__g>:first-child{grid-column:1/-1}
+.ft__g h2{margin:0 0 12px;font:700 16px/24px var(--schrift);letter-spacing:0;color:#fff}
+.ft__g li a{display:block;padding:5px 0;color:#C3CAD5}
+.ft a:hover{text-decoration:underline;text-underline-offset:4px}
+.ft__m{display:inline-flex;align-items:center;gap:14px;font-size:19px;font-weight:700;letter-spacing:-.015em}
+.ft__m svg{display:block;width:auto;height:46px}
+.ft__b{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;margin-top:72px;padding-top:24px;border-top:1px solid #2A3342;font-size:15px;line-height:22px;color:#A9B2C0}
+.ft :focus-visible{outline:3px solid #7FB2FF;outline-offset:3px}
+@media(max-width:1180px){.ft__g{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.ft{padding:56px 0 32px}.ft__m svg{height:38px}.ft__g{grid-template-columns:1fr 1fr;gap:28px 20px}.ft__g li a{padding:8px 0}.ft__b{margin-top:40px}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media print{.hd,.ft,.skip,.pb{display:none!important}}
