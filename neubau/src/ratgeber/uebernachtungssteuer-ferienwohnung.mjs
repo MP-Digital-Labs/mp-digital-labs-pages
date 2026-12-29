@@ -5,7 +5,7 @@
 // vom 19.12.2026 (§§ 6, 7, 12, 13, 15). Hürth: Satzung vom 29.09.2026 und FAQ der Stadt. Lahr: Satzung, öffentlich
 // bekannt gemacht am 04.11.2026. München: Satzung (ZeS, § 5a) und Infoblatt des Sozialreferats, Starttermin laut
 // Bundesnetzagentur geplant. Bei Änderungen nachziehen, vor allem München ab 20.01.2027.
-// App-Aussagen belegt durch Store-Text und App-Code FeWoCockpit 1.1.0 (live seit 28.12.2026): feste Beträge mit Startdatum.
+// App-Aussagen belegt durch Store-Text und App-Code FeWoCockpit 1.1.1 (live seit 29.12.2026): feste Beträge mit Startdatum.
 // Nicht behaupten: prozentuale Abgaben, Steueranmeldung durch die App, „passend für jede Gemeinde“, unterstützte Städte.
 
 import { btn } from '../lib/ui.mjs';
@@ -189,11 +189,11 @@ export default {
     title: 'Lieber auf dem Smartphone? Belegungsplan mit FeWoCockpit',
     tocTitle: 'Belegungsplan auf dem Smartphone',
     kicker: 'Android-App von MP Digital Labs',
-    text: 'Mit FeWoCockpit führen Sie Belegungsplan, Buchungen und Zahlungen auf Ihrem Android-Gerät. Sie hinterlegen den Satz Ihrer Gemeinde mit Startdatum, getrennt für Erwachsene und Kinder. Die App berechnet daraus den Betrag je Buchung. Für eine Unterkunft mit bis zu fünf laufenden Buchungen ist das kostenlos; die Quartalsauswertung gehört zu Pro.',
-    free: ['eine Unterkunft mit bis zu fünf laufenden Buchungen', 'Buchungen, Gäste und Zahlungen an einem Ort', 'Buchungsbestätigung per WhatsApp, E-Mail oder SMS'],
+    text: 'Mit FeWoCockpit führen Sie Belegungsplan, Buchungen und Zahlungen auf Ihrem Android-Gerät. Sie hinterlegen den Satz Ihrer Gemeinde mit Startdatum, getrennt für Erwachsene und Kinder. Die App berechnet daraus den Betrag je Buchung. Für eine Unterkunft mit insgesamt zwei Buchungen ist das kostenlos. Weitere Buchungen und die Quartalsauswertung gehören zu Pro.',
+    free: ['eine Unterkunft mit insgesamt zwei Buchungen', 'Buchungen, Gäste und Zahlungen an einem Ort', 'Buchungsbestätigung per WhatsApp, E-Mail oder SMS'],
     pro: ['unbegrenzt viele Buchungen und mehrere Unterkünfte', 'Quartalsauswertung mit Übernachtungen und Betrag, auch als CSV', 'Buchungen als CSV-Tabelle mit Nächten, Erwachsenen und Kindern'],
     note: 'Welcher Satz gilt und wer befreit ist, steht in der Satzung Ihrer Stadt. Prozentuale Abgaben berechnet die App nicht, und die Steuererklärung geben Sie selbst ab.',
-    cta: 'FeWoCockpit ist für eine Unterkunft mit bis zu fünf laufenden Buchungen kostenlos. Pro ist ein einmaliger Kauf, kein Abo.',
+    cta: 'FeWoCockpit ist für eine Unterkunft mit insgesamt zwei Buchungen kostenlos. Pro ist ein einmaliger Kauf, kein Abo.',
   },
   faq: [
     ['Braucht jede Ferienwohnung in Deutschland eine Registrierungsnummer?', 'Nein. Die Pflicht besteht nur in Kommunen, die ein Registrierungsverfahren eingeführt haben. Welche das sind, veröffentlicht die Bundesnetzagentur.'],

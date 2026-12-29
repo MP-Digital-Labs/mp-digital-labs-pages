@@ -251,21 +251,22 @@ export const APPS = {
     ],
     shotSource: 'Echte Ansichten der App mit erfundenen Beispieldaten',
     status: 'live',
-    // Produktion seit 16.12.2026 (1.0.0), aktuell 1.1.0 (Code 3) seit 28.12.2026, 173 Länder
+    // Produktion seit 16.12.2026 (1.0.0), aktuell 1.1.1 (Code 4) seit 29.12.2026, 173 Länder
     available: true,
     category: 'Vermietung & Ferienwohnung',
     tagline: 'Der Belegungsplan für private Vermieter.',
     summary:
       'Belegungsplan, Buchungen, Gäste, Zahlungen und Rechnungen für private Vermieter von Ferienwohnungen, auf Smartphone und Tablet. Lokal auf dem Gerät, ohne Konto und ohne Abo.',
-    offer: { free: 'eine Unterkunft mit bis zu fünf laufenden Buchungen', pro: 'unbegrenzt viele Buchungen, mehrere Unterkünfte, Portal-Kalender, Rechnungen und Einnahmen' },
+    offer: { free: 'eine Unterkunft mit insgesamt zwei Buchungen', pro: 'unbegrenzt viele Buchungen, mehrere Unterkünfte, Portal-Kalender, Rechnungen und Einnahmen' },
     peek: ['fw-shot-1', 480, 941, '480 / 853', 128, 0, 0],
-    // Geprüft am 28. Dezember 2026: Umfang nach App-Code (87f9576) und Store-Texten 1.1.0, Preis nach dem öffentlichen
+    // Geprüft am 29. Dezember 2026: Umfang nach App-Code (054caf8) und Store-Texten 1.1.1, Gratisgrenze zwei Buchungen
+    // insgesamt (GF 28.12.2026), Preis nach dem öffentlichen
     // Google-Play-Eintrag (de-DE)
     pricing: {
       proPrice: '69,99 €',
       free: [
         'eine Unterkunft mit vollständigem Belegungskalender',
-        'bis zu fünf laufende Buchungen; vergangene und stornierte zählen nicht mit',
+        'insgesamt zwei Buchungen; vergangene, stornierte und gelöschte zählen mit',
         'Wechseltage mit An- und Abreisen',
         'Buchungen, Gäste, Anzahlungen und Zahlungen',
         'Buchungsbestätigung per WhatsApp, E-Mail oder SMS',
@@ -285,7 +286,7 @@ export const APPS = {
     },
     facts: [
       ['Plattform', 'Android · Smartphone und Tablet'],
-      ['Download', 'kostenlos für eine Unterkunft mit bis zu fünf laufenden Buchungen'],
+      ['Download', 'kostenlos für eine Unterkunft mit insgesamt zwei Buchungen'],
       ['Pro', 'einmal 69,99 €, dauerhaft nutzen · kein Abo'],
       ['Daten', 'lokal auf dem Gerät'],
       ['Konto', 'nicht erforderlich'],
@@ -404,7 +405,7 @@ export const unavailableText = (app) =>
   `${app.name} wird derzeit überarbeitet und ist vorübergehend nicht bei Google Play erhältlich.`;
 
 // Preisangaben laut Google Play (Abrechnung über Google, Stand siehe PRICES_AS_OF)
-export const PRICES_AS_OF = 'Dezember 2026'; // 22.12.2026: alle vier Pro-Preise gegen Google Play (de-DE) abgeglichen, FeWoCockpit erneut am 28.12.2026
+export const PRICES_AS_OF = 'Dezember 2026'; // 22.12.2026: alle vier Pro-Preise gegen Google Play (de-DE) abgeglichen, FeWoCockpit erneut am 29.12.2026
 
 // Google-Play-Links mit Kampagnenkennung (UTM-Konzept MA-16 vom 04.12.2026):
 // referrer=utm_source=website&utm_medium=web&utm_campaign=<produkt>_<anlass>_<jjjjmm>, URL-codiert.
