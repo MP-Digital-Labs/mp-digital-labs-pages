@@ -12,7 +12,10 @@ export const orgLd = {
   name: SITE.name,
   url: `${SITE.url}/`,
   logo: `${SITE.url}/assets/img/logo-512.png`,
+  description: SITE.description,
   email: SITE.email,
+  telephone: SITE.phone.label,
+  sameAs: SITE.social.map(([, url]) => url),
   founder: { '@type': 'Person', name: SITE.owner },
   address: {
     '@type': 'PostalAddress',
@@ -80,7 +83,8 @@ function header(path) {
 }
 
 function footer() {
-  const col = (title, links) => `<div><h2>${title}</h2><ul>${links.map(([l, h]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul></div>`;
+  const col = (title, links, extra = '') => `<div><h2>${title}</h2><ul>${links.map(([l, h]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul>${extra}</div>`;
+  const social = `<p class="ft__s">${SITE.social.map(([l, h]) => `<a href="${h}" rel="me noopener">${l}</a>`).join(' ')}</p>`;
   const apps = (...k) => k.map((x) => [esc(APPS[x].key === 'fuelandfortune' ? APPS[x].short : APPS[x].name), APPS[x].path]);
   return `<footer class="ft"><div class="ft__w">
   <div class="ft__g">
@@ -88,7 +92,7 @@ function footer() {
     ${col('Business', apps('fewocockpit', 'baurechner', 'stampwright'))}
     ${col('Alltag und Spiele', apps('verbrauchsmonitor', 'kabinenkasse', 'fuelandfortune'))}
     ${col('Wissen und Hilfe', [['Ratgeber', '/ratgeber/'], ['PDF-Vorlagen', '/ratgeber/#vorlagen'], ['Online-Rechner', '/rechner/'], ['Support', '/support/']])}
-    ${col('Unternehmen', [['Über uns', '/studio/'], ['Arbeitsweise', '/arbeitsweise/'], ['Kontakt', '/kontakt/']])}
+    ${col('Unternehmen', [['Über uns', '/studio/'], ['Arbeitsweise', '/arbeitsweise/'], ['Kontakt', '/kontakt/']], social)}
     ${col('Rechtliches', [['Impressum', '/impressum/'], ['Datenschutz', '/datenschutz.html'], ['Datenschutz der Produkte', '/rechtliches/#produkte'], ['Alle Rechtstexte', '/rechtliches/']])}
   </div>
   <div class="ft__b"><span>© ${SITE.year} ${SITE.name}, ${SITE.owner}, ${SITE.address.city}</span><span>Keine Cookies. Kein Tracking.</span></div>

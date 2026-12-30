@@ -8,7 +8,7 @@
 //     der Einleitung, App-Kasten mit Google-Play-Link samt Kampagnenkennung, Fragenblock, Weiterlesen)
 //   - je Rubrik eine Übersicht (/ratgeber/, /rechner/)
 //   - strukturierte Daten: Article bzw. WebPage, FAQPage (nur der sichtbare Fragenblock), BreadcrumbList
-// Jede App (BauRechner DE, VerbrauchsMonitor DE, künftige Produkte) kann Ratgeber und Rechner erhalten.
+// Jede App (BauRechner DE, VerbrauchsMonitor Zählerstand, künftige Produkte) kann Ratgeber und Rechner erhalten.
 //
 // Kampagnenkennung: Feld campaign (Anlass, z. B. 'rechner_treppe' → br_rechner_treppe_202612), sonst die
 // Vorgabe der Rubrik. Jeder Online-Rechner hat eine eigene Kennung, damit sein Erfolg einzeln messbar ist.

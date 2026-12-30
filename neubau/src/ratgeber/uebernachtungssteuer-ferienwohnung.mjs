@@ -1,10 +1,10 @@
-// Ratgeber Übernachtungssteuer und Registrierung (Bielefeld, Hürth, Lahr, München) mit Druckvorlage „Belegungsplan 2027“.
+// Ratgeber Übernachtungssteuer und Registrierung (Bielefeld, Duisburg, Hürth, Lahr, München) mit Druckvorlage „Belegungsplan 2027“.
 // Drei Pflichten immer getrennt halten: Steuer, steuerliche Anmeldung des Betriebs, Registrierungsnummer fürs Inserat.
 // Fachangaben zur Steuer: Beherbergungssteuersatzung II-14 und FAQ der Stadt Bielefeld (Serviceportal),
 // geprüft am 22.12.2026; Quartalsregel: FAQ Nr. 3.6. Zweckentfremdungssatzung: amtliche Bekanntmachung
 // vom 19.12.2026 (§§ 6, 7, 12, 13, 15). Hürth: Satzung vom 29.09.2026 und FAQ der Stadt. Lahr: Satzung, öffentlich
 // bekannt gemacht am 04.11.2026. München: Satzung (ZeS, § 5a) und Infoblatt des Sozialreferats, Starttermin laut
-// Bundesnetzagentur geplant. Bei Änderungen nachziehen, vor allem München ab 20.01.2027.
+// Bundesnetzagentur geplant. Duisburg: Satzung 21.10 (Lesefassung), geprüft am 30.12.2026. Bei Änderungen nachziehen, vor allem München ab 20.01.2027.
 // App-Aussagen belegt durch Store-Text und App-Code FeWoCockpit 1.1.1 (live seit 29.12.2026): feste Beträge mit Startdatum.
 // Nicht behaupten: prozentuale Abgaben, Steueranmeldung durch die App, „passend für jede Gemeinde“, unterstützte Städte.
 
@@ -28,13 +28,13 @@ export default {
   },
   title: 'Übernachtungssteuer und Registrierung für Ferienwohnungen',
   description:
-    'Bettensteuer oder Registrierungsnummer? Was private Vermieter 2027 in Bielefeld, Hürth, Lahr und München beachten müssen. Mit Belegungsplan zum Ausdrucken.',
+    'Bettensteuer oder Registrierungsnummer? Was private Vermieter 2027 in Bielefeld, Duisburg, Hürth, Lahr und München beachten müssen. Mit Belegungsplan.',
   h1: 'Übernachtungssteuer und Registrierung: Was private Vermieter tun müssen',
   cardTitle: 'Übernachtungssteuer und Registrierung für Ferienwohnungen',
-  lead: 'Für Ferienwohnungen gelten in immer mehr Städten neue Vorschriften. Manche Städte erheben eine Übernachtungssteuer, auch Bettensteuer oder Beherbergungssteuer genannt. Andere verlangen eine Registrierungsnummer im Inserat, einige beides. Hier lesen Sie, worin sich die Pflichten unterscheiden und was 2027 in Bielefeld, Hürth, Lahr und München auf private Vermieter zukommt.',
-  teaser: 'Steuer oder Registrierungsnummer? Pflichten und Fristen in Bielefeld, Hürth, Lahr und München. Dazu ein Belegungsplan 2027 zum Ausdrucken.',
+  lead: 'Für Ferienwohnungen gelten in immer mehr Städten neue Vorschriften. Manche Städte erheben eine Übernachtungssteuer, auch Bettensteuer oder Beherbergungssteuer genannt. Andere verlangen eine Registrierungsnummer im Inserat, einige beides. Hier lesen Sie, worin sich die Pflichten unterscheiden und was 2027 in Bielefeld, Duisburg, Hürth, Lahr und München auf private Vermieter zukommt.',
+  teaser: 'Steuer oder Registrierungsnummer? Pflichten und Fristen in Bielefeld, Duisburg, Hürth, Lahr und München. Dazu ein Belegungsplan 2027 zum Ausdrucken.',
   published: '2026-12-22',
-  updated: '2026-12-22',
+  updated: '2027-01-01',
   sections: [
     {
       id: 'unterschied',
@@ -61,7 +61,7 @@ export default {
 </table></div>
 <ul>
   <li><strong>Steuer:</strong> In Bielefeld und Hürth gilt sie ab dem 1. Januar 2027, in Lahr ab dem 1. April 2027.</li>
-  <li><strong>Anmeldung für die Steuer, wenn Sie bereits vermieten:</strong> in Hürth bis 31. Dezember 2026, in Bielefeld bis 1. April 2027. In Lahr endete die Frist am 15. Dezember 2026.</li>
+  <li><strong>Anmeldung für die Steuer, wenn Sie bereits vermieten:</strong> in Bielefeld bis 1. April 2027. In Hürth endete die Frist am 31. Dezember 2026, in Lahr am 15. Dezember 2026.</li>
   <li><strong>Nummer im Inserat:</strong> Ein Strich bedeutet, dass die Stadt nicht in der Liste der Bundesnetzagentur mit Registrierungsverfahren steht (Stand 26. Oktober 2026). In München ist der Start für den 20. Januar 2027 geplant.</li>
 </ul>`,
     },
@@ -126,14 +126,23 @@ export default {
     },
     {
       id: 'huerth',
-      title: 'Hürth: Steuer ab Januar, Anmeldung bis Silvester',
+      title: 'Hürth: Steuer ab Januar, Anmeldefrist bereits abgelaufen',
       html: `<ul>
   <li><strong>Höhe:</strong> 2,50 € pro Gast und Übernachtung ab dem 1. Januar 2027. Minderjährige sind befreit. Bleibt ein Gast ohne Unterbrechung, fällt die Steuer für höchstens 21 Tage an.</li>
-  <li><strong>Anmeldung als Vermieter:</strong> Wer zum 1. Januar 2027 vermietet, muss sich bis spätestens 31. Dezember 2026 bei der Stadt registrieren. Das geht online. Gemeint ist die Anmeldung für die Steuer, keine Nummer für das Inserat.</li>
+  <li><strong>Anmeldung als Vermieter:</strong> Wer zum 1. Januar 2027 vermietet, musste sich bis 31. Dezember 2026 bei der Stadt registrieren. Haben Sie das versäumt, holen Sie es umgehend nach. Das geht online. Gemeint ist die Anmeldung für die Steuer, keine Nummer für das Inserat.</li>
   <li><strong>Steueranmeldung:</strong> jeweils bis zum 15. Tag nach Quartalsende, erstmals bis zum 15. April 2027. Auch ohne Gäste geben Sie eine Nullmeldung ab.</li>
   <li><strong>Zahlung:</strong> bis zum 30. Tag nach Quartalsende, erstmals bis zum 30. April 2027.</li>
   <li><strong>Aufenthalt über das Quartalsende:</strong> Hier zählt anders als in Bielefeld das Quartal, in dem der Gast anreist.</li>
 </ul>`,
+    },
+    {
+      id: 'duisburg',
+      title: 'Duisburg: Steuer ab Januar, Anzeigefrist bereits abgelaufen',
+      html: `<p>Ab dem 1. Januar 2027 erhebt Duisburg eine Beherbergungssteuer von 3 € je Gast und entgeltlicher Übernachtung. Die Satzung nennt Ferienwohnungen ausdrücklich. Minderjährige sind ausgenommen. Die Steuer schuldet der Gast, Sie ziehen sie ein und führen sie ab.</p>
+<p>Wer am 1. November 2026 schon vermietet hat, musste den Betrieb bis zum 30. November 2026 beim Amt für Rechnungswesen und Steuern anzeigen. Haben Sie das versäumt, holen Sie es nach. Neue Vermieter zeigen den Betrieb an, bevor sie beginnen. Diese Anzeige gehört zur Steuer. Ob Sie für Ihr Inserat eine Nummer brauchen, erfragen Sie getrennt bei der Stadt.</p>
+<p>Die Steuer melden und zahlen Sie je Kalendervierteljahr, jeweils bis zum 10. Tag nach dessen Ende. Für das erste Quartal ist das der 10. April 2027.</p>
+<p>Buchungen, die Sie vor dem Inkrafttreten der Satzung am 1. August 2026 rechtsverbindlich bestätigt haben, sind nicht abgabepflichtig.</p>
+<p>Quelle: <a href="https://www.duisburg.de/rathaus/rathausundpolitik/ortsrecht/S21.10-Lesefassung.pdf" rel="noopener noreferrer">Beherbergungssteuersatzung der Stadt Duisburg</a>, Stand 30. Dezember 2026. Keine Steuerberatung.</p>`,
     },
     {
       id: 'lahr',
@@ -198,7 +207,7 @@ export default {
   faq: [
     ['Braucht jede Ferienwohnung in Deutschland eine Registrierungsnummer?', 'Nein. Die Pflicht besteht nur in Kommunen, die ein Registrierungsverfahren eingeführt haben. Welche das sind, veröffentlicht die Bundesnetzagentur.'],
     ['Reicht die Anmeldung für die Steuer auch für die Registrierungsnummer?', 'Verlassen Sie sich darauf nicht. In Bielefeld sind es zwei getrennte Meldungen: die Registrierung als Beherbergungsbetrieb für die Steuer und die Anzeige der Kurzzeitvermietung für die Wohnraum-Identitätsnummer.'],
-    ['Muss ich für Kinder Übernachtungssteuer zahlen?', 'Das hängt von der Stadt ab. In Bielefeld ja, der Satz ist derselbe wie für Erwachsene. In Hürth und Lahr sind Gäste unter 18 Jahren befreit.'],
+    ['Muss ich für Kinder Übernachtungssteuer zahlen?', 'Das hängt von der Stadt ab. In Bielefeld ja, der Satz ist derselbe wie für Erwachsene. In Duisburg, Hürth und Lahr sind Gäste unter 18 Jahren befreit.'],
     ['Führt Airbnb die Bettensteuer in Bielefeld ab?', 'Nein. Die Stadt hat keine Vereinbarung mit Buchungsportalen. Sie ziehen die Steuer selbst vom Gast ein und führen sie ab.'],
     ['Muss ich etwas melden, wenn niemand übernachtet hat?', 'In Bielefeld und Hürth ja. Dort melden Sie für das Quartal null Übernachtungen.'],
     ['Was gilt in Bielefeld für Gäste, die schon im Dezember 2026 angereist sind?', 'Dazu nennt die Stadt in ihren veröffentlichten Angaben keine eigene Regel. Fragen Sie in diesem Fall beim Geschäftsbereich Steuern nach.'],
@@ -210,6 +219,7 @@ export default {
     ['Zweckentfremdungssatzung der Stadt Bielefeld (PDF)', 'https://www.bielefeld.de/sites/default/files/datei/2026/Zweckentfremdungssatzung_191226.pdf'],
     ['Stadt Hürth: Beherbergungssteuer mit Satzung und FAQ', 'https://www.huerth.de/vv/produkte/rathaus/dezernat2/steuer-finanzverwaltung/steuern/Beherbergungssteuer.php'],
     ['Stadt Hürth: Pressemitteilung vom 27. Oktober 2026', 'https://www.huerth.de/pressearchiv-2026/2026-10-27-Beherbergungssteuer.php'],
+    ['Beherbergungssteuersatzung der Stadt Duisburg (PDF, abgerufen am 30. Dezember 2026)', 'https://www.duisburg.de/rathaus/rathausundpolitik/ortsrecht/S21.10-Lesefassung.pdf'],
     ['Stadt Lahr: Übernachtungssteuersatzung', 'https://www.lahr.de/oeffentliche-bekanntmachung-uebernachtungssteuersatzung-city-tax-online-veroeffentlicht-04-11-2026.290946.htm'],
     ['Landeshauptstadt München: Zweckentfremdungssatzung', 'https://stadt.muenchen.de/rathaus/stadtrecht/vorschrift/970/version2/0.html'],
     ['Landeshauptstadt München: Infoblatt Registrierungspflicht (PDF)', 'https://stadt.muenchen.de/dam/Home/Stadtverwaltung/Sozialreferat/wohnungsamt/Zweckentfremdung/LHM_Infoblatt_Registrierungspflicht_Kurzzeitvermietung.pdf'],

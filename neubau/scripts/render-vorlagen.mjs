@@ -212,8 +212,55 @@ ${CHECKLIST.map(([t, items]) => `<tr class="h"><td colspan="3">${t}</td></tr>${i
 <div class="s"><div>Bearbeitet: Datum, Name</div><div>Kontrolliert: Datum, Name</div></div>
 <div class="foot"><div><b>mp-digital-labs.de/ratgeber/pdf-schwaerzen</b><br>Technische Arbeitshilfe von MP Digital Labs, Stand Dezember 2026. Sie ersetzt keine rechtliche Beurteilung im Einzelfall.</div></div></div>`;
 
+/* ---------- Ablesebogen und Zählerübergabe ---------- */
+const vmUrl = 'https://mp-digital-labs.de/apps/verbrauchsmonitor-de/';
+const vmFoot = (hint) => `<div class="foot">${qr(vmUrl)}<div><b>Vorlage von VerbrauchsMonitor Zählerstand · mp-digital-labs.de</b><br>${hint}</div></div>`;
+const felder = (...l) => `<div class="f">${l.map((x) => `<div>${x}</div>`).join('')}</div>`;
+const BOX = '<span class="x"></span>';
+const zeile = (z) => `<tr>${z.map((c) => `<td>${c}</td>`).join('')}</tr>`;
+const ablesebogen =
+  base(`Ablesebogen ${YEAR} und Zählerübergabe`, `
+@page{size:A4 portrait;margin:0}
+.page{width:210mm;height:297mm;padding:14mm 16mm 9mm}
+h1{font-size:25pt;color:#1f39ef;line-height:1.1}
+.sub{margin-top:1.5mm;font-size:10.5pt;line-height:1.4;color:#51607a}
+.f{display:grid;grid-template-columns:2fr 1fr;gap:4mm 8mm;margin:5mm 0 4mm;font-size:8.5pt;color:#51607a}
+.f div{border-bottom:.3mm solid #7d8aa3;padding-bottom:5.5mm}
+.t{table-layout:fixed}
+.t th{background:#1f39ef;color:#fff;text-align:left;vertical-align:bottom;font-size:8.5pt;font-weight:500;line-height:1.25;padding:2mm}
+.t td{height:10.2mm;border-bottom:.2mm solid #c3ccdc;border-left:.2mm solid #c3ccdc;padding:0 2mm;font-size:9.5pt;line-height:1.2}
+.t td:first-child{border-left:0}
+.t tr:nth-child(even) td{background:#f4f6ff}
+.t--a th:first-child{width:34mm}.t--a tr:first-child td:first-child{font-weight:600}
+.t--b th:first-child{width:43mm}.t--b td{height:11mm}.t--b td:last-child{text-align:center}
+.x{display:inline-block;width:2.4mm;height:2.4mm;border:.2mm solid currentColor;vertical-align:-.2mm}.f .x{margin:0 1.1mm 0 .9mm}.f .x:not(:first-child){margin-left:2.75mm}
+h2{margin:5mm 0 2.2mm;font-family:Sora;font-size:12pt;font-weight:500}
+.r{font-size:9.5pt;line-height:1.35;color:#51607a}
+ul{padding-left:5mm;font-size:9pt;line-height:1.5}li::marker{color:#1f39ef}
+.s{display:grid;grid-template-columns:1fr 1fr;gap:8mm;margin-top:13mm;font-size:8pt;color:#51607a}.s div{border-top:.3mm solid #7d8aa3;padding-top:1.2mm}
+.foot{line-height:1.5}
+`) +
+  `<div class="page"><h1>Ablesebogen ${YEAR}</h1>
+<p class="sub">Einmal im Monat ablesen, möglichst am selben Tag. Ohne Nachkommastellen, sofern Ihr Versorger nichts anderes verlangt.</p>
+${felder('Wohnung oder Haus', 'Ablesetag im Monat')}
+<table class="t t--a"><thead><tr>${['Ablesung', 'Datum', 'Strom<br>kWh (HT oder 1.8.0)', 'Strom NT oder Einspeisung (2.8.0)', 'Gas<br>m³', 'Wasser<br>m³', 'Weiterer Zähler'].map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>
+${['Zählernummer', 'Stand Jahresbeginn', ...MONTHS.map((m) => `Ende ${m}`)].map((z) => zeile([z, ...range(6).map(() => '')])).join('')}</tbody></table>
+<h2>Verbrauch ausrechnen</h2><p class="r">Neuer Stand minus alter Stand = Verbrauch. Gas in Kilowattstunden: m³ × Zustandszahl × Brennwert. Beide Werte stehen auf der Gasrechnung.</p>
+${vmFoot('Die Android-App erinnert ans Ablesen und zeigt den Verbrauch zwischen zwei Ablesungen. Zwei Zähler sind kostenlos.')}</div>
+<div class="page"><h1>Zählerübergabe</h1>
+<p class="sub">Für Einzug, Auszug und Leerstand. Zählernummer immer am Gerät ablesen, nicht vom Vormieter übernehmen.</p>
+${felder('Adresse, Etage, Wohnung', 'Datum und Uhrzeit', 'Übergeben von', ['Auszug', 'Einzug', 'Leerstand'].map((x) => BOX + x).join(''), 'Übernommen von', 'Schlüssel übergeben am')}
+<table class="t t--b"><thead><tr>${['Zähler', 'Zählernummer', 'Stand', 'Einheit', 'Ort des Zählers', 'Foto gemacht'].map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>
+${[['Strom (HT oder 1.8.0)', 'kWh'], ['Strom NT', 'kWh'], ['Einspeisung (2.8.0)', 'kWh'], ['Gas', 'm³'], ['Kaltwasser', 'm³'], ['Warmwasser', 'm³'], ['Wärme', ''], ['', ''], ['', '']].map(([z, e]) => zeile([z, '', '', e, '', BOX])).join('')}</tbody></table>
+<h2>Danach erledigen</h2><ul><li>Stände an Netz- oder Messstellenbetreiber und an den alten und neuen Lieferanten melden.</li>
+<li>Stromvertrag vor dem Einzug abschließen: Rückwirkend geht das beim Strom nicht mehr.</li>
+<li>Vermieter: Bei Mieterwechsel im Abrechnungszeitraum ist für Heizung und Warmwasser in der Regel eine Zwischenablesung nötig (§ 9b HeizkostenV).</li></ul>
+<div class="s"><div>Unterschrift übergebende Person</div><div>Unterschrift übernehmende Person</div></div>
+${vmFoot('Stand Dezember 2026. Arbeitshilfe, keine Rechtsberatung.')}</div>`;
+
 /* ---------- Ausgabe ---------- */
 const jobs = [
+  [`ablesebogen-zaehleruebergabe-${YEAR}.pdf`, ablesebogen],
   ['checkliste-pdf-schwaerzen.pdf', checkliste],
   [`belegungsplan-ferienwohnung-${YEAR}.pdf`, plan],
   ['strafenkatalog-mannschaftskasse.pdf', katalog],

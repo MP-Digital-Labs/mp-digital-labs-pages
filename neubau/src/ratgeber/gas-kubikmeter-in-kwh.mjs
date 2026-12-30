@@ -1,6 +1,6 @@
 // Ratgeber nach Entwurf E2 (Marketing, Kampagne Organisch-Reichweite-2026-12, MA-27).
 // Fachangaben belegt durch die Bundesnetzagentur (Glossar „Brennwert (Gas)“ und Seite „Rechnungen“,
-// geprüft am 06.12.2026). App-Aussagen belegt durch den Store-Text VerbrauchsMonitor DE 1.0.5.
+// geprüft am 06.12.2026). App-Aussagen belegt durch den Store-Text VerbrauchsMonitor 1.0.5.
 // Nicht behauptet: dass die App selbst m³ in kWh umrechnet (nicht durch den Store-Text belegt).
 
 import { icon, numInput } from '../lib/ui.mjs';
@@ -77,12 +77,12 @@ ${rechner}`,
     },
   ],
   appBox: {
-    title: 'Gasverbrauch mit VerbrauchsMonitor DE festhalten',
+    title: 'Gasverbrauch mit VerbrauchsMonitor Zählerstand festhalten',
     tocTitle: 'Mit der App festhalten',
     kicker: 'Android-App von MP Digital Labs',
-    text: 'Wer monatlich abliest, sieht den Gasverbrauch der Heizsaison im Verlauf statt einmal im Jahr auf der Rechnung. Mit VerbrauchsMonitor DE tragen Sie Ablesedatum und Zählerstand ein; der Verbrauch zwischen zwei Ablesungen erscheint in der Übersicht (kostenlos, bis zu 2 Zähler). Mit Pro (einmaliger Kauf, kein Abo) hinterlegen Sie Tarife mit Arbeits- und Grundpreis und sehen geschätzte Kosten.',
+    text: 'Wer monatlich abliest, sieht den Gasverbrauch der Heizsaison im Verlauf statt einmal im Jahr auf der Rechnung. Mit VerbrauchsMonitor Zählerstand tragen Sie Ablesedatum und Zählerstand ein; der Verbrauch zwischen zwei Ablesungen erscheint in der Übersicht (kostenlos, bis zu 2 Zähler). Mit Pro (einmaliger Kauf, kein Abo) hinterlegen Sie Tarife mit Arbeits- und Grundpreis und sehen geschätzte Kosten.',
     note: 'Die Daten bleiben auf Ihrem Gerät, ein Benutzerkonto ist nicht nötig. Die berechneten Kosten sind Schätzungen und ersetzen keine Abrechnung Ihres Versorgers.',
-    cta: 'VerbrauchsMonitor DE ist kostenlos bei Google Play erhältlich. Pro ist ein einmaliger Kauf, kein Abo.',
+    cta: 'VerbrauchsMonitor Zählerstand ist kostenlos bei Google Play erhältlich. Pro ist ein einmaliger Kauf, kein Abo.',
   },
   faq: [
     ['Warum ist der Brennwert nicht jeden Monat gleich?', 'Erdgas ist ein Naturprodukt; sein Energiegehalt hängt von der genauen Zusammensetzung ab. Für die Rechnung wird deshalb ein durchschnittlicher Abrechnungsbrennwert verwendet.'],

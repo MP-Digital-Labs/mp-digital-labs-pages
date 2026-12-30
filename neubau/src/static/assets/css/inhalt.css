@@ -1204,6 +1204,8 @@ body{font-size:17px;line-height:26px}.lead,.greeting{font-size:19px;line-height:
 .mailcard__value{font-size:18px}
 }
 @media(max-width:700px){h1,h2,h3{hyphens:auto!important;hyphenate-limit-chars:14 5 5;overflow-wrap:break-word}}
+/* Produktnamen nicht trennen */
+@media(max-width:700px){.scard__title{hyphens:manual!important}}
 @media(max-width:360px){.demo,.prose .demo,.prose .demo__out{grid-template-columns:minmax(0,1fr)}.demo__form,.demo__form>*,.demo__out,.demo__out>*{min-width:0}.demo__res{grid-template-columns:minmax(0,1fr)}.demo__form,.demo__out{padding:20px 16px}.phero__title,.phero__title--lang{font-size:29px;line-height:33px}.prose h2{font-size:25px;line-height:29px}.scard__title{font-size:22px}}
 @media print{.cta{display:none!important}body{background:#fff;color:#000}}
 @media(max-width:420px){.num__top{flex-wrap:wrap;gap:8px}.num__val{flex:1 1 100%;max-width:100%;box-sizing:border-box}.num__val input{flex:1;min-width:0;width:100%}}

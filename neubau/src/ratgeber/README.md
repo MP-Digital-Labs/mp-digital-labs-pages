@@ -1,7 +1,7 @@
 # Ratgeber- und Einstiegsseiten
 
 Wiederverwendbares System für Suchmaschinen-Einstiegsseiten. Jede App kann Ratgeber erhalten
-(BauRechner DE, VerbrauchsMonitor DE und künftige Produkte aus `src/lib/site.mjs`).
+(BauRechner DE, VerbrauchsMonitor Zählerstand und künftige Produkte aus `src/lib/site.mjs`).
 
 ## Neuen Ratgeber anlegen
 

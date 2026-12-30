@@ -20,7 +20,7 @@ export default {
   lead: 'Fläche eingeben, Plattenformat und Lagen wählen: Der Rechner zeigt, wie viele Gipskartonplatten Sie einschließlich Verschnitt brauchen.',
   teaser: 'Plattenbedarf für Ständerwand oder Decke – mit Lagen und Verschnitt.',
   published: '2026-12-06',
-  updated: '2026-12-06',
+  updated: '2027-01-01',
   sections: [
     {
       id: 'so-rechnet-er',
@@ -36,7 +36,8 @@ export default {
       id: 'beispiel',
       title: 'Beispiel: Ständerwand im Altbau',
       html: `<p>Eine neue Wand ist 4,20 m lang und 2,60 m hoch, also 10,92 m² je Seite. Beide Seiten einlagig beplankt ergeben ${ex.beplankt} m². Mit 10 % Verschnitt sind es ${ex.mitVerschnitt} m². Eine Platte mit 2,60 × 1,25 m hat 3,25 m²: 24,02 ÷ 3,25 = 7,4, also ${ex.platten.replace(' Stk.', '')} Platten.</p>
-<p>Für eine Tür in der Wand können Sie die Öffnung abziehen; in der App geht das über das Aufmaß.</p>`,
+<p>Für eine Tür in der Wand können Sie die Öffnung abziehen; in der App geht das über das Aufmaß.</p>
+<p><a href="/ratgeber/aufmassblatt-vorlage/">Aufmaßblatt zum Ausdrucken (PDF)</a></p>`,
     },
     {
       id: 'nicht-enthalten',
