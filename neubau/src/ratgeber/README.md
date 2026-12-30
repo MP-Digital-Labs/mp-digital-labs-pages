@@ -34,6 +34,7 @@ Wiederverwendbares System für Suchmaschinen-Einstiegsseiten. Jede App kann Ratg
 | `related` | nein | slugs verwandter Ratgeber oder Rechner |
 | `campaign` | nein | eigener Kampagnen-Anlass statt `ratgeber`, z. B. `rechner_gas` bei einem Ratgeber mit Rechner |
 | `campaignPeriod` | nein | abweichender Zeitraum der Kampagnenkennung `JJJJMM` (Vorgabe: `CAMPAIGN_PERIOD` bzw. `utmPeriod` der App) |
+| `appName` | nein | abweichender App-Name nur auf dieser Seite (Vorgabe: Name der App in `site.mjs`) |
 | `order`, `cardTitle`, `topic`, `icon` | nein | Reihenfolge (kleiner zuerst), Kartentitel, Themenzeile, Symbol aus `ui.mjs` |
 
 ## Inhaltliche Regeln

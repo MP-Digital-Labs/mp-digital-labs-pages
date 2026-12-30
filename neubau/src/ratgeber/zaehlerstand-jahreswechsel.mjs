@@ -1,5 +1,5 @@
 // Ratgeber nach Entwurf E1 (Marketing, Kampagne Organisch-Reichweite-2026-12, MA-22).
-// App-Aussagen belegt durch den Store-Text VerbrauchsMonitor 1.0.5 (live seit Dezember 2026).
+// App-Aussagen belegt durch den Store-Text VerbrauchsMonitor DE 1.0.5 (live seit Dezember 2026).
 
 export default {
   slug: 'zaehlerstand-jahreswechsel',
@@ -14,8 +14,9 @@ export default {
   cardTitle: 'Zählerstand zum Jahreswechsel ablesen',
   lead: 'Viele Versorger und Vermieter fragen zum Jahreswechsel nach Ihrem Zählerstand. Mit einem genauen Stand und einem Foto als Beleg vermeiden Sie Schätzungen und Rückfragen.',
   teaser: 'Checkliste in fünf Schritten: den richtigen Zähler finden, das Datum notieren, richtig ablesen und den Stand mit einem Foto belegen.',
+  appName: 'VerbrauchsMonitor DE',
   published: '2026-12-06',
-  updated: '2027-01-01',
+  updated: '2026-12-06',
   sections: [
     {
       id: 'checkliste',
@@ -42,25 +43,24 @@ export default {
     {
       id: 'aufzeichnungen',
       title: 'Warum sich eigene Aufzeichnungen lohnen',
-      html: `<p>Wer seine Stände regelmäßig notiert, sieht früh, ob der Verbrauch steigt. Dann wissen Sie schon vor der Jahresabrechnung, ob der Abschlag passt. Ein fester Termin hilft: zum Beispiel jeweils am Monatsanfang oder zum Jahreswechsel.</p>
-<p>Zum Ausdrucken: <a href="/assets/downloads/ablesebogen-zaehleruebergabe-2027.pdf">Ablesebogen 2027 (PDF)</a>. Auf Seite 2 steht ein Bogen für die Zählerübergabe beim Mieterwechsel.</p>`,
+      html: `<p>Wer seine Stände regelmäßig notiert, sieht früh, ob der Verbrauch steigt. Dann wissen Sie schon vor der Jahresabrechnung, ob der Abschlag passt. Ein fester Termin hilft: zum Beispiel jeweils am Monatsanfang oder zum Jahreswechsel.</p>`,
     },
   ],
   appBox: {
-    title: 'Zählerstände mit VerbrauchsMonitor Zählerstand festhalten',
+    title: 'Zählerstände mit VerbrauchsMonitor DE festhalten',
     tocTitle: 'Mit der App festhalten',
     kicker: 'Android-App von MP Digital Labs',
-    text: 'Mit VerbrauchsMonitor Zählerstand tragen Sie zuerst das Ablesedatum und dann den Zählerstand ein. Die App zeigt den Verbrauch zwischen zwei Ablesungen.',
+    text: 'Mit VerbrauchsMonitor DE tragen Sie zuerst das Ablesedatum und dann den Zählerstand ein. Die App zeigt den Verbrauch zwischen zwei Ablesungen.',
     free: ['bis zu 2 Zähler', 'Erinnerungen an Ablesetermine', 'CSV-Import, Sicherung und Wiederherstellung'],
     pro: ['unbegrenzt viele Zähler', 'Monats- und Jahresvergleich', 'Tarife und geschätzte Kosten'],
     note: 'Die Daten bleiben auf Ihrem Gerät, ein Benutzerkonto ist nicht nötig. Die berechneten Kosten sind Schätzungen und ersetzen keine Abrechnung Ihres Versorgers.',
-    cta: 'VerbrauchsMonitor Zählerstand ist kostenlos bei Google Play erhältlich. Pro ist ein einmaliger Kauf, kein Abo.',
+    cta: 'VerbrauchsMonitor DE ist kostenlos bei Google Play erhältlich. Pro ist ein einmaliger Kauf, kein Abo.',
   },
   faq: [
     ['Muss ich meinen Zählerstand zum Jahreswechsel melden?', 'Das hängt von Versorger und Vertrag ab. Viele fordern ihn mit einem Ableseschreiben oder im Kundenportal an. Ohne Meldung wird der Verbrauch häufig geschätzt.'],
     ['Was passiert, wenn ich mich verlese?', 'Melden Sie den richtigen Stand mit Foto beim Versorger nach. Deshalb lohnt sich das Foto mit Datum.'],
-    ['Kann die App meinen Zählerstand an den Versorger senden?', 'Nein. VerbrauchsMonitor Zählerstand ist Ihr eigenes Verbrauchsprotokoll. Die Meldung an den Versorger erfolgt über dessen Portal, App oder Ableseschreiben.'],
+    ['Kann die App meinen Zählerstand an den Versorger senden?', 'Nein. VerbrauchsMonitor DE ist Ihr eigenes Verbrauchsprotokoll. Die Meldung an den Versorger erfolgt über dessen Portal, App oder Ableseschreiben.'],
     ['Welche Zähler kann ich in der App erfassen?', 'Strom, Gas, Wasser und Wärme.'],
   ],
-  related: ['gas-kubikmeter-in-kwh', 'zaehlerstand-mieterwechsel'],
+  related: ['gas-kubikmeter-in-kwh'],
 };

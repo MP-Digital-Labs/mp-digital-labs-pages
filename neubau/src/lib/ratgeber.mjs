@@ -138,7 +138,7 @@ function toolsSection(g) {
 }
 
 function page(g) {
-  const app = APPS[g.app];
+  const app = g.appName ? { ...APPS[g.app], name: g.appName } : APPS[g.app];
   const isTool = g.kind === 'rechner';
   const crumbs = [['Start', '/'], [g.coll.label, g.coll.base], [g.cardTitle || g.h1, g.path]];
   const words = plain([g.lead, ...g.sections.map((s) => s.html), ...(g.faq || []).flat()].join(' ')).split(' ').length;
