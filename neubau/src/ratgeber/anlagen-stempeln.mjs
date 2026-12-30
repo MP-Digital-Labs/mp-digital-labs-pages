@@ -46,8 +46,8 @@ export default {
   cardTitle: 'Anlagen stempeln und nummerieren',
   topic: 'Dokumente',
   icon: 'doc',
-  published: '2027-01-06',
-  updated: '2027-01-06',
+  published: '2026-12-30',
+  updated: '2026-12-30',
   about: { '@type': 'Thing', name: 'Kennzeichnung von Anlagen zu Schriftsätzen' },
   heroActions: btn('#checkliste', 'Zur Checkliste', { size: 'lg' }),
   sections: [
