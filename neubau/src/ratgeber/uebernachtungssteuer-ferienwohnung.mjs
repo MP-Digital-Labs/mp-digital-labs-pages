@@ -34,7 +34,7 @@ export default {
   lead: 'Für Ferienwohnungen gelten in immer mehr Städten neue Vorschriften. Manche Städte erheben eine Übernachtungssteuer, auch Bettensteuer oder Beherbergungssteuer genannt. Andere verlangen eine Registrierungsnummer im Inserat, einige beides. Hier lesen Sie, worin sich die Pflichten unterscheiden und was 2027 in Bielefeld, Hürth, Lahr und München auf private Vermieter zukommt.',
   teaser: 'Steuer oder Registrierungsnummer? Pflichten und Fristen in Bielefeld, Hürth, Lahr und München. Dazu ein Belegungsplan 2027 zum Ausdrucken.',
   published: '2026-12-22',
-  updated: '2026-12-22',
+  updated: '2027-01-01',
   sections: [
     {
       id: 'unterschied',
@@ -61,7 +61,7 @@ export default {
 </table></div>
 <ul>
   <li><strong>Steuer:</strong> In Bielefeld und Hürth gilt sie ab dem 1. Januar 2027, in Lahr ab dem 1. April 2027.</li>
-  <li><strong>Anmeldung für die Steuer, wenn Sie bereits vermieten:</strong> in Hürth bis 31. Dezember 2026, in Bielefeld bis 1. April 2027. In Lahr endete die Frist am 15. Dezember 2026.</li>
+  <li><strong>Anmeldung für die Steuer, wenn Sie bereits vermieten:</strong> in Bielefeld bis 1. April 2027. In Hürth endete die Frist am 31. Dezember 2026, in Lahr am 15. Dezember 2026.</li>
   <li><strong>Nummer im Inserat:</strong> Ein Strich bedeutet, dass die Stadt nicht in der Liste der Bundesnetzagentur mit Registrierungsverfahren steht (Stand 26. Oktober 2026). In München ist der Start für den 20. Januar 2027 geplant.</li>
 </ul>`,
     },
@@ -126,10 +126,10 @@ export default {
     },
     {
       id: 'huerth',
-      title: 'Hürth: Steuer ab Januar, Anmeldung bis Silvester',
+      title: 'Hürth: Steuer ab Januar, Anmeldefrist bereits abgelaufen',
       html: `<ul>
   <li><strong>Höhe:</strong> 2,50 € pro Gast und Übernachtung ab dem 1. Januar 2027. Minderjährige sind befreit. Bleibt ein Gast ohne Unterbrechung, fällt die Steuer für höchstens 21 Tage an.</li>
-  <li><strong>Anmeldung als Vermieter:</strong> Wer zum 1. Januar 2027 vermietet, muss sich bis spätestens 31. Dezember 2026 bei der Stadt registrieren. Das geht online. Gemeint ist die Anmeldung für die Steuer, keine Nummer für das Inserat.</li>
+  <li><strong>Anmeldung als Vermieter:</strong> Wer zum 1. Januar 2027 vermietet, musste sich bis 31. Dezember 2026 bei der Stadt registrieren. Haben Sie das versäumt, holen Sie es umgehend nach. Das geht online. Gemeint ist die Anmeldung für die Steuer, keine Nummer für das Inserat.</li>
   <li><strong>Steueranmeldung:</strong> jeweils bis zum 15. Tag nach Quartalsende, erstmals bis zum 15. April 2027. Auch ohne Gäste geben Sie eine Nullmeldung ab.</li>
   <li><strong>Zahlung:</strong> bis zum 30. Tag nach Quartalsende, erstmals bis zum 30. April 2027.</li>
   <li><strong>Aufenthalt über das Quartalsende:</strong> Hier zählt anders als in Bielefeld das Quartal, in dem der Gast anreist.</li>
