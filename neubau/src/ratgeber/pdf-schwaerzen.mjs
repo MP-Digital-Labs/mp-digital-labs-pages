@@ -152,4 +152,5 @@ ${checklistBoard()}
     ['Everlaw: Leitfaden zur Bates-Nummerierung (englisch)', 'https://www.everlaw.com/blog/best-practices/the-comprehensive-guide-to-bates-numbering'],
   ],
   sourcesAccessed: '2026-12-22',
+  related: ['anlagen-stempeln'],
 };
