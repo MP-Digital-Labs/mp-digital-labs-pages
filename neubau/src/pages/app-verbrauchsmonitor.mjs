@@ -7,15 +7,15 @@ const crumbs = [['Start', '/'], ['Produkte', '/apps/'], [app.name, app.path]];
 
 export default {
   path: app.path,
-  title: 'VerbrauchsMonitor DE – Zählerstände & Verbrauch',
+  title: 'VerbrauchsMonitor Zählerstand – Zählerstände & Verbrauch',
   // Suchbegriffe vorn im Seitentitel (Entwurf E3, MA-24)
-  fullTitle: 'Zählerstände-App für Strom, Gas & Wasser – VerbrauchsMonitor DE',
+  fullTitle: 'Zählerstände-App für Strom, Gas & Wasser – VerbrauchsMonitor',
   description:
-    'Zählerstände für Strom, Gas, Wasser und Wärme erfassen und den Verbrauch im Blick behalten: VerbrauchsMonitor DE für Android – kostenlos, ohne Konto.',
+    'Zählerstände für Strom, Gas, Wasser und Wärme erfassen, den Verbrauch im Blick behalten: VerbrauchsMonitor Zählerstand für Android, kostenlos, ohne Konto.',
   theme: 'verbrauchsmonitor',
   priority: 0.9,
   breadcrumbs: crumbs,
-  ogImage: { src: '/assets/img/og/verbrauchsmonitor.jpg', w: 1200, h: 630, alt: 'VerbrauchsMonitor DE: Zählerstände erfassen, Verbrauch verstehen' },
+  ogImage: { src: '/assets/img/og/verbrauchsmonitor.jpg', w: 1200, h: 630, alt: 'VerbrauchsMonitor Zählerstand: Zählerstände erfassen, Verbrauch verstehen' },
   jsonld: [
     {
       '@type': 'MobileApplication',

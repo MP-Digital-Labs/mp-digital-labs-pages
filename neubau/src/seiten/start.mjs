@@ -24,13 +24,13 @@ export const body = `
 </div>
 <div class="stage">
 <a class="pan pan--a" href="#business">${cut()}<div class="pan__t"><strong>Business${I.arrow}</strong><span>FeWoCockpit, BauRechner und Stampwright</span></div>${tab('fw-tab-belegung', 'FeWoCockpit auf dem Tablet: Belegungsplan für drei Ferienwohnungen', '', { zoom: false, lazy: false })}</a>
-<a class="pan pan--b" href="#alltag">${cut()}<div class="pan__t"><strong>Alltag${I.arrow}</strong><span>VerbrauchsMonitor und Kabinenkasse</span></div>${tel('vm-uebersicht', 'VerbrauchsMonitor DE: Übersicht der geschätzten Kosten', '', { zoom: false, lazy: false })}</a>
+<a class="pan pan--b" href="#alltag">${cut()}<div class="pan__t"><strong>Alltag${I.arrow}</strong><span>VerbrauchsMonitor und Kabinenkasse</span></div>${tel('vm-uebersicht', 'VerbrauchsMonitor Zählerstand: Übersicht der geschätzten Kosten', '', { zoom: false, lazy: false })}</a>
 <a class="pan pan--c" href="#spiele">${cut()}${img('ff-abend', 'Tankstelle aus Fuel &amp; Fortune am Abend', { lazy: false, sizes: '(max-width: 700px) 100vw, 1000px' })}<div class="pan__t"><strong>Spiele${I.arrow}</strong><span>Fuel &amp; Fortune, in Entwicklung</span></div></a>
 </div></section>
 
 <section class="sec dunkel std" id="studio"><div class="wrap grz">
 <div><h2>Was wir verkaufen, haben wir selbst entwickelt.</h2><p class="lead">Wir arbeiten an eigenen Produkten, nicht im Auftrag anderer. Jedes Produkt beginnt bei einer konkreten Aufgabe, und wir stehen mit unserem Namen dafür ein.</p><div class="acts">${tl('/studio/', 'MP Digital Labs kennenlernen')}</div></div>
-<dl class="punkte"><div><dt>Vier Apps bei Google Play</dt><dd>FeWoCockpit, BauRechner DE, VerbrauchsMonitor DE und Kabinenkasse. Kostenlos starten, Pro einmalig kaufen.</dd></div><div><dt>Ein Windows-Programm in Qualitätssicherung</dt><dd>Stampwright schwärzt, stempelt und nummeriert PDF-Unterlagen auf dem eigenen Rechner.</dd></div><div><dt>Ein Spiel mit eigener 3D-Welt</dt><dd>Für die neue Generation von Fuel &amp; Fortune haben wir 245 eigene 3D-Modelle gebaut, von der Zapfpistole bis zum Rasthaus.</dd></div><div><dt>Persönliche Antworten</dt><dd>Ihre Nachricht geht direkt an uns und wird persönlich beantwortet.</dd></div></dl>
+<dl class="punkte"><div><dt>Vier Apps bei Google Play</dt><dd>FeWoCockpit, BauRechner DE, VerbrauchsMonitor Zählerstand und Kabinenkasse. Kostenlos starten, Pro einmalig kaufen.</dd></div><div><dt>Ein Windows-Programm in Qualitätssicherung</dt><dd>Stampwright schwärzt, stempelt und nummeriert PDF-Unterlagen auf dem eigenen Rechner.</dd></div><div><dt>Ein Spiel mit eigener 3D-Welt</dt><dd>Für die neue Generation von Fuel &amp; Fortune haben wir 245 eigene 3D-Modelle gebaut, von der Zapfpistole bis zum Rasthaus.</dd></div><div><dt>Persönliche Antworten</dt><dd>Ihre Nachricht geht direkt an uns und wird persönlich beantwortet.</dd></div></dl>
 </div></section>
 
 <section class="sec" id="business"><div class="wrap">
@@ -50,7 +50,7 @@ export const body = `
 
 <section id="alltag"><div class="wrap"><div class="sec__h"><h2>Alltag</h2><p class="lead">Für alles, was sonst auf Zetteln landet: Zählerstände im Keller und offene Beträge in der Mannschaft.</p></div></div>
 <div class="halves">
-<article class="half half--vm">${id(vm, vm.name)}<h3>Verbrauch verstehen, ohne Tabellenchaos.</h3><p>Zählerstände für Strom, Gas, Wasser und Wärme erfassen und vergleichen. <b>Zwei Zähler kostenlos, Pro einmalig 9,99&nbsp;€.</b></p><div class="acts">${laden(vm, { anlass: 'website' })}${tl(vm.path, 'App ansehen')}</div>${tel('vm-analyse', 'VerbrauchsMonitor DE: Jahresverbrauch und geschätzte Kosten', 't1', fest)}${tel('vm-ablesen', 'VerbrauchsMonitor DE: Zählerstand eintragen', 't2', fest)}</article>
+<article class="half half--vm">${id(vm, vm.name)}<h3>Verbrauch verstehen, ohne Tabellenchaos.</h3><p>Zählerstände für Strom, Gas, Wasser und Wärme erfassen und vergleichen. <b>Zwei Zähler kostenlos, Pro einmalig 9,99&nbsp;€.</b></p><div class="acts">${laden(vm, { anlass: 'website' })}${tl(vm.path, 'App ansehen')}</div>${tel('vm-analyse', 'VerbrauchsMonitor Zählerstand: Jahresverbrauch und geschätzte Kosten', 't1', fest)}${tel('vm-ablesen', 'VerbrauchsMonitor Zählerstand: Zählerstand eintragen', 't2', fest)}</article>
 <article class="half half--kk">${id(kk)}<h3>Die Mannschaftskasse für den Kassenwart.</h3><p>Strafen buchen, Zahlungen eintragen, sehen, wer noch schuldet. <b>Eine Mannschaft kostenlos, Pro einmalig 9,99&nbsp;€.</b></p><div class="acts">${laden(kk, { cls: 'btn--white', anlass: 'website' })}${tl(kk.path, 'App ansehen')}</div>${tel('kk-1', 'Kabinenkasse: Kassenstand und offene Beträge', 't1', fest)}${tel('kk-4', 'Kabinenkasse: Tabelle der Spieler', 't2', fest)}</article>
 </div></section>
 
@@ -69,7 +69,7 @@ ${preisliste}
 
 <section class="sec gd" id="ratgeber"><div class="wrap">
 <div class="sec__h"><h2>Ratgeber</h2><p class="lead">Anleitungen, Rechner und Vorlagen zum Ausdrucken. Kostenlos und ohne Anmeldung.</p></div>
-<div class="gd__g"><a class="gd__l" href="/ratgeber/uebernachtungssteuer-ferienwohnung/"><div class="paper">${img('pdf-belegungsplan', 'Belegungsplan 2027 zum Ausdrucken', { sizes: '(max-width: 1180px) 100vw, 760px' })}</div><h3>Übernachtungssteuer und Registrierung für Ferienwohnungen</h3><p>Pflichten und Fristen in Bielefeld, Hürth, Lahr und München. Dazu der Belegungsplan 2027 zum Ausdrucken.</p></a>
+<div class="gd__g"><a class="gd__l" href="/ratgeber/uebernachtungssteuer-ferienwohnung/"><div class="paper">${img('pdf-belegungsplan', 'Belegungsplan 2027 zum Ausdrucken', { sizes: '(max-width: 1180px) 100vw, 760px' })}</div><h3>Übernachtungssteuer und Registrierung für Ferienwohnungen</h3><p>Pflichten und Fristen in Bielefeld, Duisburg, Hürth, Lahr und München. Dazu der Belegungsplan 2027 zum Ausdrucken.</p></a>
 <div class="gd__r"><ul class="gdl">${[
   ['/ratgeber/zaehlerstand-jahreswechsel/', 'Zählerstand zum Jahreswechsel', 'Checkliste in fünf Schritten, mit Foto als Beleg.'],
   ['/ratgeber/gas-kubikmeter-in-kwh/', 'Gas: m³ in kWh umrechnen', 'Formel, Rechenbeispiel und Rechner.'],

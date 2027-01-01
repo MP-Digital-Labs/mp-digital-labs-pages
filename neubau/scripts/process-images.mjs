@@ -34,7 +34,7 @@ const PLAY = {
   'br-shot-6': null,
   'br-shot-7': null,
   'br-shot-8': null,
-  // VerbrauchsMonitor DE: Store-Grafiken von Version 1.0.4 (Stand 21. November 2026)
+  // VerbrauchsMonitor Zählerstand: Store-Grafiken von Version 1.0.4 (Stand 21. November 2026)
   'vm-icon': 'CvQdnTUvviqcZkiEqSA1oSGED12DGgGYzAGjP8kinR-iQ9H-TTyJiY_1pZat_Ylq6YlGOxAreo5HrDkvVZzXLg',
   'vm-feature': 'B_cYqMga4RVQFXqP-xQtv1vqcKEoIVFhZEwG7b0qFz4JmsyElcQW7f0h-zksdP9rIlY0DytNIMwb-qsqxxqosA',
   'vm-shot-1': 'g8OCbvP08q6mWfSdH19PfcsxZsDyzjfNVOrzzHfLp8CbvARgmppXAxvQ0tK4-48XxzznHVhtNWcRRAuehKKUeg',

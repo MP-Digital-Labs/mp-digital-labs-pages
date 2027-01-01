@@ -14,6 +14,7 @@ export default {
   cardTitle: 'Zählerstand zum Jahreswechsel ablesen',
   lead: 'Viele Versorger und Vermieter fragen zum Jahreswechsel nach Ihrem Zählerstand. Mit einem genauen Stand und einem Foto als Beleg vermeiden Sie Schätzungen und Rückfragen.',
   teaser: 'Checkliste in fünf Schritten: den richtigen Zähler finden, das Datum notieren, richtig ablesen und den Stand mit einem Foto belegen.',
+  appName: 'VerbrauchsMonitor DE',
   published: '2026-12-06',
   updated: '2026-12-06',
   sections: [

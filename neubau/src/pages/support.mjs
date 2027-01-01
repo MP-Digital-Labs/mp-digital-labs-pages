@@ -65,7 +65,7 @@ const supportMail = (appName = '') => ({
 });
 
 const tips = [
-  ['phone', 'Welche App?', 'BauRechner DE, VerbrauchsMonitor DE, FeWoCockpit, Kabinenkasse oder Fuel & Fortune – und wenn möglich die installierte Version.'],
+  ['phone', 'Welche App?', 'BauRechner DE, VerbrauchsMonitor Zählerstand, FeWoCockpit, Kabinenkasse oder Fuel & Fortune – und wenn möglich die installierte Version.'],
   ['flow', 'Was ist passiert?', 'Kurze Reihenfolge der Schritte: Was haben Sie gemacht, was erwartet und was ist stattdessen passiert?'],
   ['search', 'Welches Gerät?', 'Android-Version und Gerätemodell helfen bei Darstellungs- oder Systemproblemen.'],
 ];
@@ -73,7 +73,7 @@ const tips = [
 export default {
   path: '/support/',
   title: 'Support',
-  description: 'Hilfe, häufige Fragen und direkter Kontakt für BauRechner DE, VerbrauchsMonitor DE, FeWoCockpit, Kabinenkasse und Fuel & Fortune.',
+  description: 'Hilfe, häufige Fragen und direkter Kontakt für BauRechner DE, VerbrauchsMonitor Zählerstand, FeWoCockpit, Kabinenkasse und Fuel & Fortune.',
   priority: 0.7,
   breadcrumbs: crumbs,
   jsonld: [

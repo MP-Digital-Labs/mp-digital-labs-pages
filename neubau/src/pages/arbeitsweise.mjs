@@ -19,14 +19,14 @@ const process = [
     title: 'Reduzieren',
     text: 'Wir grenzen den Funktionsumfang bewusst ab. Was nicht gebraucht wird, wird nicht gebaut – damit die Bedienung ohne Einarbeitung verständlich bleibt.',
     who: vm,
-    example: 'VerbrauchsMonitor DE setzt auf einfache manuelle Erfassung. Eine automatische Datenquelle ist nicht nötig – Sie entscheiden, wann Sie welche Werte eintragen.',
+    example: 'VerbrauchsMonitor Zählerstand setzt auf einfache manuelle Erfassung. Eine automatische Datenquelle ist nicht nötig – Sie entscheiden, wann Sie welche Werte eintragen.',
   },
   {
     id: 'entwickeln',
     title: 'Entwickeln',
     text: 'Die Architektur folgt der Aufgabe: Ob ein Produkt offline, online oder kombiniert arbeitet und wo seine Daten gespeichert werden, entscheiden wir nach dem tatsächlichen Nutzen – früh und bewusst, nicht nachträglich.',
     who: null,
-    example: 'Für BauRechner DE und VerbrauchsMonitor DE haben wir uns für Offline-Nutzung und lokale Datenspeicherung entschieden: Beide Apps speichern Projekt- und Verbrauchsdaten auf dem Gerät und benötigen für ihre Kernfunktionen kein Benutzerkonto bei MP Digital Labs.',
+    example: 'Für BauRechner DE und VerbrauchsMonitor Zählerstand haben wir uns für Offline-Nutzung und lokale Datenspeicherung entschieden: Beide Apps speichern Projekt- und Verbrauchsdaten auf dem Gerät und benötigen für ihre Kernfunktionen kein Benutzerkonto bei MP Digital Labs.',
   },
   {
     id: 'pruefen',
@@ -125,7 +125,7 @@ export default {
 
 ${ctaBand({
   title: 'Rückmeldungen machen unsere Apps besser.',
-  text: 'Sie nutzen BauRechner DE oder VerbrauchsMonitor DE und haben eine Idee oder einen Hinweis? Schreiben Sie uns.',
+  text: 'Sie nutzen BauRechner DE oder VerbrauchsMonitor Zählerstand und haben eine Idee oder einen Hinweis? Schreiben Sie uns.',
   actions: `${btn('/kontakt/', 'Feedback senden', { variant: 'primary', size: 'lg' })}${btn('/apps/', 'Produkte ansehen', { variant: 'secondary', size: 'lg' })}`,
 })}
 `,

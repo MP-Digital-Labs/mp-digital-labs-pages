@@ -21,7 +21,7 @@ export default {
   lead: 'Die häufigste Frage vor dem Baumarkt: Wie viel muss ich kaufen? Hier rechnen Sie Fliesen und Wandfarbe mit Verschnitt und Reserve und sehen direkt, wie viele Kartons oder Eimer es werden.',
   teaser: 'Fliesen, Kartons und Liter Wandfarbe – mit Verschnitt, Reserve und Gebinden.',
   published: '2026-12-06',
-  updated: '2026-12-06',
+  updated: '2027-01-01',
   sections: [
     {
       id: 'beispiel-fliesen',
@@ -33,7 +33,8 @@ export default {
       id: 'beispiel-farbe',
       title: 'Beispiel: Wohnzimmer zweimal streichen',
       html: `<p>42 m² Wandfläche, zwei Anstriche, die Farbe reicht laut Eimer für 7 m² je Liter: 84 m² ÷ 7 = ${fa.grundbedarf} l, mit 5 % Reserve ${fa.mitReserve} l. Ein 12,5-Liter-Eimer reicht also knapp nicht – ein typischer Fall, in dem eine Rechnung vor dem Einkauf Geld und Wege spart.</p>
-<p>Die Ergiebigkeit von 7 m² je Liter ist ein Beispielwert. Maßgeblich ist die Angabe auf dem Gebinde; raue oder saugende Untergründe brauchen mehr Farbe.</p>`,
+<p>Die Ergiebigkeit von 7 m² je Liter ist ein Beispielwert. Maßgeblich ist die Angabe auf dem Gebinde; raue oder saugende Untergründe brauchen mehr Farbe.</p>
+<p><a href="/ratgeber/aufmassblatt-vorlage/">Aufmaßblatt zum Ausdrucken (PDF)</a></p>`,
     },
     {
       id: 'weitere-rechner',

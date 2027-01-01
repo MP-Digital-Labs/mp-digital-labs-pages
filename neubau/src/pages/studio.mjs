@@ -109,6 +109,13 @@ export default {
   </div>
 </section>
 
+<section class="section" aria-labelledby="presse">
+  <div class="wrap lay-aside">
+    <h2 id="presse" class="shead__title">Für Redaktionen</h2>
+    <div class="greeting"><p>MP Digital Labs ist ein Softwarestudio aus Bielefeld. Inhaber ${SITE.owner} entwickelt Android-Apps für Vermietung, Handwerk, Haushalt und Verein. Alle Pro-Versionen werden einmal gekauft, es gibt kein Abo und kein Benutzerkonto. Logo, App-Symbole und Bildschirmfotos senden wir auf Anfrage. Kontakt: <a class="inline-link" href="mailto:${SITE.email}">${SITE.email}</a>, <a class="inline-link nowrap" href="${SITE.phone.href}">${SITE.phone.label}</a>.</p></div>
+  </div>
+</section>
+
 ${ctaBand({
   title: 'Lernen wir uns kennen.',
   text: 'Ob Frage, Idee oder Hinweis zu einem Produkt: Wir freuen uns über Ihre Nachricht.',

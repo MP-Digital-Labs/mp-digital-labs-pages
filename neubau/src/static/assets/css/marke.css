@@ -424,3 +424,5 @@ h1{font-size:36px;line-height:38px;letter-spacing:-.03em}h2{font-size:32px;line-
 @media(max-width:700px){.tip .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:345px){.pb .id img{display:none}}
 @media(max-width:345px){.pb .wrap{gap:8px}.pb .id{min-width:0;font-size:14px;letter-spacing:-.02em}.pb .btn{padding:0 10px;font-size:14px}}
+/* Lange Produktnamen in der Produktleiste umbrechen statt ueberlappen */
+@media(max-width:700px){.pb .id{min-width:0;white-space:normal;line-height:1.15}.pb .id img,.pb .btn{flex-shrink:0}}

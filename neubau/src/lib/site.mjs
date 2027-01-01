@@ -11,7 +11,7 @@ export const SITE = {
   description:
     'Unabhängiges Softwarestudio aus Bielefeld: Wir entwickeln und vertreiben eigene Softwareprodukte, die konkrete Aufgaben zuverlässig lösen.',
   locale: 'de_DE',
-  year: 2026,
+  year: 2027,
   owner: 'Manuel Petersson',
   legalForm: 'Nicht im Handelsregister eingetragenes gewerbliches Einzelunternehmen',
   address: {
@@ -24,6 +24,15 @@ export const SITE = {
   email: 'contact@mp-digital-labs.de',
   // Geschäftliche Rufnummer, abgeglichen mit den Anbieterangaben bei Google Play (22.12.2026)
   phone: { label: '+49 521 48899170', href: 'tel:+4952148899170' },
+  // Eigene Profile: Textlinks in der Fußzeile und sameAs in den strukturierten Daten, keine eingebetteten Inhalte
+  social: [
+    ['Instagram', 'https://www.instagram.com/mpdigitallabs/'],
+    ['Facebook', 'https://www.facebook.com/profile.php?id=61597767906044'],
+    ['Threads', 'https://www.threads.com/@mpdigitallabs'],
+    ['X', 'https://x.com/MPDigitalLabs'],
+    ['TikTok', 'https://www.tiktok.com/@mp.digital.labs'],
+    ['YouTube', 'https://www.youtube.com/channel/UC0-g0DLO8zRl9Oqve62nhag'],
+  ],
 };
 
 export const APPS = {
@@ -95,7 +104,7 @@ export const APPS = {
   },
   verbrauchsmonitor: {
     key: 'verbrauchsmonitor',
-    name: 'VerbrauchsMonitor DE',
+    name: 'VerbrauchsMonitor Zählerstand',
     short: 'VerbrauchsMonitor',
     path: '/apps/verbrauchsmonitor-de/',
     privacy: '/datenschutz-verbrauchsmonitor.html',
@@ -105,7 +114,7 @@ export const APPS = {
     packageId: 'de.mpdigitallabs.verbrauchsmonitorde',
     icon: '/assets/img/apps/vm-icon-192.webp',
     img: 'vm',
-    storeName: 'VerbrauchsMonitor DE',
+    storeName: 'VerbrauchsMonitor Zählerstand',
     // Reihenfolge wie im Google-Play-Eintrag (Version 1.0.4, Stand 21. November 2026);
     // Bildunterschriften im Stil der Website, inhaltlich nach den Store-Titeln
     screenshots: [
